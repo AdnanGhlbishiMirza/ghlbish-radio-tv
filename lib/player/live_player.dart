@@ -195,7 +195,9 @@ class LivePlayer extends ChangeNotifier {
   void _onVideoValue(VideoPlayerController controller, int session) {
     if (session != _session || _opening) return;
     final value = controller.value;
-    if (value.hasError || value.isCompleted) {
+    // iOS gives a live stream no length, which the video player then takes for one that has just ended.
+    final ended = value.isCompleted && value.duration > const Duration(seconds: 1);
+    if (value.hasError || ended) {
       _onDropped(session);
     } else if (value.isBuffering) {
       // Android also reports "not playing" while it waits for data.

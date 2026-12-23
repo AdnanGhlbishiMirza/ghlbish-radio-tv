@@ -67,7 +67,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final t = Strings.of(context);
     final station = widget.station;
     final tv = station.kind == Kind.tv;
-    if (tv && player.inPip) return ColoredBox(color: Colors.black, child: _picture(t, controls: false));
+    if (tv && player.inPip) return Material(color: Colors.black, child: _picture(t, controls: false));
 
     return PopScope(
       canPop: false,
