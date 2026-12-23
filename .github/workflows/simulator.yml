@@ -5,7 +5,7 @@ on:
     branches: ['check/**']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   launch:
@@ -29,8 +29,13 @@ jobs:
           sleep 40
           xcrun simctl io "$id" screenshot out/launch.png
           xcrun simctl spawn "$id" launchctl list | grep livePlayer | tee out/running.txt
-      - uses: actions/upload-artifact@v7
+      - name: Keep the result on a branch
         if: always()
-        with:
-          name: simulator
-          path: out
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan result
+          git rm -rfq --cached .
+          git add -f out
+          git commit -qm "Simulator result"
+          git push -f origin HEAD:refs/heads/result/simulator
