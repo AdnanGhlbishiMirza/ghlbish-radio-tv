@@ -20,7 +20,7 @@ Release builds are signed with the key named in `android/key.properties` (`store
 
 ### iOS
 
-iOS apps can only be built on a Mac. `.github/workflows/ios.yml` does it on a GitHub-hosted one and leaves an unsigned `.ipa` under the run's artifacts. It has to be signed with an Apple ID to be installed: Sideloadly or AltStore do that from Windows, and with a free Apple ID the app must be renewed every 7 days.
+iOS apps can only be built on a Mac. `.github/workflows/ios.yml` does it on a GitHub-hosted one and puts an unsigned `.ipa` under the repository's releases. It has to be signed with an Apple ID to be installed: Sideloadly or AltStore do that from Windows, and with a free Apple ID the app must be renewed every 7 days.
 
 `ios/Runner/TvWindow.swift` keeps the screen lit during TV and moves TV to a floating window.
 

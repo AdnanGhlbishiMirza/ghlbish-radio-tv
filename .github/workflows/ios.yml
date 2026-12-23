@@ -7,7 +7,7 @@ on:
     paths-ignore: ['android/**', '**.md']
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ios
@@ -30,8 +30,14 @@ jobs:
           mkdir Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qry GhlbishRadioTV-unsigned.ipa Payload
-      - uses: actions/upload-artifact@v7
-        with:
-          name: GhlbishRadioTV-ios
-          path: GhlbishRadioTV-unsigned.ipa
-          retention-days: 14
+      - name: Offer it for download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)
+          file="GhlbishRadioTV-$version.ipa"
+          mv GhlbishRadioTV-unsigned.ipa "$file"
+          gh release view "ios-$version" > /dev/null 2>&1 ||
+            gh release create "ios-$version" --prerelease --target "$GITHUB_SHA" \
+              --title "iOS $version" --notes "Unsigned test build. Sign it with your own Apple ID to install it, for example with Sideloadly."
+          gh release upload "ios-$version" "$file" --clobber
