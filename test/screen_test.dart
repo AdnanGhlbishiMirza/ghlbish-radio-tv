@@ -1,0 +1,151 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:live_player/models/station.dart';
+import 'package:live_player/player/live_player.dart';
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
+
+/// Opens every link except those containing "broken".
+class _FakeVideo extends VideoPlayerPlatform {
+  final _events = <int, StreamController<VideoEvent>>{};
+  final calls = <String>[];
+  VideoViewType? viewType;
+
+  void send(VideoEvent event) => _events.values.last.add(event);
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  Future<int?> createWithOptions(VideoCreationOptions options) async {
+    final id = _events.length;
+    viewType = options.viewType;
+    final events = _events[id] = StreamController<VideoEvent>();
+    if (options.dataSource.uri!.contains('broken')) {
+      events.addError(PlatformException(code: 'broken', message: 'broken'));
+    } else {
+      events.add(
+        VideoEvent(eventType: VideoEventType.initialized, duration: const Duration(hours: 1), size: const Size(16, 9)),
+      );
+    }
+    return id;
+  }
+
+  @override
+  Stream<VideoEvent> videoEventsFor(int playerId) => _events[playerId]!.stream;
+  @override
+  Future<void> play(int playerId) async => calls.add('play');
+  @override
+  Future<void> pause(int playerId) async => calls.add('pause');
+  @override
+  Future<void> setLooping(int playerId, bool looping) async {}
+  @override
+  Future<void> setMixWithOthers(bool mixWithOthers) async {}
+  @override
+  Future<void> setVolume(int playerId, double volume) async {}
+  @override
+  Future<void> setPlaybackSpeed(int playerId, double speed) async {}
+  @override
+  Future<void> seekTo(int playerId, Duration position) async {}
+  @override
+  Future<Duration> getPosition(int playerId) async => Duration.zero;
+  @override
+  Future<void> dispose(int playerId) async {}
+}
+
+Station _station(Kind kind, String url) => Station(id: url, name: url, kind: kind, urls: [url]);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final told = <bool>[];
+
+  setUp(() {
+    told.clear();
+    VideoPlayerPlatform.instance = _FakeVideo();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('app.bathmubashir/window'),
+      (call) async {
+        if (call.method == 'tvShowing') told.add(call.arguments as bool);
+        return null;
+      },
+    );
+  });
+
+  test('the screen stays on while TV plays, and may sleep when it is paused or closed', () async {
+    final player = LivePlayer(null);
+    await player.play(_station(Kind.tv, 'https://a.tv/live.m3u8'));
+    expect(player.status, PlayStatus.playing);
+    expect(told, [true]);
+    await player.pause();
+    expect(told, [true, false]);
+    await player.resume();
+    expect(told, [true, false, true]);
+    await player.play(_station(Kind.tv, 'https://b.tv/live.m3u8'));
+    expect(told, [true, false, true], reason: 'changing channel must not let it sleep');
+    await player.stop();
+    expect(told, [true, false, true, false]);
+  });
+
+  test('a channel that waits for data is loading, not paused', () async {
+    final video = VideoPlayerPlatform.instance as _FakeVideo;
+    final player = LivePlayer(null);
+    await player.play(_station(Kind.tv, 'https://a.tv/live.m3u8'));
+    video.send(VideoEvent(eventType: VideoEventType.bufferingStart));
+    video.send(VideoEvent(eventType: VideoEventType.isPlayingStateUpdate, isPlaying: false));
+    await Future<void>.delayed(Duration.zero);
+    expect(player.status, PlayStatus.loading);
+    expect(told, [true]);
+    video.send(VideoEvent(eventType: VideoEventType.bufferingEnd));
+    video.send(VideoEvent(eventType: VideoEventType.isPlayingStateUpdate, isPlaying: true));
+    await Future<void>.delayed(Duration.zero);
+    expect(player.status, PlayStatus.playing);
+    expect(told.last, isTrue);
+  });
+
+  test('the screen may sleep when a channel fails', () async {
+    final player = LivePlayer(null);
+    await player.play(_station(Kind.tv, 'https://broken.tv/live.m3u8'));
+    expect(player.status, PlayStatus.failed);
+    expect(told, [true, false]);
+  });
+
+  test('radio leaves the screen alone', () async {
+    final player = LivePlayer(null);
+    await player.play(_station(Kind.radio, 'https://a.fm/live.mp3'));
+    expect(told, isEmpty);
+  });
+
+  Future<void> tellHidden(bool hidden) => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .handlePlatformMessage(
+        'app.bathmubashir/window',
+        const StandardMethodCodec().encodeMethodCall(MethodCall('hidden', hidden)),
+        (_) {},
+      );
+
+  test('on iOS, TV left without a floating window pauses and continues on return', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final video = VideoPlayerPlatform.instance as _FakeVideo;
+    final player = LivePlayer(null);
+    await player.play(_station(Kind.tv, 'https://a.tv/live.m3u8'));
+    expect(video.viewType, VideoViewType.platformView);
+    video.calls.clear();
+    await tellHidden(true);
+    expect(video.calls, ['pause']);
+    await tellHidden(false);
+    expect(video.calls, ['pause', 'play']);
+  });
+
+  test('on iOS, TV the user paused stays paused on return', () async {
+    final video = VideoPlayerPlatform.instance as _FakeVideo;
+    final player = LivePlayer(null);
+    await player.play(_station(Kind.tv, 'https://a.tv/live.m3u8'));
+    await player.pause();
+    video.calls.clear();
+    await tellHidden(true);
+    await tellHidden(false);
+    expect(video.calls, isEmpty);
+  });
+}

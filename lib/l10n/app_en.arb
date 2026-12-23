@@ -1,0 +1,153 @@
+{
+  "@@locale": "en",
+  "appTitle": "Ghlbish Radio & TV",
+  "tabTv": "TV",
+  "tabRadio": "Radio",
+  "tabFavorites": "Favorites",
+  "kindTv": "TV",
+  "kindRadio": "Radio",
+  "searchTv": "Search channels",
+  "searchRadio": "Search radio stations",
+  "clearSearch": "Clear search",
+  "searchOnline": "Search online for “{query}”",
+  "@searchOnline": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "favoritesEmpty": "Tap the heart next to a channel or station to keep it here.",
+  "noResults": "No results.",
+  "fieldCountry": "Country",
+  "fieldCity": "City",
+  "fieldLanguage": "Language",
+  "fieldCategory": "Category",
+  "fieldName": "Name",
+  "unknown": "Not specified",
+  "arrangedBy": "Sort: {field}",
+  "@arrangedBy": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "arrangeTitle": "Sort the list by",
+  "sourceMine": "My list",
+  "sourceDirectory": "World directory",
+  "sourceQuran": "Quran radios",
+  "chooseCountry": "Choose a country",
+  "loadFailed": "Could not load the list. Check your internet connection.",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "saveToMine": "Save to my list",
+  "optionsFor": "Options for {name}",
+  "@optionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteAdd": "Add {name} to favorites",
+  "@favoriteAdd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteRemove": "Remove {name} from favorites",
+  "@favoriteRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addOrImport": "Add or import stations",
+  "addStation": "Add a station",
+  "editStation": "Edit station",
+  "importFile": "Import from M3U or Excel file",
+  "importLink": "Import from a link",
+  "importTitle": "Import stations",
+  "importAction": "Import",
+  "importUrlLabel": "Link to an M3U list or Excel file",
+  "importKind": "What does the list contain?",
+  "kindAuto": "Detect",
+  "restore": "Restore original channels",
+  "restored": "The original channels are back.",
+  "imported": "Added — TV: {tv}, radio: {radio}. Duplicates skipped: {skipped}.",
+  "@imported": {
+    "placeholders": {
+      "tv": {
+        "type": "int"
+      },
+      "radio": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "errorOpen": "Could not open the file or link.",
+  "errorEmpty": "No stations were found in the file.",
+  "errorFormat": "File not recognised. It must be an M3U list, or a table whose first row has “Name” and “URL”.",
+  "errorOldExcel": "This is an old Excel file (xls). Save it as xlsx and try again.",
+  "errorBrokenExcel": "The Excel file could not be read.",
+  "errorTooLarge": "The file is too large.",
+  "logoLink": "Logo link (optional)",
+  "streamLinks": "Stream link",
+  "chooseField": "Choose {field}",
+  "@chooseField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "clearFilter": "Clear {field} filter",
+  "@clearFilter": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLoading": "Connecting…",
+  "statusPlaying": "Live",
+  "statusPaused": "Paused",
+  "statusFailed": "This stream is not available right now",
+  "failedHint": "The stream is off the air, or blocked in your country.",
+  "play": "Play",
+  "pause": "Pause",
+  "stop": "Stop and close",
+  "back": "Back to the list",
+  "fullscreen": "Full screen",
+  "exitFullscreen": "Exit full screen",
+  "appTheme": "App theme",
+  "themeSystem": "Same as phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "appLanguage": "App language",
+  "systemLanguage": "Phone language",
+  "categoryGeneral": "General",
+  "categoryNews": "News",
+  "categoryEntertainment": "Entertainment",
+  "categoryQuran": "Quran",
+  "categoryReligious": "Religious",
+  "categorySports": "Sports",
+  "categoryKids": "Kids",
+  "categoryMovies": "Movies & series",
+  "categoryDocumentary": "Documentary",
+  "categoryMusic": "Music",
+  "categoryCulture": "Culture",
+  "categoryEducation": "Education",
+  "categoryBusiness": "Business",
+  "streamLinksHelp": "Backup links can go on new lines."
+}

@@ -1,0 +1,184 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:video_player/video_player.dart';
+
+import '../app_state.dart';
+import '../l10n/app_localizations.dart';
+import '../models/station.dart';
+import '../player/live_player.dart';
+import 'labels.dart';
+import 'player_widgets.dart';
+
+class PlayerScreen extends StatefulWidget {
+  const PlayerScreen(this.state, this.station, {required this.onClose, super.key});
+  final AppState state;
+  final Station station;
+  final VoidCallback onClose;
+
+  @override
+  State<PlayerScreen> createState() => _PlayerScreenState();
+}
+
+class _PlayerScreenState extends State<PlayerScreen> {
+  bool _fullscreen = false;
+  bool _controls = true;
+  Timer? _hide;
+
+  LivePlayer get player => widget.state.player;
+
+  @override
+  void initState() {
+    super.initState();
+    _showControls(true);
+  }
+
+  /// Controls leave the picture by themselves, but stay while it is paused or loading.
+  void _showControls(bool on) {
+    _hide?.cancel();
+    if (on) _hide = Timer(const Duration(seconds: 4), () => setState(() => _controls = false));
+    _controls = on;
+  }
+
+  void _setFullscreen(bool on) {
+    setState(() {
+      _fullscreen = on;
+      _showControls(true);
+    });
+    SystemChrome.setEnabledSystemUIMode(on ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge);
+    SystemChrome.setPreferredOrientations(
+      on ? const [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight] : const [],
+    );
+  }
+
+  @override
+  void dispose() {
+    _hide?.cancel();
+    if (_fullscreen) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      SystemChrome.setPreferredOrientations(const []);
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Strings.of(context);
+    final station = widget.station;
+    final tv = station.kind == Kind.tv;
+    if (tv && player.inPip) return ColoredBox(color: Colors.black, child: _picture(t, controls: false));
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _fullscreen ? _setFullscreen(false) : widget.onClose();
+      },
+      child: tv && _fullscreen
+          ? Scaffold(backgroundColor: Colors.black, body: _picture(t, controls: true))
+          : _page(context, t, station, tv),
+    );
+  }
+
+  Widget _page(BuildContext context, Strings t, Station station, bool tv) {
+    final text = Theme.of(context).textTheme;
+    final info = [
+      Text(widget.state.names.title(station), style: text.headlineSmall, textAlign: TextAlign.center),
+      const SizedBox(height: 4),
+      Text(widget.state.summary(t, station), textAlign: TextAlign.center),
+      const SizedBox(height: 8),
+      StatusText(player),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(icon: const Icon(Icons.keyboard_arrow_down), tooltip: t.back, onPressed: widget.onClose),
+        actions: [FavoriteButton(widget.state, station)],
+      ),
+      body: SafeArea(
+        child: tv
+            ? ListView(
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+                      child: AspectRatio(aspectRatio: 16 / 9, child: _picture(t, controls: true)),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: 24), child: Column(children: info)),
+                ],
+              )
+            : Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    children: [
+                      StationBadge(station, size: 180),
+                      const SizedBox(height: 32),
+                      ...info,
+                      if (player.nowPlaying case final text? when player.status != PlayStatus.failed) ...[const SizedBox(height: 16), NowPlaying(text)],
+                      const SizedBox(height: 24),
+                      PlayPauseButton(player, size: 56),
+                    ],
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _picture(Strings t, {required bool controls}) {
+    final video = player.video;
+    final failed = player.status == PlayStatus.failed;
+    final showControls = controls && !failed && (_controls || player.status != PlayStatus.playing);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => setState(() => _showControls(!_controls)),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: Colors.black),
+          if (video != null && !failed)
+            Center(
+              child: AspectRatio(
+                aspectRatio: video.value.aspectRatio,
+                child: VideoPlayer(video),
+              ),
+            ),
+          if (failed)
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 12,
+              children: [
+                Text(t.failedHint, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
+                if (controls) FilledButton(onPressed: player.toggle, child: Text(t.retry)),
+              ],
+            )
+          else if (showControls) ...[
+            Center(
+              child: DecoratedBox(
+                decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                child: IconTheme(
+                  data: const IconThemeData(color: Colors.white),
+                  child: PlayPauseButton(player, size: 40),
+                ),
+              ),
+            ),
+          ] else if (player.status == PlayStatus.loading)
+            const Center(child: CircularProgressIndicator()),
+          if (controls && (showControls || failed))
+            Align(
+              alignment: AlignmentDirectional.bottomEnd,
+              child: IconButton(
+                icon: Icon(_fullscreen ? Icons.fullscreen_exit : Icons.fullscreen, color: Colors.white),
+                style: IconButton.styleFrom(backgroundColor: Colors.black54),
+                tooltip: _fullscreen ? t.exitFullscreen : t.fullscreen,
+                onPressed: () => _setFullscreen(!_fullscreen),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

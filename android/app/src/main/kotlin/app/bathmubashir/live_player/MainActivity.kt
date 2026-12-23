@@ -1,0 +1,69 @@
+package app.bathmubashir.live_player
+
+import android.Manifest
+import android.app.PictureInPictureParams
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.os.Build
+import android.util.Rational
+import android.view.WindowManager
+import com.ryanheise.audioservice.AudioServiceActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+/** Picture-in-picture and a lit screen for TV, and the notification permission; everything else is in Dart. */
+class MainActivity : AudioServiceActivity() {
+    private var channel: MethodChannel? = null
+    private var tvShowing = false
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.bathmubashir/window").apply {
+            setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "tvShowing" -> {
+                        tvShowing = call.arguments as Boolean
+                        keepScreenOn(tvShowing)
+                        result.success(null)
+                    }
+                    "askNotifications" -> {
+                        askNotifications()
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
+    }
+
+    /** Watching TV involves no touches, so the phone would dim and lock. Radio needs no screen. */
+    private fun keepScreenOn(on: Boolean) {
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        if (on) window.addFlags(flag) else window.clearFlags(flag)
+    }
+
+    /** Without this permission radio still plays, but its notification controls stay hidden. */
+    private fun askNotifications() {
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(permission), 1)
+        }
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (tvShowing && Build.VERSION.SDK_INT >= 26 &&
+            packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+        ) {
+            // Throws when the user switched picture-in-picture off for this app; TV then just pauses.
+            runCatching {
+                enterPictureInPictureMode(PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9)).build())
+            }
+        }
+    }
+
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        channel?.invokeMethod("pip", isInPictureInPictureMode)
+    }
+}

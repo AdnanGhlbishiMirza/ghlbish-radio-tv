@@ -1,0 +1,221 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:live_player/app_state.dart';
+import 'package:live_player/data/station_store.dart';
+import 'package:live_player/l10n/app_localizations.dart';
+import 'package:live_player/main.dart';
+import 'package:live_player/models/station.dart';
+import 'package:live_player/player/live_player.dart';
+import 'package:live_player/ui/labels.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Set SHOTS to a folder to also save a picture of each screen there.
+final shots = Platform.environment['SHOTS'];
+
+Future<void> shoot(WidgetTester tester, String name) async {
+  if (shots == null) return;
+  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const Key('shot')));
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 2);
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('$shots/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  late AppState state;
+  late Directory folder;
+
+  setUpAll(() async {
+    if (shots == null) return;
+    Future<ByteData> font(String path) async => ByteData.sublistView(File(path).readAsBytesSync());
+    await (FontLoader('Roboto')..addFont(font('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))).load();
+    final icons = '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+    await (FontLoader('MaterialIcons')..addFont(font(icons))).load();
+  });
+
+  Future<void> start(WidgetTester tester, String language) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async {
+      folder = Directory.systemTemp.createTempSync();
+      state = await AppState.load(store: StationStore(folder), player: LivePlayer(null));
+    });
+    state.locale = Locale(language);
+    await tester.pumpWidget(RepaintBoundary(key: const Key('shot'), child: LiveApp(state)));
+    await tester.pumpAndSettle();
+  }
+
+  for (final code in uiLanguages.keys) {
+    testWidgets('opens in $code with the right direction and no overflow', (tester) async {
+      await start(tester, code);
+      final context = tester.element(find.byType(NavigationBar));
+      expect(Directionality.of(context), code == 'ar' || code == 'ckb' ? TextDirection.rtl : TextDirection.ltr);
+      final t = Strings.of(context);
+      expect(find.text(t.searchTv), findsOneWidget);
+      expect(find.textContaining('${state.names.country('IQ')} ('), findsNothing, reason: 'sorted by country, not first');
+      await shoot(tester, 'tv_$code');
+      await tester.tap(find.byTooltip(t.addOrImport));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.addStation));
+      await tester.pumpAndSettle();
+      expect(find.text(t.streamLinks), findsOneWidget);
+      await shoot(tester, 'add_$code');
+    });
+  }
+
+  testWidgets('filter by country and city, then search', (tester) async {
+    await start(tester, 'ar');
+    await tester.tap(find.text('الدولة').first);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('العراق'), 100, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('العراق').last);
+    await tester.pumpAndSettle();
+    expect(find.text('العراقية'), findsOneWidget);
+    expect(find.text('الجزيرة'), findsNothing);
+    await shoot(tester, 'filter_iraq');
+    await tester.tap(find.text('المدينة').first);
+    await tester.pumpAndSettle();
+    await shoot(tester, 'pick_city');
+    await tester.tap(find.text('أربيل').last);
+    await tester.pumpAndSettle();
+    expect(find.text('رووداو'), findsOneWidget);
+    expect(find.text('العراقية'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'rudaw');
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsOneWidget);
+  });
+
+  testWidgets('edit a bundled station, delete it, restore it', (tester) async {
+    await start(tester, 'en');
+    await tester.enterText(find.byType(TextField), 'rudaw');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Options for Rudaw'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Name'), 'Rudaw HD');
+    await tester.enterText(find.widgetWithText(TextField, 'City'), 'سلێمانی');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rudaw HD'), findsWidgets);
+    final edited = state.library.singleWhere((s) => s.name == 'Rudaw HD');
+    expect((edited.city, edited.country), ('Sulaymaniyah', 'IQ'));
+    state.deleteStation(edited);
+    await tester.pumpAndSettle();
+    expect(find.text('Rudaw HD'), findsNothing);
+    state.restoreBundled();
+    await tester.pump();
+    expect(find.text('Rudaw'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 7));
+  });
+
+  testWidgets('import skips duplicates and says so', (tester) async {
+    await start(tester, 'tr');
+    final known = state.library.first.urls.first;
+    const m3u = '#EXTM3U\n#EXTINF:-1 radio="true",Yeni\nhttps://n.tv/r\n#EXTINF:-1,Eski\n';
+    await tester.runAsync(() => state.importFrom(() async => utf8.encode('$m3u$known'), null));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(state.library.first.name, 'Yeni');
+    expect(state.library.first.kind, Kind.radio);
+    expect(find.text('Eklendi: TV 0, radyo 1. Atlanan yinelenenler: 1.'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 7));
+  });
+
+  testWidgets('a station imported before it shipped with the app is listed once', (tester) async {
+    await start(tester, 'en');
+    final shipped = state.library.lastWhere((s) => s.logo.isNotEmpty);
+    final count = state.library.length;
+    int copies() => state.library.where((s) => s.urls.contains(shipped.urls.first)).length;
+    final own = Station(id: 'custom:${shipped.urls.first}', name: 'Mine', kind: shipped.kind, urls: [shipped.urls.first]);
+    state.saveStation(own);
+    expect(state.library.first.logo, shipped.logo, reason: 'its copy shows the same logo');
+    expect((copies(), state.library.length), (1, count));
+    expect(state.library.first.name, 'Mine');
+    state.deleteStation(own);
+    expect(copies(), 0);
+    state.restoreBundled();
+    expect(copies(), 1);
+    await tester.pumpAndSettle(const Duration(seconds: 7));
+  });
+
+  testWidgets('theme follows the phone until the user picks one', (tester) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await start(tester, 'ar');
+    Brightness shown() => Theme.of(tester.element(find.byType(NavigationBar))).brightness;
+    expect(shown(), Brightness.light);
+    await shoot(tester, 'light_ar');
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.dark);
+
+    await tester.tap(find.byTooltip('سمة التطبيق'));
+    await tester.pumpAndSettle();
+    await shoot(tester, 'pick_theme');
+    await tester.tap(find.text('فاتحة'));
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.light);
+    await tester.tap(find.text('إذاعات').last);
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      for (final image in tester.widgetList<Image>(find.byType(Image))) {
+        await precacheImage(image.image, tester.element(find.byType(NavigationBar)));
+      }
+    });
+    await tester.pumpAndSettle();
+    await shoot(tester, 'light_radio');
+  });
+
+  test('language and theme are remembered together', () async {
+    final store = StationStore(Directory.systemTemp.createTempSync());
+    final state = await AppState.load(store: store, player: LivePlayer(null));
+    expect((state.themeMode, state.locale), (ThemeMode.system, null));
+    state.setThemeMode(ThemeMode.light);
+    state.setLocale(const Locale('ku'));
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final next = await AppState.load(store: store, player: LivePlayer(null));
+    expect((next.themeMode, next.locale), (ThemeMode.light, const Locale('ku')));
+  });
+
+  testWidgets('a stream that cannot open ends in a clear message', (tester) async {
+    await start(tester, 'ar');
+    await tester.runAsync(() => state.player.play(state.library.firstWhere((s) => s.kind == Kind.radio)));
+    await tester.pump();
+    expect(state.player.status, PlayStatus.failed);
+    expect(find.text('البث غير متاح الآن'), findsOneWidget);
+    await shoot(tester, 'mini_failed');
+    await tester.tap(find.text('البث غير متاح الآن'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('إعادة المحاولة'), findsOneWidget);
+    await shoot(tester, 'radio_player');
+
+    state.player.status = PlayStatus.playing;
+    state.player.showStreamText('كاظم الساهر - أنا وليلى');
+    await tester.pump();
+    expect(find.text('كاظم الساهر - أنا وليلى'), findsOneWidget);
+    await tester.runAsync(() => precacheImage(AssetImage(state.player.current!.logo), tester.element(find.byType(Image).first)));
+    await tester.pump();
+    await shoot(tester, 'now_playing');
+    await tester.tap(find.byTooltip('رجوع إلى القائمة'));
+    await tester.pump();
+    expect(find.text('كاظم الساهر - أنا وليلى'), findsOneWidget, reason: 'also on the small player');
+    await tester.runAsync(() => state.player.stop());
+    await tester.pump();
+    expect(state.player.nowPlaying, isNull);
+  });
+
+  testWidgets('radio tab', (tester) async {
+    await start(tester, 'ckb');
+    await tester.tap(find.text('ڕادیۆ').last);
+    await tester.pumpAndSettle();
+    await shoot(tester, 'radio_ckb');
+  });
+}

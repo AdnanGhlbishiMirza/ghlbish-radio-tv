@@ -1,0 +1,269 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:video_player/video_player.dart';
+
+import '../data/stream_text.dart';
+import '../models/station.dart';
+import 'radio_handler.dart';
+
+enum PlayStatus { idle, loading, playing, paused, failed }
+
+/// Plays one station at a time: radio through [RadioHandler], TV through a video player.
+/// Tries each of a station's links in turn, and rejoins once if a running stream drops.
+class LivePlayer extends ChangeNotifier {
+  LivePlayer(this._radio) {
+    _radio?.onResume = resume;
+    _radio?.onStop = () async => _reset();
+    _radio?.player.playerStateStream.listen(_onRadioState);
+    _radio?.player.icyMetadataStream.listen((data) => showStreamText(data?.info?.title));
+    _radio?.player.errorStream.listen((_) => _onDropped(_session));
+    _native.setMethodCallHandler((call) async {
+      if (call.method == 'pip') {
+        inPip = call.arguments as bool;
+        notifyListeners();
+      } else if (call.method == 'hidden') {
+        await _onHidden(call.arguments as bool);
+      }
+    });
+  }
+
+  static const _native = MethodChannel('app.bathmubashir/window');
+  static const _openTimeout = Duration(seconds: 20);
+
+  final RadioHandler? _radio;
+
+  /// Text for the media notification, in the interface language.
+  (String title, String subtitle) Function(Station) describe = (s) => (s.name, '');
+
+  Station? current;
+  PlayStatus status = PlayStatus.idle;
+  VideoPlayerController? video;
+  bool inPip = false;
+
+  /// The song or programme the radio stream names, if it does.
+  String? nowPlaying;
+
+  /// Raised whenever playback restarts, so that late answers from an older attempt are ignored.
+  int _session = 0;
+  bool _opening = false;
+  bool _rejoined = false;
+  bool _tvShowing = false;
+  bool _pausedByHiding = false;
+
+  /// iOS says when TV is left without a floating window, since only it knows whether one opened.
+  Future<void> _onHidden(bool hidden) async {
+    final video = this.video;
+    if (hidden) {
+      _pausedByHiding = video?.value.isPlaying ?? false;
+      if (_pausedByHiding) await video?.pause();
+    } else if (_pausedByHiding) {
+      _pausedByHiding = false;
+      await video?.play();
+    }
+  }
+
+  @visibleForTesting
+  void showStreamText(String? raw) {
+    final station = current;
+    // Text that arrives while a link is opening may belong to the one before it; _start asks again.
+    if (_opening) return;
+    final text = station?.kind == Kind.radio ? streamText(raw, station!) : null;
+    if (text == nowPlaying) return;
+    nowPlaying = text;
+    _radio?.showText(text);
+    notifyListeners();
+  }
+
+  Future<void> play(Station station) async {
+    if (station.id == current?.id && (status == PlayStatus.playing || status == PlayStatus.loading)) return;
+    current = station;
+    _rejoined = false;
+    if (station.kind == Kind.radio) unawaited(_tellNative('askNotifications'));
+    await _start();
+  }
+
+  Future<void> resume() async {
+    if (current == null) return;
+    _rejoined = false;
+    await _start();
+  }
+
+  Future<void> pause() async {
+    if (status == PlayStatus.loading) {
+      _session++;
+      _opening = false;
+      await _closeVideo();
+      await _radio?.player.stop();
+    } else {
+      await video?.pause();
+      await _radio?.pause();
+    }
+    _setStatus(PlayStatus.paused);
+  }
+
+  Future<void> toggle() =>
+      status == PlayStatus.playing || status == PlayStatus.loading ? pause() : resume();
+
+  Future<void> stop() async {
+    await _reset();
+    await _radio?.halt();
+  }
+
+  /// Swaps in the edited version of the station being played.
+  Future<void> replaceCurrent(Station station) async {
+    final before = current;
+    if (before?.id != station.id) return;
+    current = station;
+    if (listEquals(before!.urls, station.urls) && before.kind == station.kind) {
+      notifyListeners();
+    } else {
+      await _start();
+    }
+  }
+
+  Future<void> _start() async {
+    final session = ++_session;
+    final station = current!;
+    _opening = true;
+    nowPlaying = null;
+    _setStatus(PlayStatus.loading);
+    await _closeVideo();
+    if (station.kind == Kind.tv) {
+      await _radio?.halt();
+    } else {
+      await _radio?.player.stop();
+    }
+    for (final url in station.urls) {
+      if (session != _session) return;
+      try {
+        await (station.kind == Kind.tv ? _openTv(station, url, session) : _openRadio(station, url, session));
+        if (session == _session) {
+          _opening = false;
+          if (station.kind == Kind.radio) showStreamText(_radio?.player.icyMetadata?.info?.title);
+        }
+        return;
+      } on Exception catch (e) {
+        debugPrint('Could not play $url: $e');
+      }
+    }
+    if (session != _session) return;
+    _opening = false;
+    _setStatus(PlayStatus.failed);
+  }
+
+  Future<void> _openRadio(Station station, String url, int session) async {
+    final radio = _radio;
+    if (radio == null) throw PlatformException(code: 'no-radio');
+    final (title, subtitle) = describe(station);
+    await radio.open(station, url, title: title, subtitle: subtitle).timeout(_openTimeout);
+    if (session != _session) return;
+    // play() only completes when playback ends.
+    unawaited(radio.player.play().catchError((_) {}));
+    _setStatus(PlayStatus.playing);
+  }
+
+  Future<void> _openTv(Station station, String url, int session) async {
+    final hls = station.hls || url.toLowerCase().contains('.m3u8');
+    // The floating window on iOS needs a native video view, and must be allowed to outlive the app's screen.
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    final controller = VideoPlayerController.networkUrl(
+      Uri.parse(url),
+      formatHint: hls ? VideoFormat.hls : null,
+      httpHeaders: station.headers,
+      viewType: ios ? VideoViewType.platformView : VideoViewType.textureView,
+      videoPlayerOptions: ios ? VideoPlayerOptions(allowBackgroundPlayback: true) : null,
+    );
+    try {
+      await controller.initialize().timeout(_openTimeout);
+    } catch (_) {
+      unawaited(controller.dispose());
+      rethrow;
+    }
+    if (session != _session) {
+      await controller.dispose();
+      return;
+    }
+    video = controller;
+    controller.addListener(() => _onVideoValue(controller, session));
+    await controller.play();
+    _setStatus(PlayStatus.playing);
+  }
+
+  void _onVideoValue(VideoPlayerController controller, int session) {
+    if (session != _session || _opening) return;
+    final value = controller.value;
+    if (value.hasError || value.isCompleted) {
+      _onDropped(session);
+    } else if (value.isBuffering) {
+      // Android also reports "not playing" while it waits for data.
+      _setStatus(PlayStatus.loading);
+    } else if (value.isPlaying) {
+      _setStatus(PlayStatus.playing);
+    } else {
+      _setStatus(PlayStatus.paused);
+    }
+  }
+
+  void _onRadioState(PlayerState state) {
+    if (_opening || current?.kind != Kind.radio || status == PlayStatus.failed) return;
+    if (state.processingState == ProcessingState.completed) {
+      _onDropped(_session);
+    } else if (!state.playing) {
+      _setStatus(PlayStatus.paused);
+    } else {
+      final ready = state.processingState == ProcessingState.ready;
+      _setStatus(ready ? PlayStatus.playing : PlayStatus.loading);
+    }
+  }
+
+  void _onDropped(int session) {
+    if (session != _session || _opening || current == null) return;
+    if (_rejoined) {
+      _session++;
+      _setStatus(PlayStatus.failed);
+    } else {
+      _rejoined = true;
+      unawaited(_start());
+    }
+  }
+
+  Future<void> _reset() async {
+    _session++;
+    _opening = false;
+    current = null;
+    nowPlaying = null;
+    _setStatus(PlayStatus.idle);
+    await _closeVideo();
+  }
+
+  Future<void> _closeVideo() async {
+    final old = video;
+    if (old == null) return;
+    video = null;
+    // Let the screen drop the old picture before its player goes away.
+    notifyListeners();
+    await old.dispose();
+  }
+
+  void _setStatus(PlayStatus next) {
+    final tvActive = current?.kind == Kind.tv && (next == PlayStatus.playing || next == PlayStatus.loading);
+    if (tvActive != _tvShowing) {
+      _tvShowing = tvActive;
+      unawaited(_tellNative('tvShowing', tvActive));
+    }
+    if (status == next) return;
+    status = next;
+    notifyListeners();
+  }
+
+  Future<void> _tellNative(String method, [Object? argument]) async {
+    try {
+      await _native.invokeMethod<void>(method, argument);
+    } on MissingPluginException {
+      // iOS has no 'askNotifications', and tests have no native side.
+    }
+  }
+}
