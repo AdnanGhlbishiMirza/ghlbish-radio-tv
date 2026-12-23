@@ -35,6 +35,10 @@ jobs:
             grep -q '^DONE' out/result.tsv && break
             xcrun simctl spawn "$id" launchctl list | grep -q livePlayer || { echo stopped > out/stopped.txt; break; }
           done
+          grep '^BAD' out/result.tsv | cut -f9 | while read -r url; do
+            printf '%s\t' "$url"
+            curl -sL --http0.9 -m 8 -r 0-60000 -o /dev/null -w '%{http_code}\t%{content_type}\t%{size_download}\t%{errormsg}\n' "$url" < /dev/null || true
+          done > out/curl.tsv
           cp ~/Library/Logs/DiagnosticReports/Runner* out/ 2>/dev/null || true
       - name: Keep the result on a branch
         if: always()

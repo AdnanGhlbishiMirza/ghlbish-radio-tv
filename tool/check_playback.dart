@@ -10,6 +10,7 @@ import 'package:live_player/models/station.dart';
 import 'package:live_player/player/live_player.dart';
 import 'package:live_player/player/radio_handler.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,9 +36,15 @@ Future<void> main() async {
   runApp(LiveApp(state));
   await Future<void>.delayed(const Duration(seconds: 3));
 
-  Duration position() => player.current?.kind == Kind.tv
-      ? player.video?.value.position ?? Duration.zero
-      : radio.player.position;
+  // The players' own positions stand still on live streams, whose length iOS does not know.
+  Future<Duration> position() async {
+    if (player.current?.kind == Kind.tv) {
+      final video = player.video;
+      return video == null ? Duration.zero : await VideoPlayerPlatform.instance.getPosition(video.playerId);
+    }
+    final event = radio.player.playbackEvent;
+    return event.bufferedPosition > event.updatePosition ? event.bufferedPosition : event.updatePosition;
+  }
 
   final all = [...state.library];
   // TV and radio take turns, so an early stop still says something about both.
@@ -57,17 +64,17 @@ Future<void> main() async {
     final status = player.status;
     var advanced = Duration.zero;
     if (status == PlayStatus.playing) {
-      final from = position();
+      final from = player.current!.kind == Kind.tv ? await position() : Duration.zero;
       final wait = Stopwatch()..start();
       while (advanced < const Duration(seconds: 2) && wait.elapsed.inSeconds < 8) {
         await Future<void>.delayed(const Duration(milliseconds: 250));
-        advanced = position() - from;
+        advanced = await position() - from;
       }
     }
-    final ok = status == PlayStatus.playing && advanced >= const Duration(seconds: 1);
+    final ok = player.status == PlayStatus.playing && advanced >= const Duration(seconds: 1);
     final size = player.video?.value.size;
     write([
-      ok ? 'OK' : 'BAD', s.kind.name, s.country, s.latin.isEmpty ? s.name : s.latin, status.name, opened,
+      ok ? 'OK' : 'BAD', s.kind.name, s.country, s.latin.isEmpty ? s.name : s.latin, '${status.name}/${player.status.name}', opened,
       advanced.inMilliseconds, size == null ? '-' : '${size.width.toInt()}x${size.height.toInt()}',
       s.urls.first, errors.join(' || '),
     ]);
