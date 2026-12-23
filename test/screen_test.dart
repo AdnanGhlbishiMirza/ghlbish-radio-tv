@@ -12,6 +12,7 @@ class _FakeVideo extends VideoPlayerPlatform {
   final _events = <int, StreamController<VideoEvent>>{};
   final calls = <String>[];
   VideoViewType? viewType;
+  Duration length = const Duration(hours: 1);
 
   void send(VideoEvent event) => _events.values.last.add(event);
 
@@ -27,7 +28,7 @@ class _FakeVideo extends VideoPlayerPlatform {
       events.addError(PlatformException(code: 'broken', message: 'broken'));
     } else {
       events.add(
-        VideoEvent(eventType: VideoEventType.initialized, duration: const Duration(hours: 1), size: const Size(16, 9)),
+        VideoEvent(eventType: VideoEventType.initialized, duration: length, size: const Size(16, 9)),
       );
     }
     return id;
@@ -148,4 +149,19 @@ void main() {
     await tellHidden(false);
     expect(video.calls, isEmpty);
   });
+
+  for (final length in [Duration.zero, const Duration(milliseconds: -9223372036854775)]) {
+    test('a live channel without a length ($length) keeps playing', () async {
+      final video = VideoPlayerPlatform.instance as _FakeVideo;
+      video.length = length;
+      final player = LivePlayer(null);
+      await player.play(_station(Kind.tv, 'https://a.tv/live.m3u8'));
+      final playing = player.video;
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      expect(playing!.value.isCompleted, isTrue, reason: 'the video player mistakes it for finished');
+      expect(player.status, PlayStatus.playing);
+      expect(player.video, same(playing), reason: 'it must not be opened again');
+      await player.stop();
+    });
+  }
 }
