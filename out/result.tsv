@@ -1,0 +1,196 @@
+OK	tv	IQ	Al Iraqia News	playing/playing	3939	2167	1280x720	https://imn-live.esite-lab.com/hls/iraqia-news.m3u8	
+OK	radio	IQ	Sumer FM	playing/playing	3406	6635	-	https://l3.itworkscdn.net/itwaudio/9012/stream	
+OK	tv	IQ	Al Iraqia	playing/playing	2007	2175	1280x720	https://imn-live.esite-lab.com/hls/iraqia-general.m3u8	
+BAD	radio	IQ	Al Mirbad Radio	failed/failed	2016	0	-	https://edge.mixlr.com/channel/ufjsc	Could not play https://edge.mixlr.com/channel/ufjsc: (-1100) The requested URL was not found on this server.
+OK	tv	IQ	Rudaw	playing/playing	3394	2240	1920x1080	https://live.rudaw.net/hls/rudaw-tv/master.m3u8	
+BAD	radio	IQ	Alkafeel Radio	failed/failed	1709	0	-	http://stream.alkafeel.net/live/radio/manifest.m3u8	Could not play http://stream.alkafeel.net/live/radio/manifest.m3u8: (-1100) The requested URL was not found on this server.
+OK	tv	IQ	Al Iraqia Sports	playing/playing	1362	2050	1280x720	https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8	
+BAD	radio	IQ	Rudaw Radio	failed/failed	1061	0	-	https://l3.itworkscdn.net/itwaudio/9006/stream	Could not play https://l3.itworkscdn.net/itwaudio/9006/stream: (-1013) The operation couldn’t be completed. (NSURLErrorDomain error -1013.) || Could not play http://audiostreaming.itworkscdn.com:9006/: (-1013) The operation couldn’t be completed. (NSURLErrorDomain error -1013.)
+OK	tv	IQ	UTV	playing/playing	2111	2043	1920x1080	https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8	
+OK	radio	IQ	Dengi Kurdsat	playing/playing	2815	5616	-	http://uk3.internet-radio.com:8011/stream	
+OK	tv	IQ	iNEWS	playing/playing	2648	2081	1280x720	https://live.i-news.tv/hls/stream.m3u8	
+OK	radio	IQ	Hawa Dijlah Radio	playing/playing	1677	6269	-	https://listen.radioking.com/radio/96766/stream/136030	
+OK	tv	IQ	Alawla TV	playing/playing	2127	2074	1280x720	https://live.alawla.tv/hls/stream.m3u8	
+OK	radio	IQ	Al Rasheed FM	playing/playing	6230	4884	-	https://streaming.shoutcast.com/alrasheed-fm	
+OK	tv	IQ	MBC Iraq	playing/playing	1244	2251	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8	
+OK	radio	IQ	Shafaq Radio	playing/playing	2742	5120	-	https://radio.shafaq.com/radio	
+OK	tv	IQ	Samarra TV	playing/playing	3031	2059	1048x576	https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8	
+OK	radio	IQ	Kurdistan 24 Radio	playing/playing	2056	6138	-	https://audio-edge-3mayu.fra.h.radiomast.io/04b1ce4c-24f2-4172-b756-065832ef78bf	
+OK	tv	IQ	Imam Hussein TV 2	playing/playing	7959	2044	426x240	https://live.imamhossaintv.com/live/ih2.m3u8	
+OK	radio	IQ	Babylon FM	playing/playing	2692	6400	-	https://eu7.fastcast4u.com/proxy/babylonarabia?mp=%2F1	
+OK	tv	IQ	Shams TV	playing/playing	1943	2078	1920x1080	https://stream.shams.tv/hls/stream.m3u8	
+OK	radio	IQ	Radio Ashur	playing/playing	2850	6400	-	https://eu7.fastcast4u.com/proxy/radioashur?mp=/1	
+OK	tv	IQ	Kurdistan 24	playing/playing	3370	2034	1920x1080	https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8	
+OK	radio	IQ	Turkmen FM	playing/playing	2089	10200	-	https://radyo1.radyo-dinle.tc/8284/stream;	
+OK	tv	IQ	Zagros TV	playing/playing	7986	2035	1280x720	https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8	
+OK	radio	IQ	Parzink	playing/playing	2984	7497	-	https://a1.asurahosting.com/listen/parzink/radio.mp3	
+BAD	tv	IQ	Ishtar TV	failed/failed	20113	0	-	https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8	Could not play https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	radio	IQ	Waar Radio	loading/loading	25198	0	-	https://c2.radioboss.fm:8564/stream	Could not play https://c2.radioboss.fm:8564/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	IQ	Kurdsat	playing/playing	3683	2023	1280x720	https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8	
+OK	radio	IQ	Yagrto Radio	playing/playing	1665	10997	-	https://stream.zeno.fm/ud0wera9hy2vv	
+OK	tv	IQ	Kurdsat News	playing/playing	3562	2180	1280x720	https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8	
+OK	radio	IQ	Nhel Radio	playing/playing	3282	11990	-	https://stream.zeno.fm/jtcj7ufxfsmtv	Could not play https://c2.radioboss.fm:18564/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	IQ	Waar TV	playing/playing	3487	2207	1280x720	https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8	
+OK	radio	IQ	Radio Cihan Duhok	playing/playing	1469	10997	-	https://stream.zeno.fm/crdfx9tdu0hvv	
+OK	tv	QA	Al Jazeera Arabic	playing/playing	1612	2220	960x540	https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8	
+BAD	radio	IQ	Radio Duhok	loading/loading	25142	0	-	https://uk7freenew.listen2myradio.com/live.mp3?typeportmount=s1_10499_stream_39709133	Could not play https://uk7freenew.listen2myradio.com/live.mp3?typeportmount=s1_10499_stream_39709133: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	QA	Al Jazeera Mubasher	playing/playing	2911	2241	853x480	https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8	
+BAD	radio	IQ	Vîn Radio	failed/failed	460	0	-	https://fmvin.out.airtime.pro/fmvin_a	Could not play https://fmvin.out.airtime.pro/fmvin_a: (-1003) A server with the specified hostname could not be found.
+OK	tv	SA	Al Arabiya	playing/playing	1338	2026	640x360	https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8	
+BAD	radio	IQ	Leopard Radio	failed/failed	20210	0	-	https://c2.radioboss.fm:8980/stream	Could not play https://stream.zeno.fm/bxvnqrwcu68uv: TimeoutException after 0:00:20.000000: Future not completed || Could not play https://c2.radioboss.fm:8980/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	SA	Al Hadath	playing/playing	434	2218	1280x720	https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8	
+OK	radio	IQ	Radio Sunnat	playing/playing	2711	4440	-	https://a1.asurahosting.com/listen/radiosunnat/radio.mp3	
+OK	tv	SA	Al Arabiya Business	playing/playing	1262	2048	640x360	https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8	
+OK	radio	IQ	Speda Radio	playing/playing	6379	4545	-	https://radio.host247.net/spedafm	
+OK	tv	AE	Sky News Arabia	playing/playing	1505	2202	960x540	https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8	
+OK	radio	IQ	M Radio	playing/playing	2385	6295	-	https://usa13.fastcast4u.com/proxy/mradio02?mp=/1	
+OK	tv	SA	Asharq News	playing/playing	1703	2205	848x480	https://live-news.asharq.com/asharq.m3u8	
+BAD	radio	IQ	Mix FM	loading/loading	25056	0	-	https://c2.radioboss.fm:8184/stream	Could not play https://c2.radioboss.fm:8184/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	QA	Al Araby TV	playing/playing	1438	2225	854x480	https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8	
+OK	radio	IQ	Shady FM Kurdish	playing/playing	1524	10997	-	https://stream.zeno.fm/evvkgtwyqxstv	
+OK	tv	SA	Al Ekhbariya	playing/playing	1735	2049	1280x720	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8	
+OK	radio	IQ	Radio Slemani	playing/playing	2026	6974	-	https://stream.zeno.fm/8eq5qs5hpm0uv	
+OK	tv	FR	France 24 Arabic	playing/playing	2548	2219	1280x720	https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8	Could not play https://c2.radioboss.fm:18184/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	radio	IQ	Khak Radio	playing/playing	1422	11990	-	https://stream.zeno.fm/525ubs0e9rhvv	
+OK	tv	DE	DW Arabic	playing/playing	2888	2026	960x540	https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8	
+OK	radio	IQ	Dawat Radio	playing/playing	1425	10997	-	https://stream.zeno.fm/yr5dpxrr7mzuv	
+OK	tv	TR	TRT Arabi	playing/playing	2149	2180	854x480	https://tv-trtarabi.medya.trt.com.tr/master.m3u8	
+OK	radio	IQ	7fla FM	playing/playing	1425	10997	-	https://stream.zeno.fm/pnbrptybs2zuv	
+OK	tv	PS	Palestine Mubasher	playing/playing	2871	2045	1280x720	https://pbc.furrera.ps/palestinelivehd/index.m3u8	
+OK	radio	IQ	Shafaq Kurdish	playing/playing	2853	6138	-	https://radio.shafaq.com/kurdish	
+OK	tv	SA	Saudi Quran TV	playing/playing	1484	2211	450x360	https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8	
+OK	radio	IQ	Welat FM	playing/playing	3275	5250	-	https://rasti.out.airtime.pro/rasti_a	
+OK	tv	SA	Saudi Sunnah TV	playing/playing	3459	2186	450x360	https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8	
+OK	radio	EG	Quran Radio Cairo	playing/playing	2034	6295	-	https://stream.radiojar.com/8s5u5tpdtwzuv	
+BAD	tv	QA	Qatar Quran TV	loading/loading	25083	0	1024x576	https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8	
+OK	radio	SA	Saudi Quran Radio	playing/playing	1843	6478	-	https://stream.radiojar.com/0tpy1h0kxtzuv	
+OK	tv	BH	Bahrain Quran TV	playing/playing	1669	2032	640x360	https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8	
+OK	radio	SA	Nidaa Al Islam Radio	playing/playing	1675	2933	-	https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8	
+OK	tv	SA	Saudi TV	playing/playing	1068	2024	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8	
+OK	radio	AE	Sharjah Quran Radio	playing/playing	1506	18517	-	https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio	
+OK	tv	SA	SBC	playing/playing	1029	2251	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-sbc/90e09c0c28db26435799b4a14892a167/index.m3u8	
+OK	radio	SA	Riyadh Radio	playing/playing	2283	8000	-	https://live.kwikmotion.com/sbrksariyadhradiolive/ksariyadhradio/chunks.m3u8	
+OK	tv	AE	Sharjah TV	playing/playing	1948	2025	1920x1080	https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8	
+OK	radio	SA	Jeddah Radio	playing/playing	2037	8000	-	https://live.kwikmotion.com/sbrksajeddahradiolive/ksajeddahradio/chunks.m3u8	
+OK	tv	AE	Al Sharqiya from Kalba	playing/playing	1830	2024	640x360	https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8	
+OK	radio	AE	Sharjah Radio	playing/playing	444	26026	-	https://l3.itworkscdn.net/smcradiolive/smcradiolive/icecast.audio	
+OK	tv	AE	Al Wousta from Al Dhaid	playing/playing	812	2191	640x360	https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8	
+OK	radio	SA	Al Arabiya FM	playing/playing	1434	30016	-	https://fm.alarabiya.net/fm/myStream/playlist.m3u8	
+BAD	tv	AE	Fujairah TV	failed/failed	411	0	-	https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8	Could not play https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	radio	SA	Asharq Radio	playing/playing	1021	8660	-	https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8	
+BAD	tv	AE	Ajman TV	failed/failed	818	0	-	https://cdn1.logichost.in/ajmantv/live/playlist.m3u8	Could not play https://cdn1.logichost.in/ajmantv/live/playlist.m3u8: PlatformException(VideoError, Failed to load video: The certificate for this server is invalid.: The certificate for this server is invalid. You might be connecting to a server that is pretending to be “cdn1.logichost.in” which could put your confidential information at risk., null, null)
+OK	radio	MA	Medi 1 Radio	playing/playing	1453	54015	-	https://cdn.live.easybroadcast.io/live/83_medi1radio-maghreb_8s9i4bn/playlist.m3u8	
+OK	tv	QA	Qatar TV	playing/playing	3298	2182	1024x576	https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8	
+BAD	radio	MA	Aswat	failed/failed	2447	0	-	https://broadcast.ice.infomaniak.ch/aswat-high.mp3	Could not play https://broadcast.ice.infomaniak.ch/aswat-high.mp3: (-1003) A server with the specified hostname could not be found.
+OK	tv	KW	Kuwait TV 1	playing/playing	2446	2032	360x360	https://cdn-globecast.akamaized.net/live/eds/kuwait_tv1/hls_roku/index.m3u8	
+OK	radio	EG	Radio 9090	playing/playing	2038	8724	-	https://9090streaming.mobtada.com/9090FMEGYPT	
+OK	tv	OM	Oman TV	playing/playing	2729	2027	1280x720	https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8	
+OK	radio	SA	MBC FM	playing/playing	827	90026	-	https://radio-mbcfm.mbc.net/radio-mbcfm_1.m3u8	
+OK	tv	BH	Bahrain TV	playing/playing	1454	2016	640x360	https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8	
+OK	radio	SA	Panorama FM	playing/playing	817	90026	-	https://radio-panoramafm.mbc.net/radio-panoramafm_1.m3u8	
+OK	tv	JO	Jordan TV	playing/playing	1634	2119	1920x1080	https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8	
+BAD	radio	SA	MBC Loud	failed/failed	413	0	-	https://radio-loud-fm.mbc.net/radio-loud-fm_1.m3u8	Could not play https://radio-loud-fm.mbc.net/radio-loud-fm_1.m3u8: (-1102) You do not have permission to access the requested resource.
+BAD	tv	JO	Roya TV	failed/failed	407	0	-	https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8	Could not play https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8: PlatformException(VideoError, Failed to load video: unsupported URL: The operation couldn’t be completed. (CoreMediaErrorDomain error -1002.), null, null)
+OK	radio	SA	Alkhuzama Radio	playing/playing	2040	8000	-	https://live.kwikmotion.com/sbrksakhuzamaradiolive/khuzama/chunks.m3u8	
+OK	tv	PS	Palestine TV	playing/playing	2237	2047	1280x720	https://pbc.furrera.ps/palestinehd/index.m3u8	
+OK	radio	MA	Medi 1 Tarab	playing/playing	3497	4920	-	https://cdn.live.easybroadcast.io/medi1radio/Tarab	
+OK	tv	SY	Syria TV	playing/playing	907	2055	1280x720	https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8	
+BAD	radio	MA	Chada FM	failed/failed	1647	0	-	https://stream.bodkas.com/playlist?id=chadafmradio	Could not play https://stream.bodkas.com/playlist?id=chadafmradio: (-1008) resource unavailable || Could not play https://chadafm.ice.infomaniak.ch/chadafm-128.mp3: (-1100) The requested URL was not found on this server.
+OK	tv	SD	Sudan TV	playing/playing	2442	2025	450x360	https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8	
+OK	radio	MA	Hit Radio	playing/playing	3484	8568	-	https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3	
+OK	tv	LY	Libya Al Wataniya	playing/playing	3455	2249	300x180	https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8	
+OK	radio	JO	Mazaj FM	playing/playing	4277	5328	-	https://mazajfm.ice.infomaniak.ch/mazajfm-192.mp3	
+OK	tv	MA	Medi 1 TV	playing/playing	1017	2197	1280x720	https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8	
+OK	radio	AE	Pulse 95	playing/playing	1440	11920	-	https://svs.itworkscdn.net/pulse95live/pulse96/playlist.m3u8	
+OK	tv	QA	Al Araby 2	playing/playing	1682	2025	1280x720	https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8	
+OK	radio	TR	Star FM (Erciş)	playing/playing	2651	9795	-	https://anadolu.liderhost.com.tr/9078/stream	
+BAD	tv	QA	Al Jazeera Documentary	failed/failed	1013	0	-	https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8	Could not play https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null) || Could not play https://live-hls-web-ajd.getaj.net/AJD/index.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	radio	TR	Radyo Mezopotamya	playing/playing	1644	8150	-	https://anadolu.liderhost.com.tr/9404/stream	
+OK	tv	SA	Asharq Documentary	playing/playing	1278	2028	1280x720	https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8	
+OK	radio	TR	TRT Radyo Kurdî	playing/playing	1017	60159	-	https://radio-trtradyo6.medya.trt.com.tr/master.m3u8	
+OK	tv	SA	Asharq Discovery	playing/playing	1282	2028	1280x720	https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8	
+OK	radio	TR	Havin FM	playing/playing	1229	16770	-	http://yayin6.radyohizmeti.com:7050/;stream.mp3	
+OK	tv	QA	Al Jazeera English	playing/playing	2008	2169	1280x720	https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8	
+OK	radio	TR	Azadi FM / Radyo Mori	playing/playing	1831	3996	-	https://amed.ozelip.com/8040/stream	
+OK	tv	FR	France 24 English	playing/playing	622	2249	1280x720	https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8	
+OK	radio	TR	Govend Radyo	playing/playing	1832	10997	-	https://stream.zeno.fm/xzzu8kynq2zuv	
+OK	tv	FR	France 24 Français	playing/playing	2707	2213	1280x720	https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_2300.m3u8	
+OK	radio	TR	Axa Rojava	playing/playing	1879	10997	-	https://stream.zeno.fm/h6mn2c8ha8zuv	
+OK	tv	DE	DW English	playing/playing	1323	2196	1280x720	https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8	
+OK	radio	TR	Şivan Perwer	playing/playing	1447	10997	-	https://stream.zeno.fm/x0xhw6c6g2zuv	
+OK	tv	FR	Euronews English	playing/playing	1436	2045	1280x720	https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8	
+BAD	radio	TR	Radyo Delal	failed/failed	9050	0	-	https://wowza1.radyotvonline.com/idilpr/radyodelal.stream/playlist.m3u8	Could not play https://wowza1.radyotvonline.com/idilpr/radyodelal.stream/playlist.m3u8: (-1100) The requested URL was not found on this server.
+OK	tv	CG	Africanews	playing/playing	838	2013	1280x720	https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8	
+OK	radio	TR	Bitlis FM	playing/playing	2455	6548	-	https://ssl22.radyotelekom.com:8172/;	
+OK	tv	TR	TRT World	playing/playing	1302	2032	1280x720	https://tv-trtworld.medya.trt.com.tr/master.m3u8	
+OK	radio	TR	Radyo 13 FM	playing/playing	2056	6144	-	https://radyo.yayindakiler.com:3050/stream	
+OK	tv	TR	TRT 1	playing/playing	1474	2032	1280x720	https://tv-trt1.medya.trt.com.tr/master.m3u8	
+OK	radio	TR	Gevaş Sesi Radyosu	playing/playing	2049	8515	-	https://live.radyositesihazir.com:8056/stream	
+OK	tv	IQ	Kurdistan TV	playing/playing	9086	2231	1920x1080	https://5a3ed7a72ed4b.streamlock.net/live/myStream/playlist.m3u8	
+OK	radio	TR	Radyo Doğubayazıt	playing/playing	2632	12216	-	https://radyo1.radyo-dinle.tc/8156/stream	
+OK	tv	IQ	AVA Media	playing/playing	3102	2197	1920x1080	https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8	
+OK	radio	TR	Süper FM	playing/playing	1931	3993	-	https://yayin.superfmradyo.com.tr/superfm/stream	
+OK	tv	IQ	AVA Entertainment	playing/playing	1438	2165	1920x1080	https://familyhls.avatv.live/hls/stream.m3u8	
+OK	radio	TR	Radyo Zergan	playing/playing	1639	7105	-	https://sslyayin.netyayin.net/radyozergan/;	
+OK	tv	IQ	Zagros 24	playing/playing	5730	2235	1280x720	https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8	
+OK	radio	TR	Radyo Sarıkamış	playing/playing	2033	8515	-	https://live.radyositesihazir.com:8004/stream	
+OK	tv	IQ	Channel 8 Kurdish	playing/playing	5113	2036	1280x720	https://live.channel8.com/Channel8-Kurdish/index.m3u8	
+OK	radio	TR	Emek Radyo	playing/playing	1425	8176	-	http://yayin1.radyohizmeti.com:8585/;	
+OK	tv	IQ	NRT	playing/playing	2445	2252	1920x1080	https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8	
+BAD	radio	DE	Radio Firat FM	failed/failed	818	0	-	https://anadolu.liderhost.com.tr:10912/live	Could not play https://anadolu.liderhost.com.tr:10912/live: (-1202) The certificate for this server is invalid.
+BAD	tv	IQ	Gali Kurdistan	failed/failed	20130	0	-	https://live.host247.net/gk/gksat/playlist.m3u8	Could not play https://live.host247.net/gk/gksat/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	radio	DE	Dengê Qamişlo	playing/playing	2459	22987	-	https://dengeqamishlo.stream.laut.fm/dengeqamishlo	
+OK	tv	IQ	Payam TV	playing/playing	3875	2204	1280x720	https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8	
+OK	radio	DE	Dengê Cudi	playing/playing	2240	16979	-	https://denge-cudi.stream.laut.fm/denge-cudi	
+OK	tv	IQ	NU TV	playing/playing	4190	2240	1920x1080	https://hlspackager.akamaized.net/live/DB/NU_TV/HLS/NU_TV.m3u8	
+OK	radio	FR	Kurd1 Radyo	playing/playing	1221	8986	-	https://listen.radioking.com/radio/119251/stream/158701	
+OK	tv	IQ	Kirkuk TV	playing/playing	2088	2222	1920x1080	https://live.kirkuklive.live/hls/stream/index.m3u8	
+OK	radio	KW	Quran in Kurdish	playing/playing	3154	6817	-	https://serverkw.quran-uni.com:8110/;	
+OK	tv	IQ	Al Iraqia Kurdish	playing/playing	1855	2028	1280x720	https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8	
+OK	radio		Kurdish Voice	playing/playing	1231	10997	-	https://stream.zeno.fm/1xx0z3uwvk8uv	
+OK	tv	IQ	Ranya TV	playing/playing	2094	2243	1920x1080	https://ranyatv.avrstream.com/RanyaTV/playlist.m3u8	
+OK	radio		Welat FM (Zeno)	playing/playing	1224	10997	-	https://stream.zeno.fm/qp382x95g2zuv	
+OK	tv	IQ	Avar TV	playing/playing	1917	2030	1920x1080	https://avr.host247.net/live/AvarTv/playlist.m3u8	
+OK	radio		KurdFlix FM	playing/playing	2038	9978	-	https://stream.zeno.fm/gmdsp1mgs7zuv	
+OK	tv	IQ	Mix Kurdy	playing/playing	1842	2038	1920x1080	https://avr.host247.net/live/Mix-kurdy/playlist.m3u8	
+OK	radio		Kurdersim	playing/playing	1697	10997	-	https://stream.zeno.fm/w158fcq7wnhvv	
+OK	tv	IQ	Soran Entertainment	playing/playing	1891	2029	1920x1080	https://avr.host247.net/live/SoranEntertainment/playlist.m3u8	
+OK	radio	IQ	Kirkuk Radio	playing/playing	1889	6974	-	https://stream.zeno.fm/og3yykiugqovv	
+OK	tv	IQ	Kidco	playing/playing	1680	2155	1920x1080	https://avr.host247.net/live/kidcohd/playlist.m3u8	
+OK	radio		Ahmet Kaya	playing/playing	2288	6974	-	https://stream.zeno.fm/v0ptet4xm2zuv	
+OK	tv	IQ	Afarin TV	playing/playing	2051	2035	1920x1080	https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8	
+OK	radio		Ayşe Şan	playing/playing	1431	10997	-	https://stream.zeno.fm/c9n9smxgr2zuv	
+OK	tv	IQ	Amozhgary TV	playing/playing	2804	2036	1920x1080	https://app-live.org/live/3268334b/index.m3u8	
+OK	radio		Ayub Ali	playing/playing	1646	10997	-	https://stream.zeno.fm/0dfaudb6g2zuv	
+BAD	tv	IQ	Eman TV	failed/failed	202	0	-	https://avr.host247.net/live/emantv/playlist.m3u8	Could not play https://avr.host247.net/live/emantv/playlist.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	radio		Bilind Ibrahim	playing/playing	1433	10997	-	https://stream.zeno.fm/6ubes5a6g2zuv	
+OK	tv	IQ	Farmoda TV	playing/playing	1296	2249	1920x1080	https://avr.host247.net/live/FarmodaTV/playlist.m3u8	
+OK	radio		Ciwan Haco	playing/playing	1636	10997	-	https://stream.zeno.fm/khak0uc6g2zuv	
+BAD	tv	IQ	Sunnat TV	failed/failed	2450	0	-	https://sunnattv.radiosunnat.net/live/rsunnat/index.m3u8	Could not play https://sunnattv.radiosunnat.net/live/rsunnat/index.m3u8: PlatformException(VideoError, Failed to load video: The operation couldn’t be completed. (NSURLErrorDomain error -1013.): The operation couldn’t be completed. (CoreMediaErrorDomain error -16840 - The operation couldn’t be completed. (CoreMediaErrorDomain error -16840 - HTTP 401: Unauthorized)), null, null)
+OK	radio		Diyar Dêrsim	playing/playing	1219	10997	-	https://stream.zeno.fm/6t5znwxgr2zuv	
+OK	tv	IQ	Kurd Channel	playing/playing	1888	2030	1280x720	https://kurdchhls.wns.live/hls/stream.m3u8	
+OK	radio		Ebdulqehar Zaxoyî	playing/playing	1471	10997	-	https://stream.zeno.fm/4amzxva6g2zuv	
+OK	tv	SE	Komala TV	playing/playing	1653	2246	1280x720	https://komhls.wns.live/hls/stream.m3u8	
+OK	radio		Eyaz Zaxoyî	playing/playing	1511	10997	-	https://stream.zeno.fm/pzfpeph6g2zuv	
+OK	tv	SY	Rojava TV	playing/playing	6658	2023	1047x576	https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8	
+OK	radio		Hozan Dîno	playing/playing	1366	11990	-	https://stream.zeno.fm/9w1hu5g6g2zuv	
+OK	tv	SY	Ronahi TV	playing/playing	2923	2027	1920x1080	https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8	
+OK	radio		Kamal Mohammad	playing/playing	1221	10997	-	https://stream.zeno.fm/rex374xgr2zuv	
+OK	tv	BE	Stêrk TV	playing/playing	2923	2023	1920x1080	https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8	
+OK	radio		Nasser Razazi	playing/playing	1628	10997	-	https://stream.zeno.fm/w080wbygr2zuv	
+OK	tv	DE	Çira TV	playing/playing	3102	2028	1920x1080	https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8	
+OK	radio		Zakaria Abdulla	playing/playing	1023	11990	-	https://stream.zeno.fm/k8sxxxe5g2zuv	
+OK	tv	NL	Jin TV	playing/playing	1633	2028	1280x720	https://live.jintv.org/medialive/jintv.m3u8	
+OK	radio	IQ	New Life Radio	playing/playing	2886	5328	-	https://s2.radio.co/sd3c7f8539/listen	
+OK	tv	FR	4Kurd	playing/playing	1625	2230	1920x1080	https://4kuhls.persiana.live/hls/stream.m3u8	
+OK	radio	IQ	Al-Bilad Radio	playing/playing	1445	8777	-	https://streamer.radio.co/sb38bf6e66/listen	
+OK	tv	TR	Zarok TV Kurmancî	playing/playing	1926	2032	1920x1080	https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8	
+OK	radio	IQ	Darusalam Radio	playing/playing	2237	5328	-	https://streams.radio.co/s0975ec186/listen	
+OK	tv	TR	Zarok TV Soranî	playing/playing	1624	2039	1920x1080	https://zindisorani.zaroktv.com.tr/hls/stream.m3u8	
+OK	tv	IQ	Rasoulallah TV	playing/playing	1857	2031	1920x1080	https://avr.host247.net/live/rasoulallahtv/playlist.m3u8	
+OK	tv	TR	TRT Kurdî	playing/playing	1019	2242	854x480	https://tv-trtkurdi.medya.trt.com.tr/master.m3u8	
+OK	tv	TR	Medya Haber	playing/playing	2999	2037	1920x1080	https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8	
+OK	tv	TR	İlke TV	playing/playing	2053	2022	1920x1080	https://stream.ilketv.com.tr/hls/ilkecanli.m3u8	
+OK	tv	TR	Sercem TV	playing/playing	1653	2031	1920x1080	https://canli.sercemtv.com.tr/hls/0/stream.m3u8	
+BAD	tv	IQ	Afaq TV	failed/failed	20176	0	-	https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8	Could not play https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+DONE
