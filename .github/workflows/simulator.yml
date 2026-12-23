@@ -1,0 +1,36 @@
+name: Simulator check
+
+on:
+  push:
+    branches: ['check/**']
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Flutter
+        run: |
+          git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build ios --simulator --debug
+      - name: Launch and take pictures
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/ios/iphonesimulator/Runner.app
+          mkdir out
+          xcrun simctl launch --stdout="$PWD/out/stdout.txt" --stderr="$PWD/out/stderr.txt" "$id" app.bathmubashir.livePlayer
+          sleep 40
+          xcrun simctl io "$id" screenshot out/launch.png
+          xcrun simctl spawn "$id" launchctl list | grep livePlayer | tee out/running.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: simulator
+          path: out
