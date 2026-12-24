@@ -45,8 +45,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _open(Station station) {
-    unawaited(state.player.play(station));
+  void _open(Station station, List<Station> among) {
+    unawaited(state.player.play(station, among: among));
     if (station.kind == Kind.tv) setState(() => _playerOpen = true);
   }
 

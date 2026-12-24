@@ -112,6 +112,43 @@ void main() {
     expect(told, [true, false]);
   });
 
+  test('next and previous go round the list the station was picked from, within its kind', () async {
+    final a = _station(Kind.tv, 'https://a.tv/x.m3u8'), b = _station(Kind.tv, 'https://b.tv/x.m3u8');
+    final radio = _station(Kind.radio, 'https://r.fm/x');
+    final player = LivePlayer(null);
+    await player.play(a, among: [a, radio, b]);
+    expect(player.canSkip, isTrue);
+    await player.skip(1);
+    expect((player.current!.id, player.status), (b.id, PlayStatus.playing), reason: 'radio is passed over');
+    await player.skip(1);
+    expect(player.current!.id, a.id);
+    await player.skip(-1);
+    expect(player.current!.id, b.id);
+    player.forget(a.id);
+    expect(player.canSkip, isFalse);
+    await player.play(a);
+    expect(player.canSkip, isFalse);
+  });
+
+  test('skipping gets past a channel that does not open', () async {
+    final a = _station(Kind.tv, 'https://a.tv/x.m3u8'), bad = _station(Kind.tv, 'https://broken.tv/x.m3u8');
+    final c = _station(Kind.tv, 'https://c.tv/x.m3u8');
+    final player = LivePlayer(null);
+    await player.play(a, among: [a, bad, c]);
+    await player.skip(1);
+    expect(player.status, PlayStatus.failed);
+    await player.skip(1);
+    expect((player.current!.id, player.status), (c.id, PlayStatus.playing));
+  });
+
+  test('pressing next twice quickly ends on the second station', () async {
+    final all = [for (final n in ['a', 'b', 'c']) _station(Kind.tv, 'https://$n.tv/x.m3u8')];
+    final player = LivePlayer(null);
+    await player.play(all[0], among: all);
+    await Future.wait([player.skip(1), player.skip(1)]);
+    expect((player.current!.id, player.status), (all[2].id, PlayStatus.playing));
+  });
+
   test('radio leaves the screen alone', () async {
     final player = LivePlayer(null);
     await player.play(_station(Kind.radio, 'https://a.fm/live.mp3'));

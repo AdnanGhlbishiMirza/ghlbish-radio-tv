@@ -292,4 +292,10 @@ class StringsTr extends Strings {
 
   @override
   String get streamLinksHelp => 'Yedek bağlantılar yeni satırlara yazılabilir.';
+
+  @override
+  String get previousStation => 'Önceki istasyon';
+
+  @override
+  String get nextStation => 'Sonraki istasyon';
 }

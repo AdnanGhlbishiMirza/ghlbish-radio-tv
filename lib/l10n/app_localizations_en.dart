@@ -293,4 +293,10 @@ class StringsEn extends Strings {
 
   @override
   String get streamLinksHelp => 'Backup links can go on new lines.';
+
+  @override
+  String get previousStation => 'Previous station';
+
+  @override
+  String get nextStation => 'Next station';
 }

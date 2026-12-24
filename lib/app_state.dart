@@ -42,7 +42,7 @@ typedef Message = String Function(Strings t);
 
 class AppState extends ChangeNotifier {
   AppState._(this.names, this._store, this._bundled, this.directory, this.player) {
-    player.addListener(notifyListeners);
+    player.addListener(_onPlayer);
   }
 
   static Future<AppState> load({
@@ -55,6 +55,7 @@ class AppState extends ChangeNotifier {
     state._mine = state._withLogos(await store.stations('mine'));
     state._hidden = await store.ids('hidden');
     state.favorites = state._withLogos(await store.stations('favorites'));
+    state.lastRadio = (await store.stations('last')).firstOrNull;
     final settings = await store.settings();
     final code = settings['language'] as String?;
     if (code != null) state.locale = Locale(code);
@@ -85,6 +86,9 @@ class AppState extends ChangeNotifier {
   Set<String> _hidden = const {};
   List<Station> favorites = const [];
 
+  /// What the car plays when asked to just play.
+  Station? lastRadio;
+
   /// The user's own list: [_mine] plus the untouched bundled stations.
   List<Station> library = const [];
   Set<String> _libraryIds = const {};
@@ -98,6 +102,19 @@ class AppState extends ChangeNotifier {
   bool importing = false;
   final messages = StreamController<Message>.broadcast();
   int _onlineRequest = 0;
+
+  void _onPlayer() {
+    final playing = player.current;
+    if (playing != null && playing.kind == Kind.radio && player.status == PlayStatus.playing && playing.id != lastRadio?.id) {
+      _setLastRadio(playing);
+    }
+    notifyListeners();
+  }
+
+  void _setLastRadio(Station? station) {
+    lastRadio = station;
+    unawaited(_store.saveStations('last', [?station]));
+  }
 
   void setLocale(Locale? value) {
     locale = value;
@@ -130,7 +147,8 @@ class AppState extends ChangeNotifier {
     _setHidden({..._hidden}..remove(station.id));
     _setMine([station, ..._mine.where((s) => s.id != station.id)]);
     if (isFavorite(station)) _setFavorites([for (final f in favorites) f.id == station.id ? station : f]);
-    unawaited(player.replaceCurrent(station));
+    if (station.id == lastRadio?.id) _setLastRadio(station);
+    unawaited(player.replace(station));
   }
 
   void deleteStation(Station station) {
@@ -139,7 +157,9 @@ class AppState extends ChangeNotifier {
     if (gone.isNotEmpty) _setHidden({..._hidden, ...gone});
     _setMine(_mine.where((s) => s.id != station.id).toList());
     if (isFavorite(station)) toggleFavorite(station);
+    if (lastRadio?.id == station.id) _setLastRadio(null);
     if (player.current?.id == station.id) unawaited(player.stop());
+    player.forget(station.id);
   }
 
   /// Brings back bundled stations as shipped; added and imported ones stay.

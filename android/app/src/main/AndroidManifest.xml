@@ -51,6 +51,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- Android Auto: this is an audio app, and its car screen shows the logos through the provider. -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+        <provider
+            android:name=".LogoProvider"
+            android:authorities="${applicationId}.logos"
+            android:exported="true" />
+
         <!-- Read by the Flutter tool to generate GeneratedPluginRegistrant.java. -->
         <meta-data
             android:name="flutterEmbedding"

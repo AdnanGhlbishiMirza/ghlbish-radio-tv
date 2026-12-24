@@ -87,6 +87,33 @@ class PlayPauseButton extends StatelessWidget {
   }
 }
 
+/// Previous, play and next, in that order in every language, as on other media controls.
+class TransportButtons extends StatelessWidget {
+  const TransportButtons(this.player, {required this.size, this.gap = 0, this.density, super.key});
+  final LivePlayer player;
+  final double size, gap;
+  final VisualDensity? density;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Strings.of(context);
+    Widget skip(IconData icon, String label, int step) => IconButton(
+      icon: Icon(icon), iconSize: size, visualDensity: density, tooltip: label, //
+      onPressed: () => player.skip(step),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      textDirection: TextDirection.ltr,
+      spacing: gap,
+      children: [
+        if (player.canSkip) skip(Icons.skip_previous, t.previousStation, -1),
+        PlayPauseButton(player, size: size),
+        if (player.canSkip) skip(Icons.skip_next, t.nextStation, 1),
+      ],
+    );
+  }
+}
+
 class StatusText extends StatelessWidget {
   const StatusText(this.player, {super.key});
   final LivePlayer player;
@@ -156,7 +183,7 @@ class MiniPlayer extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PlayPauseButton(state.player),
+          TransportButtons(state.player, size: 24, density: VisualDensity.compact),
           IconButton(icon: const Icon(Icons.close), tooltip: Strings.of(context).stop, onPressed: state.player.stop),
         ],
       ),

@@ -294,4 +294,10 @@ class StringsKu extends Strings {
   @override
   String get streamLinksHelp =>
       'Girêdanên din dikarin li rêzên nû bên nivîsandin.';
+
+  @override
+  String get previousStation => 'Stasyona berê';
+
+  @override
+  String get nextStation => 'Stasyona paşê';
 }

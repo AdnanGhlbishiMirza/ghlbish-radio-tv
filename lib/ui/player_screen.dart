@@ -119,7 +119,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       ...info,
                       if (player.nowPlaying case final text? when player.status != PlayStatus.failed) ...[const SizedBox(height: 16), NowPlaying(text)],
                       const SizedBox(height: 24),
-                      PlayPauseButton(player, size: 56),
+                      TransportButtons(player, size: 56, gap: 16),
                     ],
                   ),
                 ),
@@ -152,16 +152,16 @@ class _PlayerScreenState extends State<PlayerScreen> {
               spacing: 12,
               children: [
                 Text(t.failedHint, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
-                if (controls) FilledButton(onPressed: player.toggle, child: Text(t.retry)),
+                if (controls) IconTheme(data: const IconThemeData(color: Colors.white), child: TransportButtons(player, size: 40, gap: 16)),
               ],
             )
           else if (showControls) ...[
             Center(
               child: DecoratedBox(
-                decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                decoration: const BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.all(Radius.circular(40))),
                 child: IconTheme(
                   data: const IconThemeData(color: Colors.white),
-                  child: PlayPauseButton(player, size: 40),
+                  child: TransportButtons(player, size: 40, gap: 16),
                 ),
               ),
             ),

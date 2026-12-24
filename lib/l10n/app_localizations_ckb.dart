@@ -292,4 +292,10 @@ class StringsCkb extends Strings {
   @override
   String get streamLinksHelp =>
       'دەتوانیت بەستەری یەدەگ لە دێڕی نوێ زیاد بکەیت.';
+
+  @override
+  String get previousStation => 'وێستگەی پێشوو';
+
+  @override
+  String get nextStation => 'وێستگەی دواتر';
 }

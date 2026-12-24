@@ -36,6 +36,13 @@ class MainActivity : AudioServiceActivity() {
         }
     }
 
+    /** Radio can outlive this screen; it must not keep calling into it. */
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        channel?.setMethodCallHandler(null)
+        channel = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     /** Watching TV involves no touches, so the phone would dim and lock. Radio needs no screen. */
     private fun keepScreenOn(on: Boolean) {
         val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON

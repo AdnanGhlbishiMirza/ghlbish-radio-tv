@@ -87,5 +87,7 @@
   "categoryCulture": "Kültür",
   "categoryEducation": "Eğitim",
   "categoryBusiness": "Ekonomi",
-  "streamLinksHelp": "Yedek bağlantılar yeni satırlara yazılabilir."
+  "streamLinksHelp": "Yedek bağlantılar yeni satırlara yazılabilir.",
+  "previousStation": "Önceki istasyon",
+  "nextStation": "Sonraki istasyon"
 }

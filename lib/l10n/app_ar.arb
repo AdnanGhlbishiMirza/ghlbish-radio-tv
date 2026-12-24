@@ -87,5 +87,7 @@
   "categoryCulture": "ثقافية",
   "categoryEducation": "تعليمية",
   "categoryBusiness": "اقتصادية",
-  "streamLinksHelp": "يمكن إضافة روابط بديلة، كل رابط في سطر."
+  "streamLinksHelp": "يمكن إضافة روابط بديلة، كل رابط في سطر.",
+  "previousStation": "المحطة السابقة",
+  "nextStation": "المحطة التالية"
 }

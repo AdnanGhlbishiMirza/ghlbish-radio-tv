@@ -6,6 +6,8 @@ Android and iOS app (Flutter) that plays live radio and TV.
 - Add, edit and delete stations. Import many from an M3U playlist, an Excel file (`.xlsx`) or CSV, from the phone or a link. `station_template.xlsx` shows the columns.
 - More radio from two free public directories: [radio-browser.info](https://www.radio-browser.info) and [mp3quran.net](https://mp3quran.net/ar/api).
 - Radio keeps playing with the screen off; TV keeps the screen on, and shrinks to a floating window (picture-in-picture) when you leave the app.
+- Previous and next move through the list the station was picked from: in the player, the notification, the lock screen, and with headset and steering wheel buttons.
+- Android Auto: browse radio by favourites, country, language and category, and search by voice.
 - Shows the song or programme the radio stream names, and station logos. A logo can also come from an M3U (`tvg-logo`), a table column or the edit screen.
 - Light and dark themes; follows the phone unless changed.
 - Interface in Arabic, Sorani, Kurmanji, Turkish and English.
@@ -24,6 +26,14 @@ iOS apps can only be built on a Mac. `.github/workflows/ios.yml` does it on a Gi
 
 `ios/Runner/TvWindow.swift` keeps the screen lit during TV and moves TV to a floating window.
 
+## In the car
+
+Cars only take the radio stations; TV is left out while driving.
+
+Android Auto hides apps that were not installed from Google Play until its developer option "Unknown sources" is on: Android Auto settings, tap "Version and permission info" ten times, then the ⋮ menu, Developer settings, Unknown sources.
+
+CarPlay shows the app's own icon and station lists only with an entitlement that Apple grants to a paid developer account, which this project does not have. That part is not written. Without it the app can still be played from the phone and controlled through the standard media controls (play, previous, next).
+
 ## Where things are
 
 | What | Where |
@@ -33,6 +43,7 @@ iOS apps can only be built on a Mac. `.github/workflows/ios.yml` does it on a Gi
 | Country, language and city names | `assets/names.json` (countries and languages from Unicode CLDR) |
 | Interface texts | `lib/l10n/app_*.arb` |
 | Playback, backup links, reconnecting | `lib/player/` |
+| Folders for Android Auto | `lib/player/car_menu.dart` |
 | M3U, Excel and CSV reading | `lib/data/station_importer.dart` |
 
 To add an interface language: add its `app_xx.arb`, a column in `names.json`, and a line in `uiLanguages` (`lib/ui/labels.dart`).

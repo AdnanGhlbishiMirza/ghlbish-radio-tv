@@ -627,6 +627,18 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Backup links can go on new lines.'**
   String get streamLinksHelp;
+
+  /// No description provided for @previousStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous station'**
+  String get previousStation;
+
+  /// No description provided for @nextStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Next station'**
+  String get nextStation;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

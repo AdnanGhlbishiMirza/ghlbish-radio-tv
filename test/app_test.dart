@@ -12,6 +12,7 @@ import 'package:live_player/main.dart';
 import 'package:live_player/models/station.dart';
 import 'package:live_player/player/live_player.dart';
 import 'package:live_player/ui/labels.dart';
+import 'package:live_player/ui/station_lists.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Set SHOTS to a folder to also save a picture of each screen there.
@@ -210,6 +211,41 @@ void main() {
     await tester.runAsync(() => state.player.stop());
     await tester.pump();
     expect(state.player.nowPlaying, isNull);
+  });
+
+  testWidgets('next and previous buttons follow the list on screen', (tester) async {
+    await start(tester, 'ar');
+    await tester.tap(find.text('إذاعات').last);
+    await tester.pumpAndSettle();
+    final shown = [for (final e in tester.widgetList<StationTile>(find.byType(StationTile))) e.station];
+    await tester.runAsync(() => state.player.play(shown[0]));
+    await tester.pump();
+    expect(find.byTooltip('المحطة التالية'), findsNothing, reason: 'it was not picked from a list');
+    await tester.tap(find.byType(StationTile).first);
+    await tester.pump();
+    await tester.tap(find.byTooltip('المحطة التالية'));
+    await tester.pump();
+    expect(state.player.current!.id, shown[1].id);
+    await shoot(tester, 'skip_mini');
+    await tester.tap(find.text('البث غير متاح الآن'));
+    await tester.pumpAndSettle();
+    await shoot(tester, 'skip_radio');
+    await tester.tap(find.byTooltip('المحطة السابقة'));
+    await tester.pump();
+    expect(state.player.current!.id, shown[0].id);
+    final previous = tester.getCenter(find.byTooltip('المحطة السابقة'));
+    expect(previous.dx, lessThan(tester.getCenter(find.byTooltip('المحطة التالية')).dx), reason: 'never mirrored');
+    final tv = [for (final n in ['A', 'B']) Station(id: n, name: n, kind: Kind.tv, urls: const [])];
+    await tester.runAsync(() => state.player.play(tv.first, among: tv));
+    await tester.pump();
+    await shoot(tester, 'skip_tv_failed');
+    state.player.status = PlayStatus.paused;
+    state.setFilter(AppTab.tv, state.filters[AppTab.tv]!);
+    await tester.pump();
+    await shoot(tester, 'skip_tv');
+    expect(find.byTooltip('المحطة التالية'), findsOneWidget);
+    await tester.runAsync(() => state.player.stop());
+    await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 
   testWidgets('radio tab', (tester) async {

@@ -87,5 +87,7 @@
   "categoryCulture": "کولتووری",
   "categoryEducation": "پەروەردەیی",
   "categoryBusiness": "ئابووری",
-  "streamLinksHelp": "دەتوانیت بەستەری یەدەگ لە دێڕی نوێ زیاد بکەیت."
+  "streamLinksHelp": "دەتوانیت بەستەری یەدەگ لە دێڕی نوێ زیاد بکەیت.",
+  "previousStation": "وێستگەی پێشوو",
+  "nextStation": "وێستگەی دواتر"
 }

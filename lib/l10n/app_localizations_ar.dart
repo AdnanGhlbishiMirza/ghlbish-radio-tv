@@ -291,4 +291,10 @@ class StringsAr extends Strings {
 
   @override
   String get streamLinksHelp => 'يمكن إضافة روابط بديلة، كل رابط في سطر.';
+
+  @override
+  String get previousStation => 'المحطة السابقة';
+
+  @override
+  String get nextStation => 'المحطة التالية';
 }

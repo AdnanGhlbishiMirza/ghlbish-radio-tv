@@ -149,5 +149,7 @@
   "categoryCulture": "Culture",
   "categoryEducation": "Education",
   "categoryBusiness": "Business",
-  "streamLinksHelp": "Backup links can go on new lines."
+  "streamLinksHelp": "Backup links can go on new lines.",
+  "previousStation": "Previous station",
+  "nextStation": "Next station"
 }

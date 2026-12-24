@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audio_service/audio_service.dart' show AudioProcessingState;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
@@ -16,6 +17,8 @@ enum PlayStatus { idle, loading, playing, paused, failed }
 class LivePlayer extends ChangeNotifier {
   LivePlayer(this._radio) {
     _radio?.onResume = resume;
+    _radio?.onPause = pause;
+    _radio?.onSkip = skip;
     _radio?.onStop = () async => _reset();
     _radio?.player.playerStateStream.listen(_onRadioState);
     _radio?.player.icyMetadataStream.listen((data) => showStreamText(data?.info?.title));
@@ -35,10 +38,13 @@ class LivePlayer extends ChangeNotifier {
 
   final RadioHandler? _radio;
 
-  /// Text for the media notification, in the interface language.
-  (String title, String subtitle) Function(Station) describe = (s) => (s.name, '');
+  /// Text for the media notification and the car, in the interface language.
+  (String title, String subtitle, String failed) Function(Station) describe = (s) => (s.name, '', '');
 
   Station? current;
+
+  /// The list [current] was picked from, which previous and next move through.
+  List<Station> _among = const [];
   PlayStatus status = PlayStatus.idle;
   VideoPlayerController? video;
   bool inPip = false;
@@ -77,8 +83,26 @@ class LivePlayer extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> play(Station station) async {
-    if (station.id == current?.id && (status == PlayStatus.playing || status == PlayStatus.loading)) return;
+  /// Previous and next stay with the same kind: radio in the car must not turn into TV.
+  List<Station> get _neighbours => [for (final s in _among) if (s.kind == current?.kind) s];
+  bool get canSkip => _neighbours.length > 1;
+
+  /// Moves [step] stations along the list, and round to the other end after the last one.
+  Future<void> skip(int step) async {
+    final list = _neighbours;
+    final at = list.indexWhere((s) => s.id == current?.id);
+    if (list.length < 2 || at < 0) return;
+    await play(list[(at + step) % list.length], among: _among);
+  }
+
+  /// [among] is the list the station was picked from.
+  Future<void> play(Station station, {List<Station> among = const []}) async {
+    _among = among.any((s) => s.id == station.id) ? among : [station, ...among];
+    if (station.id == current?.id && (status == PlayStatus.playing || status == PlayStatus.loading)) {
+      _tellRadio();
+      notifyListeners();
+      return;
+    }
     current = station;
     _rejoined = false;
     if (station.kind == Kind.radio) unawaited(_tellNative('askNotifications'));
@@ -99,7 +123,7 @@ class LivePlayer extends ChangeNotifier {
       await _radio?.player.stop();
     } else {
       await video?.pause();
-      await _radio?.pause();
+      await _radio?.player.pause();
     }
     _setStatus(PlayStatus.paused);
   }
@@ -112,8 +136,9 @@ class LivePlayer extends ChangeNotifier {
     await _radio?.halt();
   }
 
-  /// Swaps in the edited version of the station being played.
-  Future<void> replaceCurrent(Station station) async {
+  /// Swaps in the edited version of a station, reopening it if it is the one being played.
+  Future<void> replace(Station station) async {
+    _among = [for (final s in _among) s.id == station.id ? station : s];
     final before = current;
     if (before?.id != station.id) return;
     current = station;
@@ -124,12 +149,24 @@ class LivePlayer extends ChangeNotifier {
     }
   }
 
+  /// Leaves a deleted station out of previous and next.
+  void forget(String id) {
+    _among = [for (final s in _among) if (s.id != id) s];
+    _tellRadio();
+  }
+
   Future<void> _start() async {
     final session = ++_session;
     final station = current!;
     _opening = true;
     nowPlaying = null;
+    if (station.kind == Kind.radio) {
+      final (title, subtitle, _) = describe(station);
+      unawaited(_radio?.announce(station, title: title, subtitle: subtitle));
+    }
     _setStatus(PlayStatus.loading);
+    // Also when it was loading already, as the way to skip may have changed.
+    notifyListeners();
     await _closeVideo();
     if (station.kind == Kind.tv) {
       await _radio?.halt();
@@ -157,8 +194,7 @@ class LivePlayer extends ChangeNotifier {
   Future<void> _openRadio(Station station, String url, int session) async {
     final radio = _radio;
     if (radio == null) throw PlatformException(code: 'no-radio');
-    final (title, subtitle) = describe(station);
-    await radio.open(station, url, title: title, subtitle: subtitle).timeout(_openTimeout);
+    await radio.open(station, url).timeout(_openTimeout);
     if (session != _session) return;
     // play() only completes when playback ends.
     unawaited(radio.player.play().catchError((_) {}));
@@ -258,7 +294,23 @@ class LivePlayer extends ChangeNotifier {
     }
     if (status == next) return;
     status = next;
+    _tellRadio();
     notifyListeners();
+  }
+
+  /// Keeps the notification, lock screen and car in step. TV has no media notification.
+  void _tellRadio() {
+    final station = current;
+    if (station?.kind != Kind.radio) return;
+    final (state, playing) = switch (status) {
+      PlayStatus.idle => (AudioProcessingState.idle, false),
+      PlayStatus.loading => (AudioProcessingState.buffering, true),
+      PlayStatus.playing => (AudioProcessingState.ready, true),
+      PlayStatus.paused => (AudioProcessingState.ready, false),
+      PlayStatus.failed => (AudioProcessingState.error, false),
+    };
+    final error = status == PlayStatus.failed ? describe(station!).$3 : null;
+    _radio?.show(state, playing: playing, canSkip: canSkip, error: error);
   }
 
   Future<void> _tellNative(String method, [Object? argument]) async {

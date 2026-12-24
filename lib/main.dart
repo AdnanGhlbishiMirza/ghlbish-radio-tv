@@ -8,10 +8,10 @@ import 'app_state.dart';
 import 'data/station_store.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/kurdish_fallback.dart';
+import 'player/car_menu.dart';
 import 'player/live_player.dart';
 import 'player/radio_handler.dart';
 import 'ui/home_screen.dart';
-import 'ui/labels.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +22,7 @@ Future<void> main() async {
       androidNotificationChannelName: 'Radio',
       androidNotificationIcon: 'drawable/ic_stat_live',
       androidNotificationOngoing: true,
+      androidBrowsableRootExtras: {'android.media.browse.SEARCH_SUPPORTED': true},
     ),
   );
   await radio.configureSession();
@@ -29,6 +30,7 @@ Future<void> main() async {
     store: StationStore(await getApplicationSupportDirectory()),
     player: LivePlayer(radio),
   );
+  radio.menu.complete(CarMenu(state));
   runApp(LiveApp(state));
 }
 
@@ -56,7 +58,6 @@ class LiveApp extends StatelessWidget {
       ],
       builder: (context, child) {
         state.names.ui = Localizations.localeOf(context).languageCode;
-        state.player.describe = (s) => (state.names.title(s), state.summary(Strings.of(context), s));
         return child!;
       },
       home: HomeScreen(state),

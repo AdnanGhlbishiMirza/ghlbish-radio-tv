@@ -13,10 +13,14 @@ import 'player_widgets.dart';
 
 typedef OnStation = void Function(Station);
 
+/// Opens a station picked from a list, so that previous and next can move through the same list.
+typedef OnPick = void Function(Station, List<Station> among);
+
 class TvTab extends StatelessWidget {
   const TvTab(this.state, {required this.open, required this.edit, super.key});
   final AppState state;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -35,7 +39,8 @@ class TvTab extends StatelessWidget {
 class FavoritesTab extends StatelessWidget {
   const FavoritesTab(this.state, {required this.open, required this.edit, super.key});
   final AppState state;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
 
   @override
   Widget build(BuildContext context) => state.favorites.isEmpty
@@ -46,7 +51,8 @@ class FavoritesTab extends StatelessWidget {
 class RadioTab extends StatelessWidget {
   const RadioTab(this.state, {required this.open, required this.edit, super.key});
   final AppState state;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
 
   Future<void> _chooseCountry(BuildContext context) async {
     final picked = await pick(
@@ -120,7 +126,8 @@ class FilteredStations extends StatelessWidget {
   final AppState state;
   final AppTab tab;
   final List<Station> stations;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
   final bool ignoreQuery;
 
   Future<void> _choose(BuildContext context, Field field) async {
@@ -161,6 +168,7 @@ class FilteredStations extends StatelessWidget {
         ...value,
       ],
     ];
+    final inOrder = rows.whereType<Station>().toList();
     final by = filter.arrangeBy;
     return Column(
       children: [
@@ -193,7 +201,7 @@ class FilteredStations extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   itemCount: rows.length,
                   itemBuilder: (context, i) => switch (rows[i]) {
-                    final Station s => StationTile(state, s, open: open, edit: edit),
+                    final Station s => StationTile(state, s, open: (s) => open(s, inOrder), edit: edit),
                     final heading => Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 4),
                       child: Text(
