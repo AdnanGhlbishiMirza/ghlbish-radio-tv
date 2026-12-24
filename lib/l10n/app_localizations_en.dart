@@ -347,4 +347,42 @@ class StringsEn extends Strings {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get castTo => 'Play on TV';
+
+  @override
+  String get castSearching => 'Looking for TVs on your network…';
+
+  @override
+  String get castNone =>
+      'No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'Could not connect to $name.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'Playing on $name';
+  }
+
+  @override
+  String get castStop => 'Back to the phone';
+
+  @override
+  String castLost(String name) {
+    return '$name is no longer connected.';
+  }
+
+  @override
+  String get castVolume => 'TV volume';
+
+  @override
+  String get castFailedHint =>
+      'The TV could not open this stream. Try it on the phone.';
+
+  @override
+  String get close => 'Close';
 }

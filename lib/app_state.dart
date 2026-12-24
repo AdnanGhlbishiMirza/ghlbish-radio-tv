@@ -44,6 +44,7 @@ typedef Message = String Function(Strings t);
 class AppState extends ChangeNotifier {
   AppState._(this.names, this._store, this._bundled, this.directory, this.player) {
     player.addListener(_onPlayer);
+    player.onTvLost = (name) => messages.add((t) => t.castLost(name));
   }
 
   static Future<AppState> load({

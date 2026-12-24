@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../models/station.dart';
 import 'add_menu.dart';
+import 'cast_dialog.dart';
 import 'edit_dialog.dart';
 import 'favorites.dart';
 import 'labels.dart';
@@ -94,6 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(titles[_tab]!, style: const TextStyle(fontWeight: FontWeight.bold)),
         actions: [
+          CastButton(player),
           IconButton(icon: const Icon(Icons.brightness_6), tooltip: t.appTheme, onPressed: _chooseTheme),
           IconButton(icon: const Icon(Icons.language), tooltip: t.appLanguage, onPressed: _chooseLanguage),
           AddMenu(

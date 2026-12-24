@@ -103,5 +103,15 @@
   "chooseStations": "Weşanan hilbijêre",
   "searchStations": "Li kanal an radyoyekê bigere",
   "listEmpty": "Ev lîste vala ye. Weşanên wê ji vir hilbijêre, an li dilê li kêleka weşanekê bixe.",
-  "done": "Temam"
+  "done": "Temam",
+  "castTo": "Li ser televîzyonê lê bixe",
+  "castSearching": "Li tora te li televîzyonan digere…",
+  "castNone": "Televîzyon nehat dîtin. Televîzyoneke bi Chromecast an Google TV veke, û telefonê bi heman tora Wi-Fi ve girê bide.",
+  "castConnectFailed": "Girêdan bi {name} re çênebû.",
+  "castingOn": "Li ser {name} lê dixe",
+  "castStop": "Vegere telefonê",
+  "castLost": "Girêdana bi {name} re qut bû.",
+  "castVolume": "Dengê televîzyonê",
+  "castFailedHint": "Televîzyonê nikarî vê weşanê veke. Li ser telefonê biceribîne.",
+  "close": "Bigire"
 }

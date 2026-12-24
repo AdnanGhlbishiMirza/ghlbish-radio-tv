@@ -344,4 +344,42 @@ class StringsAr extends Strings {
 
   @override
   String get done => 'تم';
+
+  @override
+  String get castTo => 'تشغيل على التلفزيون';
+
+  @override
+  String get castSearching => 'جارٍ البحث عن التلفزيونات في شبكتك…';
+
+  @override
+  String get castNone =>
+      'لم يُعثر على تلفزيون. شغّل تلفزيوناً فيه Chromecast أو Google TV، وصِل الهاتف بشبكة الواي فاي نفسها.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'تعذّر الاتصال بـ $name.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'يعمل على $name';
+  }
+
+  @override
+  String get castStop => 'العودة إلى الهاتف';
+
+  @override
+  String castLost(String name) {
+    return 'انقطع الاتصال بـ $name.';
+  }
+
+  @override
+  String get castVolume => 'صوت التلفزيون';
+
+  @override
+  String get castFailedHint =>
+      'لم يتمكن التلفزيون من فتح هذا البث. جرّبه على الهاتف.';
+
+  @override
+  String get close => 'إغلاق';
 }

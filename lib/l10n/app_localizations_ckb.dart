@@ -346,4 +346,42 @@ class StringsCkb extends Strings {
 
   @override
   String get done => 'تەواو';
+
+  @override
+  String get castTo => 'لێدان لەسەر تەلەفزیۆن';
+
+  @override
+  String get castSearching => 'گەڕان بەدوای تەلەفزیۆن لە تۆڕەکەتدا…';
+
+  @override
+  String get castNone =>
+      'هیچ تەلەفزیۆنێک نەدۆزرایەوە. تەلەفزیۆنێک کە Chromecast یان Google TV ی تێدایە هەڵبکە، و تەلەفۆنەکە بە هەمان تۆڕی وای فای ببەستەوە.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'نەتوانرا پەیوەندی بە $name بکرێت.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'لەسەر $name لێدەدرێت';
+  }
+
+  @override
+  String get castStop => 'گەڕانەوە بۆ تەلەفۆن';
+
+  @override
+  String castLost(String name) {
+    return 'پەیوەندی لەگەڵ $name پچڕا.';
+  }
+
+  @override
+  String get castVolume => 'دەنگی تەلەفزیۆن';
+
+  @override
+  String get castFailedHint =>
+      'تەلەفزیۆنەکە نەیتوانی ئەم پەخشە بکاتەوە. لەسەر تەلەفۆن تاقی بکەرەوە.';
+
+  @override
+  String get close => 'داخستن';
 }

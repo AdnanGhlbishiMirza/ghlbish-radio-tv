@@ -1,6 +1,7 @@
 package app.bathmubashir.live_player
 
 import android.Manifest
+import android.app.NotificationManager
 import android.app.PictureInPictureParams
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -15,15 +16,21 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : AudioServiceActivity() {
     private var channel: MethodChannel? = null
     private var tvShowing = false
+    private var castFinder: CastFinder? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        castFinder = CastFinder(this, flutterEngine.dartExecutor.binaryMessenger)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.bathmubashir/window").apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {
                     "tvShowing" -> {
                         tvShowing = call.arguments as Boolean
                         keepScreenOn(tvShowing)
+                        result.success(null)
+                    }
+                    "clearNotification" -> {
+                        getSystemService(NotificationManager::class.java).cancelAll()
                         result.success(null)
                     }
                     "askNotifications" -> {
@@ -38,6 +45,8 @@ class MainActivity : AudioServiceActivity() {
 
     /** Radio can outlive this screen; it must not keep calling into it. */
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        castFinder?.close()
+        castFinder = null
         channel?.setMethodCallHandler(null)
         channel = null
         super.cleanUpFlutterEngine(flutterEngine)

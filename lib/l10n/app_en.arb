@@ -179,5 +179,36 @@
   "chooseStations": "Choose stations",
   "searchStations": "Search channels and radio",
   "listEmpty": "This list is empty. Choose its stations here, or tap the heart next to any station.",
-  "done": "Done"
+  "done": "Done",
+  "castTo": "Play on TV",
+  "castSearching": "Looking for TVs on your network…",
+  "castNone": "No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.",
+  "castConnectFailed": "Could not connect to {name}.",
+  "@castConnectFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castingOn": "Playing on {name}",
+  "@castingOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castStop": "Back to the phone",
+  "castLost": "{name} is no longer connected.",
+  "@castLost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castVolume": "TV volume",
+  "castFailedHint": "The TV could not open this stream. Try it on the phone.",
+  "close": "Close"
 }

@@ -346,4 +346,42 @@ class StringsTr extends Strings {
 
   @override
   String get done => 'Bitti';
+
+  @override
+  String get castTo => 'Televizyonda oynat';
+
+  @override
+  String get castSearching => 'Ağınızda televizyon aranıyor…';
+
+  @override
+  String get castNone =>
+      'Televizyon bulunamadı. Chromecast veya Google TV özellikli bir televizyonu açın ve telefonu aynı Wi-Fi ağına bağlayın.';
+
+  @override
+  String castConnectFailed(String name) {
+    return '$name ile bağlantı kurulamadı.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return '$name üzerinde oynatılıyor';
+  }
+
+  @override
+  String get castStop => 'Telefona dön';
+
+  @override
+  String castLost(String name) {
+    return '$name bağlantısı kesildi.';
+  }
+
+  @override
+  String get castVolume => 'Televizyon sesi';
+
+  @override
+  String get castFailedHint =>
+      'Televizyon bu yayını açamadı. Telefonda deneyin.';
+
+  @override
+  String get close => 'Kapat';
 }

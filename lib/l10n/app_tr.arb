@@ -103,5 +103,15 @@
   "chooseStations": "Yayınları seç",
   "searchStations": "Kanal veya radyo ara",
   "listEmpty": "Bu liste boş. Yayınlarını buradan seçin veya bir yayının yanındaki kalbe dokunun.",
-  "done": "Bitti"
+  "done": "Bitti",
+  "castTo": "Televizyonda oynat",
+  "castSearching": "Ağınızda televizyon aranıyor…",
+  "castNone": "Televizyon bulunamadı. Chromecast veya Google TV özellikli bir televizyonu açın ve telefonu aynı Wi-Fi ağına bağlayın.",
+  "castConnectFailed": "{name} ile bağlantı kurulamadı.",
+  "castingOn": "{name} üzerinde oynatılıyor",
+  "castStop": "Telefona dön",
+  "castLost": "{name} bağlantısı kesildi.",
+  "castVolume": "Televizyon sesi",
+  "castFailedHint": "Televizyon bu yayını açamadı. Telefonda deneyin.",
+  "close": "Kapat"
 }

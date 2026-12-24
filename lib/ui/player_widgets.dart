@@ -132,8 +132,10 @@ class StatusText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final t = Strings.of(context);
+    final tv = player.tv;
     return Text(
-      Strings.of(context).status(player.status),
+      tv != null && player.status == PlayStatus.playing ? t.castingOn(tv.device.name) : t.status(player.status),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(

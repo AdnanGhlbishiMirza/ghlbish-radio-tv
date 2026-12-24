@@ -16,6 +16,8 @@ import 'car_menu.dart';
 class RadioHandler extends BaseAudioHandler {
   final player = AudioPlayer(useProxyForRequestHeaders: false);
 
+  static const _window = MethodChannel('app.bathmubashir/window');
+
   String _subtitle = '';
 
   /// Reloads the stream. Set by the player controller, which knows the backup links.
@@ -23,6 +25,7 @@ class RadioHandler extends BaseAudioHandler {
   Future<void> Function()? onPause;
   Future<void> Function()? onStop;
   Future<void> Function(int step)? onSkip;
+  void Function(double level)? onVolume;
 
   /// The car can start the app by itself and ask before the stations are loaded.
   final menu = Completer<CarMenu>();
@@ -94,6 +97,29 @@ class RadioHandler extends BaseAudioHandler {
     ));
   }
 
+  static const _volumeSteps = 20;
+
+  /// Turns the phone's volume buttons over to the TV; null gives them back.
+  void showTvVolume(double? level) => androidPlaybackInfo.add(
+    level == null
+        ? LocalAndroidPlaybackInfo()
+        : RemoteAndroidPlaybackInfo(
+            volumeControlType: AndroidVolumeControlType.absolute,
+            maxVolume: _volumeSteps,
+            volume: (level * _volumeSteps).round(),
+          ),
+  );
+
+  @override
+  Future<void> androidSetRemoteVolume(int volumeIndex) async => onVolume?.call(volumeIndex / _volumeSteps);
+
+  @override
+  Future<void> androidAdjustRemoteVolume(AndroidVolumeDirection direction) async {
+    if (androidPlaybackInfo.value case RemoteAndroidPlaybackInfo(:final volume)) {
+      onVolume?.call((volume + direction.index).clamp(0, _volumeSteps) / _volumeSteps);
+    }
+  }
+
   @override
   Future<void> play() async {
     // A paused live stream is stale, so resuming means joining it again.
@@ -119,7 +145,21 @@ class RadioHandler extends BaseAudioHandler {
   Future<void> halt() async {
     await player.stop();
     mediaItem.add(null);
+    // "Not playing" as well, or the notification and the wake lock outlive the playback.
+    playbackState.add(PlaybackState());
     await super.stop();
+    unawaited(_clearNotification());
+  }
+
+  /// The service lets go of its notification without removing it. Lets it do so first.
+  Future<void> _clearNotification() async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    if (mediaItem.value != null) return;
+    try {
+      await _window.invokeMethod<void>('clearNotification');
+    } on MissingPluginException {
+      // Only Android has one.
+    }
   }
 
   @override

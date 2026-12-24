@@ -9,6 +9,7 @@ Android and iOS app (Flutter) that plays live radio and TV.
 - Radio keeps playing with the screen off; TV keeps the screen on, and shrinks to a floating window (picture-in-picture) when you leave the app.
 - Previous and next move through the list the station was picked from: in the player, the notification, the lock screen, and with headset and steering wheel buttons.
 - Android Auto: browse radio by favourite list, country, language and category, and search by voice. Favourite stations are large buttons on the first page, like a car radio's presets.
+- Play TV and radio on a TV with Google Cast (Chromecast, Google TV) on the same Wi-Fi network, with volume, previous and next from the phone.
 - Shows the song or programme the radio stream names, and station logos. A logo can also come from an M3U (`tvg-logo`), a table column or the edit screen.
 - Light and dark themes; follows the phone unless changed.
 - Interface in Arabic, Sorani, Kurmanji, Turkish and English.
@@ -35,6 +36,12 @@ Android Auto hides apps that were not installed from Google Play until its devel
 
 CarPlay shows the app's own icon and station lists only with an entitlement that Apple grants to a paid developer account, which this project does not have. That part is not written. Without it the app can still be played from the phone and controlled through the standard media controls (play, previous, next).
 
+## On the TV
+
+The TV opens the stream itself, through the media player every Cast device carries (app id CC1AD845), so the phone needs no Google Play services and no registered app. It follows that the TV can't send the request headers some imported stations ask for, and that an HLS stream must allow other sites to read it (CORS).
+
+`test/fake_tv.dart` answers like such a TV, for the tests.
+
 ## Where things are
 
 | What | Where |
@@ -44,6 +51,8 @@ CarPlay shows the app's own icon and station lists only with an entitlement that
 | Country, language and city names | `assets/names.json` (countries and languages from Unicode CLDR) |
 | Interface texts | `lib/l10n/app_*.arb` |
 | Playback, backup links, reconnecting | `lib/player/` |
+| Playing on a TV: the Cast protocol, and what the TV is told about a stream | `lib/cast/` |
+| Finding TVs on the network | `CastFinder.kt`, `ios/Runner/CastFinder.swift` |
 | Folders for Android Auto | `lib/player/car_menu.dart` |
 | M3U, Excel and CSV reading | `lib/data/station_importer.dart` |
 

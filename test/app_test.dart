@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:live_player/app_state.dart';
+import 'package:live_player/cast/cast_session.dart';
 import 'package:live_player/data/station_store.dart';
 import 'package:live_player/l10n/app_localizations.dart';
 import 'package:live_player/main.dart';
@@ -14,6 +15,8 @@ import 'package:live_player/player/live_player.dart';
 import 'package:live_player/ui/labels.dart';
 import 'package:live_player/ui/station_lists.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'fake_tv.dart';
 
 /// Set SHOTS to a folder to also save a picture of each screen there.
 final shots = Platform.environment['SHOTS'];
@@ -145,6 +148,70 @@ void main() {
     state.restoreBundled();
     expect(copies(), 1);
     await tester.pumpAndSettle(const Duration(seconds: 7));
+  });
+
+  testWidgets('pick a TV, play on it, and come back', (tester) async {
+    Future<void> tell(String method, Object arguments) => tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'app.bathmubashir/cast',
+      const StandardMethodCodec().encodeMethodCall(MethodCall(method, arguments)),
+      (_) {},
+    );
+    for (final code in uiLanguages.keys) {
+      await start(tester, code);
+      final t = Strings.of(tester.element(find.byType(NavigationBar)));
+      await tester.tap(find.byTooltip(t.castTo));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(t.castSearching), findsOneWidget);
+      await tester.pump(const Duration(seconds: 9));
+      expect(find.text(t.castNone), findsOneWidget);
+      await shoot(tester, 'cast_none_$code');
+      await tell('found', {'service': 'a', 'id': '1', 'name': 'Living room TV', 'model': 'Chromecast', 'host': '127.0.0.1', 'port': 1});
+      await tester.pump();
+      expect(find.text('Living room TV'), findsOneWidget);
+      expect(find.text(t.castNone), findsNothing);
+      await shoot(tester, 'cast_found_$code');
+      await tell('lost', 'a');
+      await tester.pump();
+      expect(find.text('Living room TV'), findsNothing);
+      await tester.tap(find.text(t.close));
+      await tester.pumpAndSettle();
+    }
+
+    late FakeTv tv;
+    await tester.runAsync(() async {
+      tv = await FakeTv.start();
+      final device = CastDevice(id: '1', name: 'Living room TV', host: '127.0.0.1', port: tv.port);
+      expect(await state.player.connectTv(device, connector: Socket.connect), isTrue);
+    });
+    final t = Strings.of(tester.element(find.byType(NavigationBar)));
+    final channel = find.byType(ListTile).first;
+    await tester.runAsync(() async {
+      await tester.tap(channel);
+      for (var i = 0; i < 100 && state.player.status != PlayStatus.playing; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    });
+    await tester.pumpAndSettle();
+    expect(tv.loaded, hasLength(1));
+    expect(find.text(t.castingOn('Living room TV')), findsWidgets);
+    expect(find.byTooltip(t.fullscreen), findsNothing);
+    await shoot(tester, 'cast_playing');
+    await tester.tap(find.byTooltip(t.castTo));
+    await tester.pumpAndSettle();
+    await shoot(tester, 'cast_volume');
+    await tester.runAsync(() async {
+      tester.widget<Slider>(find.byType(Slider)).onChangeEnd!(0.8);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    expect(tv.volume, 0.8);
+    await tester.runAsync(() async {
+      await state.player.stop();
+      await tester.tap(find.text(t.castStop));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    expect((tv.running, state.player.tv), (false, null));
+    await tester.runAsync(tv.close);
   });
 
   testWidgets('theme follows the phone until the user picks one', (tester) async {

@@ -723,6 +723,66 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @castTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Play on TV'**
+  String get castTo;
+
+  /// No description provided for @castSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for TVs on your network…'**
+  String get castSearching;
+
+  /// No description provided for @castNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.'**
+  String get castNone;
+
+  /// No description provided for @castConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to {name}.'**
+  String castConnectFailed(String name);
+
+  /// No description provided for @castingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing on {name}'**
+  String castingOn(String name);
+
+  /// No description provided for @castStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the phone'**
+  String get castStop;
+
+  /// No description provided for @castLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer connected.'**
+  String castLost(String name);
+
+  /// No description provided for @castVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'TV volume'**
+  String get castVolume;
+
+  /// No description provided for @castFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The TV could not open this stream. Try it on the phone.'**
+  String get castFailedHint;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

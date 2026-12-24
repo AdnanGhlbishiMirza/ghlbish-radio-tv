@@ -348,4 +348,42 @@ class StringsKu extends Strings {
 
   @override
   String get done => 'Temam';
+
+  @override
+  String get castTo => 'Li ser televîzyonê lê bixe';
+
+  @override
+  String get castSearching => 'Li tora te li televîzyonan digere…';
+
+  @override
+  String get castNone =>
+      'Televîzyon nehat dîtin. Televîzyoneke bi Chromecast an Google TV veke, û telefonê bi heman tora Wi-Fi ve girê bide.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'Girêdan bi $name re çênebû.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'Li ser $name lê dixe';
+  }
+
+  @override
+  String get castStop => 'Vegere telefonê';
+
+  @override
+  String castLost(String name) {
+    return 'Girêdana bi $name re qut bû.';
+  }
+
+  @override
+  String get castVolume => 'Dengê televîzyonê';
+
+  @override
+  String get castFailedHint =>
+      'Televîzyonê nikarî vê weşanê veke. Li ser telefonê biceribîne.';
+
+  @override
+  String get close => 'Bigire';
 }
