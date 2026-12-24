@@ -52,9 +52,30 @@ void main() {
 
   test('favorites hold only radio', () async {
     final tv = state.library.firstWhere((s) => s.kind == Kind.tv);
-    state.toggleFavorite(tv);
-    state.toggleFavorite(radios()[3]);
+    state.setInList('favorites', tv, true);
+    state.setInList('favorites', radios()[3], true);
     expect(menu.children('favorites').single.title, state.names.title(radios()[3]));
+  });
+
+  test('favorites are preset buttons under the name of their list, and next stays in that list', () async {
+    var changes = 0;
+    menu = CarMenu(state, onFavorites: () => changes++);
+    final [a, b, c, ...] = radios();
+    state.setInList('favorites', a, true);
+    expect(changes, 1);
+    expect(menu.children('favorites').single.extras, isNull, reason: 'one list needs no heading');
+    state.addList('السيارة', first: a);
+    state.setInList(state.openList.id, b, true);
+    state.setInList(state.openList.id, c, true);
+    state.addList('تلفزيون فقط', first: state.library.firstWhere((s) => s.kind == Kind.tv));
+    final buttons = menu.children('favorites');
+    expect(buttons.map((i) => i.extras!.values.single), ['المفضلة', 'السيارة', 'السيارة', 'السيارة']);
+    expect(buttons.every((i) => i.playable ?? false), isTrue, reason: 'one tap plays');
+    expect(buttons.map((i) => i.id).toSet(), hasLength(4), reason: 'a station in two lists has two buttons');
+    await menu.play(buttons[1].id);
+    expect(state.player.current!.id, a.id);
+    await state.player.skip(-1);
+    expect(state.player.current!.id, c.id);
   });
 
   test('spoken requests find a station in either script; an unknown one still plays', () async {

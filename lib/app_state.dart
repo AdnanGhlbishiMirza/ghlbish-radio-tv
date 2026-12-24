@@ -10,6 +10,7 @@ import 'data/station_filter.dart';
 import 'data/station_importer.dart';
 import 'data/station_store.dart';
 import 'l10n/app_localizations.dart';
+import 'models/favorite_list.dart';
 import 'models/station.dart';
 import 'player/live_player.dart';
 
@@ -54,7 +55,7 @@ class AppState extends ChangeNotifier {
     final state = AppState._(names, store, await StationStore.bundled(), OnlineDirectory(names, client: client), player);
     state._mine = state._withLogos(await store.stations('mine'));
     state._hidden = await store.ids('hidden');
-    state.favorites = state._withLogos(await store.stations('favorites'));
+    state.favoriteLists = [for (final l in await store.favoriteLists()) l.holding(state._withLogos(l.stations))];
     state.lastRadio = (await store.stations('last')).firstOrNull;
     final settings = await store.settings();
     final code = settings['language'] as String?;
@@ -84,7 +85,10 @@ class AppState extends ChangeNotifier {
 
   /// Bundled stations the user deleted.
   Set<String> _hidden = const {};
-  List<Station> favorites = const [];
+
+  /// The user's favourite lists in their order; there is always at least one.
+  List<FavoriteList> favoriteLists = const [];
+  String? _openList;
 
   /// What the car plays when asked to just play.
   Station? lastRadio;
@@ -136,17 +140,57 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool isFavorite(Station s) => favorites.any((f) => f.id == s.id);
+  /// The favourite list on screen.
+  FavoriteList get openList => favoriteLists.firstWhere((l) => l.id == _openList, orElse: () => favoriteLists.first);
+
+  bool isFavorite(Station s) => favoriteLists.any((l) => l.has(s));
   bool isInLibrary(Station s) => _libraryIds.contains(s.id);
 
-  void toggleFavorite(Station s) =>
-      _setFavorites(isFavorite(s) ? favorites.where((f) => f.id != s.id).toList() : [...favorites, s]);
+  void showList(String id) {
+    if (id == openList.id) return;
+    _openList = id;
+    // Filters from one list rarely fit the next one.
+    filters[AppTab.favorites] = filters[AppTab.favorites]!.cleared();
+    notifyListeners();
+  }
+
+  void setInList(String id, Station station, bool on) => _setLists([
+    for (final l in favoriteLists)
+      if (l.id == id && l.has(station) != on)
+        l.holding(on ? [...l.stations, station] : _without(l.stations, station))
+      else
+        l,
+  ]);
+
+  /// Makes a list and opens it.
+  void addList(String name, {Station? first}) {
+    final id = 'list${DateTime.now().microsecondsSinceEpoch}';
+    _setLists([...favoriteLists, FavoriteList(id: id, name: name, stations: [?first])]);
+    showList(id);
+  }
+
+  void renameList(String id, String name) =>
+      _setLists([for (final l in favoriteLists) l.id == id ? l.named(name) : l]);
+
+  void deleteList(String id) {
+    if (favoriteLists.length > 1) _setLists([for (final l in favoriteLists) if (l.id != id) l]);
+  }
+
+  void moveList(int from, int to) {
+    final lists = [...favoriteLists];
+    lists.insert(to, lists.removeAt(from));
+    _setLists(lists);
+  }
 
   /// Adds a station, or replaces the one with the same id.
   void saveStation(Station station) {
     _setHidden({..._hidden}..remove(station.id));
     _setMine([station, ..._mine.where((s) => s.id != station.id)]);
-    if (isFavorite(station)) _setFavorites([for (final f in favorites) f.id == station.id ? station : f]);
+    if (isFavorite(station)) {
+      _setLists([
+        for (final l in favoriteLists) l.holding([for (final s in l.stations) s.id == station.id ? station : s]),
+      ]);
+    }
     if (station.id == lastRadio?.id) _setLastRadio(station);
     unawaited(player.replace(station));
   }
@@ -156,7 +200,9 @@ class AppState extends ChangeNotifier {
     final gone = {for (final s in _bundled) if (s.id == station.id || _sameStream(s, station)) s.id};
     if (gone.isNotEmpty) _setHidden({..._hidden, ...gone});
     _setMine(_mine.where((s) => s.id != station.id).toList());
-    if (isFavorite(station)) toggleFavorite(station);
+    if (isFavorite(station)) {
+      _setLists([for (final l in favoriteLists) l.holding(_without(l.stations, station))]);
+    }
     if (lastRadio?.id == station.id) _setLastRadio(null);
     if (player.current?.id == station.id) unawaited(player.stop());
     player.forget(station.id);
@@ -237,9 +283,12 @@ class AppState extends ChangeNotifier {
     unawaited(_store.saveIds('hidden', ids));
   }
 
-  void _setFavorites(List<Station> list) {
-    favorites = list;
-    unawaited(_store.saveStations('favorites', list));
+  static List<Station> _without(List<Station> list, Station station) =>
+      [for (final s in list) if (s.id != station.id) s];
+
+  void _setLists(List<FavoriteList> lists) {
+    favoriteLists = lists;
+    unawaited(_store.saveFavoriteLists(lists));
     notifyListeners();
   }
 

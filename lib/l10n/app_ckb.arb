@@ -89,5 +89,19 @@
   "categoryBusiness": "ئابووری",
   "streamLinksHelp": "دەتوانیت بەستەری یەدەگ لە دێڕی نوێ زیاد بکەیت.",
   "previousStation": "وێستگەی پێشوو",
-  "nextStation": "وێستگەی دواتر"
+  "nextStation": "وێستگەی دواتر",
+  "favoriteLists": "لیستەکانی دڵخواز",
+  "listsFor": "{name} لە کام لیستدایە؟",
+  "newList": "لیستی نوێ",
+  "listName": "ناوی لیست",
+  "listNameTaken": "لیستێکت بەم ناوە هەیە.",
+  "renameList": "گۆڕینی ناوی لیست",
+  "reorderLists": "ڕیزکردنی لیستەکان",
+  "deleteList": "سڕینەوەی لیست",
+  "deleteListQuestion": "«{name}» بسڕدرێتەوە؟",
+  "deleteListNote": "وێستگەکانی لە ئەپەکە و لیستەکانی ترتدا دەمێننەوە.",
+  "chooseStations": "هەڵبژاردنی وێستگەکان",
+  "searchStations": "گەڕان بۆ کەناڵ یان ڕادیۆ",
+  "listEmpty": "ئەم لیستە بەتاڵە. لێرەوە وێستگەکانی هەڵبژێرە، یان دڵەکەی تەنیشت هەر وێستگەیەک دابگرە.",
+  "done": "تەواو"
 }

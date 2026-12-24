@@ -248,6 +248,99 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 
+  testWidgets('favorite lists: make, fill, share a station, rename, delete', (tester) async {
+    await start(tester, 'ar');
+    Future<void> tap(Finder f) async {
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.byIcon(Icons.favorite_border).first);
+    expect(state.favoriteLists.single.stations, hasLength(1), reason: 'with one list the heart needs no question');
+    final station = state.favoriteLists.single.stations.single;
+
+    await tap(find.text('المفضلة').last);
+    await tap(find.text('قائمة جديدة'));
+    await tester.enterText(find.byType(TextField), 'المفضلة');
+    await tester.pumpAndSettle();
+    expect(find.text('لديك قائمة بهذا الاسم.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'أخبار الصباح');
+    await tester.pumpAndSettle();
+    await tap(find.text('حفظ'));
+    expect(find.text('أخبار الصباح (0)'), findsOneWidget);
+    await shoot(tester, 'list_empty');
+
+    await tap(find.text('اختيار المحطات'));
+    await tap(find.byType(CheckboxListTile).at(0));
+    await tap(find.byType(CheckboxListTile).at(1));
+    await shoot(tester, 'list_choose');
+    await tap(find.text('تم'));
+    expect(find.text('أخبار الصباح (2)'), findsOneWidget);
+
+    await tap(find.text('تلفزيون').last);
+    await tap(find.byIcon(Icons.favorite).first);
+    await shoot(tester, 'list_heart');
+    for (final box in [0, 1]) {
+      if (!tester.widget<CheckboxListTile>(find.byType(CheckboxListTile).at(box)).value!) {
+        await tap(find.byType(CheckboxListTile).at(box));
+      }
+    }
+    await tap(find.text('تم'));
+    final shared = state.library.where((s) => state.favoriteLists.every((l) => l.has(s)));
+    expect(shared, isNotEmpty, reason: 'one station in both lists');
+
+    await tap(find.text('المفضلة').last);
+    await shoot(tester, 'list_full');
+    await tap(find.byTooltip('خيارات أخبار الصباح'));
+    await shoot(tester, 'list_menu');
+    await tap(find.text('إعادة تسمية القائمة'));
+    await tester.enterText(find.byType(TextField), 'المساء');
+    await tester.pumpAndSettle();
+    await tap(find.text('حفظ'));
+    expect(state.favoriteLists.map((l) => l.name), ['', 'المساء']);
+
+    await tap(find.byTooltip('خيارات المساء'));
+    await tap(find.text('ترتيب القوائم'));
+    await shoot(tester, 'list_order');
+    final drag = await tester.startGesture(tester.getCenter(find.byIcon(Icons.drag_handle).last));
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 8; i++) {
+      await drag.moveBy(const Offset(0, -10));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(state.favoriteLists.map((l) => l.name), ['المساء', '']);
+    await tap(find.text('تم'));
+
+    await tap(find.byTooltip('خيارات المساء'));
+    await tap(find.text('حذف القائمة'));
+    await tap(find.text('حذف'));
+    expect(state.favoriteLists.single.id, 'favorites');
+    expect(state.favoriteLists.single.has(station), isTrue);
+    expect(find.byTooltip('خيارات المفضلة'), findsOneWidget);
+  });
+
+  test('favorites of older versions carry over, and lists are remembered', () async {
+    final folder = Directory.systemTemp.createTempSync();
+    const old = Station(id: 'x', name: 'X', kind: Kind.radio, urls: ['https://x.fm']);
+    await StationStore(folder).saveStations('favorites', [old]);
+    Future<AppState> load() => AppState.load(store: StationStore(folder), player: LivePlayer(null));
+    final state = await load();
+    expect(state.favoriteLists.single.stations.single.name, 'X');
+    state.addList('سيارة', first: old);
+    state.moveList(1, 0);
+    state.saveStation(const Station(id: 'x', name: 'Y', kind: Kind.radio, urls: ['https://x.fm']));
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final next = await load();
+    expect(next.favoriteLists.map((l) => (l.name, l.stations.single.name)), [('سيارة', 'Y'), ('', 'Y')]);
+    next.deleteStation(next.library.firstWhere((s) => s.id == 'x'));
+    expect(next.favoriteLists.map((l) => l.stations.length), [0, 0]);
+    next.deleteList(next.favoriteLists.first.id);
+    next.deleteList(next.favoriteLists.first.id);
+    expect(next.favoriteLists, hasLength(1), reason: 'the last list stays');
+  });
+
   testWidgets('radio tab', (tester) async {
     await start(tester, 'ckb');
     await tester.tap(find.text('ڕادیۆ').last);

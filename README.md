@@ -2,12 +2,13 @@
 
 Android and iOS app (Flutter) that plays live radio and TV.
 
-- Filter by country, city, language and category; arrange the list by any of them; search; favourites.
+- Filter by country, city, language and category; arrange the list by any of them; search.
+- Any number of favourite lists, which can be named, reordered and deleted; a station can be in several.
 - Add, edit and delete stations. Import many from an M3U playlist, an Excel file (`.xlsx`) or CSV, from the phone or a link. `station_template.xlsx` shows the columns.
 - More radio from two free public directories: [radio-browser.info](https://www.radio-browser.info) and [mp3quran.net](https://mp3quran.net/ar/api).
 - Radio keeps playing with the screen off; TV keeps the screen on, and shrinks to a floating window (picture-in-picture) when you leave the app.
 - Previous and next move through the list the station was picked from: in the player, the notification, the lock screen, and with headset and steering wheel buttons.
-- Android Auto: browse radio by favourites, country, language and category, and search by voice.
+- Android Auto: browse radio by favourite list, country, language and category, and search by voice. Favourite stations are large buttons on the first page, like a car radio's presets.
 - Shows the song or programme the radio stream names, and station logos. A logo can also come from an M3U (`tvg-logo`), a table column or the edit screen.
 - Light and dark themes; follows the phone unless changed.
 - Interface in Arabic, Sorani, Kurmanji, Turkish and English.

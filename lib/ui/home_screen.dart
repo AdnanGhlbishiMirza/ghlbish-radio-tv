@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../models/station.dart';
 import 'add_menu.dart';
 import 'edit_dialog.dart';
+import 'favorites.dart';
 import 'labels.dart';
 import 'pick_dialog.dart';
 import 'player_screen.dart';

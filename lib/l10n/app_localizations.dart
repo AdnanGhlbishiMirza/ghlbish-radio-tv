@@ -639,6 +639,90 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Next station'**
   String get nextStation;
+
+  /// No description provided for @favoriteLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite lists'**
+  String get favoriteLists;
+
+  /// No description provided for @listsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists with {name}'**
+  String listsFor(String name);
+
+  /// No description provided for @newList.
+  ///
+  /// In en, this message translates to:
+  /// **'New list'**
+  String get newList;
+
+  /// No description provided for @listName.
+  ///
+  /// In en, this message translates to:
+  /// **'List name'**
+  String get listName;
+
+  /// No description provided for @listNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a list with this name.'**
+  String get listNameTaken;
+
+  /// No description provided for @renameList.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename list'**
+  String get renameList;
+
+  /// No description provided for @reorderLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder lists'**
+  String get reorderLists;
+
+  /// No description provided for @deleteList.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete list'**
+  String get deleteList;
+
+  /// No description provided for @deleteListQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String deleteListQuestion(String name);
+
+  /// No description provided for @deleteListNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Its stations stay in the app and in your other lists.'**
+  String get deleteListNote;
+
+  /// No description provided for @chooseStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose stations'**
+  String get chooseStations;
+
+  /// No description provided for @searchStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Search channels and radio'**
+  String get searchStations;
+
+  /// No description provided for @listEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This list is empty. Choose its stations here, or tap the heart next to any station.'**
+  String get listEmpty;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

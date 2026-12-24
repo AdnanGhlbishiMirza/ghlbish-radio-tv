@@ -299,4 +299,52 @@ class StringsEn extends Strings {
 
   @override
   String get nextStation => 'Next station';
+
+  @override
+  String get favoriteLists => 'Favorite lists';
+
+  @override
+  String listsFor(String name) {
+    return 'Lists with $name';
+  }
+
+  @override
+  String get newList => 'New list';
+
+  @override
+  String get listName => 'List name';
+
+  @override
+  String get listNameTaken => 'You already have a list with this name.';
+
+  @override
+  String get renameList => 'Rename list';
+
+  @override
+  String get reorderLists => 'Reorder lists';
+
+  @override
+  String get deleteList => 'Delete list';
+
+  @override
+  String deleteListQuestion(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get deleteListNote =>
+      'Its stations stay in the app and in your other lists.';
+
+  @override
+  String get chooseStations => 'Choose stations';
+
+  @override
+  String get searchStations => 'Search channels and radio';
+
+  @override
+  String get listEmpty =>
+      'This list is empty. Choose its stations here, or tap the heart next to any station.';
+
+  @override
+  String get done => 'Done';
 }

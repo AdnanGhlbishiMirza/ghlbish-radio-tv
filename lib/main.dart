@@ -22,7 +22,7 @@ Future<void> main() async {
       androidNotificationChannelName: 'Radio',
       androidNotificationIcon: 'drawable/ic_stat_live',
       androidNotificationOngoing: true,
-      androidBrowsableRootExtras: {'android.media.browse.SEARCH_SUPPORTED': true},
+      androidBrowsableRootExtras: carExtras,
     ),
   );
   await radio.configureSession();
@@ -30,7 +30,7 @@ Future<void> main() async {
     store: StationStore(await getApplicationSupportDirectory()),
     player: LivePlayer(radio),
   );
-  radio.menu.complete(CarMenu(state));
+  radio.menu.complete(CarMenu(state, onFavorites: () => radio.favoritesChanged.add(const {})));
   runApp(LiveApp(state));
 }
 

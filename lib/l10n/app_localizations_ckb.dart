@@ -298,4 +298,52 @@ class StringsCkb extends Strings {
 
   @override
   String get nextStation => 'وێستگەی دواتر';
+
+  @override
+  String get favoriteLists => 'لیستەکانی دڵخواز';
+
+  @override
+  String listsFor(String name) {
+    return '$name لە کام لیستدایە؟';
+  }
+
+  @override
+  String get newList => 'لیستی نوێ';
+
+  @override
+  String get listName => 'ناوی لیست';
+
+  @override
+  String get listNameTaken => 'لیستێکت بەم ناوە هەیە.';
+
+  @override
+  String get renameList => 'گۆڕینی ناوی لیست';
+
+  @override
+  String get reorderLists => 'ڕیزکردنی لیستەکان';
+
+  @override
+  String get deleteList => 'سڕینەوەی لیست';
+
+  @override
+  String deleteListQuestion(String name) {
+    return '«$name» بسڕدرێتەوە؟';
+  }
+
+  @override
+  String get deleteListNote =>
+      'وێستگەکانی لە ئەپەکە و لیستەکانی ترتدا دەمێننەوە.';
+
+  @override
+  String get chooseStations => 'هەڵبژاردنی وێستگەکان';
+
+  @override
+  String get searchStations => 'گەڕان بۆ کەناڵ یان ڕادیۆ';
+
+  @override
+  String get listEmpty =>
+      'ئەم لیستە بەتاڵە. لێرەوە وێستگەکانی هەڵبژێرە، یان دڵەکەی تەنیشت هەر وێستگەیەک دابگرە.';
+
+  @override
+  String get done => 'تەواو';
 }

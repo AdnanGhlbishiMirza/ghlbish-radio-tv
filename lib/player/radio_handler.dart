@@ -6,6 +6,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:rxdart/rxdart.dart';
 
 import '../models/station.dart';
 import 'car_menu.dart';
@@ -25,6 +26,9 @@ class RadioHandler extends BaseAudioHandler {
 
   /// The car can start the app by itself and ask before the stations are loaded.
   final menu = Completer<CarMenu>();
+
+  /// An event makes the car ask for the favourite stations again.
+  final favoritesChanged = BehaviorSubject.seeded(const <String, dynamic>{});
 
   Future<void> configureSession() async =>
       (await AudioSession.instance).configure(const AudioSessionConfiguration.music());
@@ -121,6 +125,10 @@ class RadioHandler extends BaseAudioHandler {
   @override
   Future<List<MediaItem>> getChildren(String parentMediaId, [Map<String, dynamic>? options]) async =>
       (await menu.future).children(parentMediaId);
+
+  @override
+  ValueStream<Map<String, dynamic>> subscribeToChildren(String parentMediaId) =>
+      parentMediaId == CarMenu.favorites ? favoritesChanged : super.subscribeToChildren(parentMediaId);
 
   @override
   Future<List<MediaItem>> search(String query, [Map<String, dynamic>? extras]) async =>

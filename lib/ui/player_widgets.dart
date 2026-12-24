@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../models/station.dart';
 import '../player/live_player.dart';
+import 'favorites.dart';
 import 'labels.dart';
 
 class StationBadge extends StatelessWidget {
@@ -46,6 +49,7 @@ class StationBadge extends StatelessWidget {
   }
 }
 
+/// With one list the heart puts the station in it or takes it out; with more it asks which.
 class FavoriteButton extends StatelessWidget {
   const FavoriteButton(this.state, this.station, {super.key});
   final AppState state;
@@ -55,11 +59,18 @@ class FavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Strings.of(context);
     final on = state.isFavorite(station);
+    final only = state.favoriteLists.length == 1 ? state.favoriteLists.first : null;
     final name = state.names.title(station);
     return IconButton(
       icon: Icon(on ? Icons.favorite : Icons.favorite_border, color: on ? Theme.of(context).colorScheme.secondary : null),
-      tooltip: on ? t.favoriteRemove(name) : t.favoriteAdd(name),
-      onPressed: () => state.toggleFavorite(station),
+      tooltip: only == null
+          ? t.listsFor(name)
+          : on
+          ? t.favoriteRemove(name)
+          : t.favoriteAdd(name),
+      onPressed: () => only == null
+          ? unawaited(chooseLists(context, state, station))
+          : state.setInList(only.id, station, !on),
     );
   }
 }

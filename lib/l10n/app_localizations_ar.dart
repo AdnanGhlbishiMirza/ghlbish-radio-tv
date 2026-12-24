@@ -297,4 +297,51 @@ class StringsAr extends Strings {
 
   @override
   String get nextStation => 'المحطة التالية';
+
+  @override
+  String get favoriteLists => 'قوائم المفضلة';
+
+  @override
+  String listsFor(String name) {
+    return 'قوائم $name';
+  }
+
+  @override
+  String get newList => 'قائمة جديدة';
+
+  @override
+  String get listName => 'اسم القائمة';
+
+  @override
+  String get listNameTaken => 'لديك قائمة بهذا الاسم.';
+
+  @override
+  String get renameList => 'إعادة تسمية القائمة';
+
+  @override
+  String get reorderLists => 'ترتيب القوائم';
+
+  @override
+  String get deleteList => 'حذف القائمة';
+
+  @override
+  String deleteListQuestion(String name) {
+    return 'حذف قائمة «$name»؟';
+  }
+
+  @override
+  String get deleteListNote => 'تبقى محطاتها في التطبيق وفي قوائمك الأخرى.';
+
+  @override
+  String get chooseStations => 'اختيار المحطات';
+
+  @override
+  String get searchStations => 'ابحث عن قناة أو إذاعة';
+
+  @override
+  String get listEmpty =>
+      'هذه القائمة فارغة. اختر محطاتها من هنا، أو اضغط على القلب بجانب أي محطة.';
+
+  @override
+  String get done => 'تم';
 }

@@ -10,15 +10,32 @@ import '../ui/labels.dart';
 
 const _package = 'app.bathmubashir.live_player';
 
+// Hints for how a car draws a page; the names and values of androidx.media.utils.MediaConstants.
+const _playableStyle = 'android.media.browse.CONTENT_STYLE_PLAYABLE_HINT', _list = 1, _grid = 2;
+const _heading = 'android.media.browse.CONTENT_STYLE_GROUP_TITLE_HINT';
+
+/// What the car is told before it asks for any page.
+const carExtras = {'android.media.browse.SEARCH_SUPPORTED': true, _playableStyle: _list};
+
 /// A shipped logo as Android's car screen and notification can read it (LogoProvider.kt).
 Uri? androidLogo(String logo) =>
     logo.startsWith('assets/logos/') ? Uri.parse('content://$_package.logos/${logo.split('/').last}') : null;
 
 /// The radio stations as folders, for Android Auto. TV is left out: cars only take audio.
 ///
+/// The first folder works like the preset buttons of a car radio: the stations of every
+/// favourite list as large buttons, one list after another.
+///
 /// A station's id names the folder it was picked from, so that previous and next stay in it.
 class CarMenu {
-  CarMenu(this._state) {
+  /// [onFavorites] is called when the favourite buttons are out of date.
+  CarMenu(this._state, {void Function()? onFavorites}) {
+    var shown = _state.favoriteLists;
+    _state.addListener(() {
+      if (identical(shown, _state.favoriteLists)) return;
+      shown = _state.favoriteLists;
+      onFavorites?.call();
+    });
     _state.player.describe = (s) {
       final t = _strings;
       return (_state.names.title(s), _state.summary(t, s), t.statusFailed);
@@ -27,7 +44,7 @@ class CarMenu {
 
   final AppState _state;
 
-  static const _favorites = 'favorites', _all = 'all', _found = 'found';
+  static const favorites = 'favorites', _preset = 'preset', _all = 'all', _found = 'found';
   static const _fields = [Field.country, Field.language, Field.category];
 
   /// The interface language, also when the car started the app and no screen was ever drawn.
@@ -46,12 +63,23 @@ class CarMenu {
     final t = _strings;
     if (id == AudioService.browsableRootId) {
       return [
-        _folder(_favorites, t.tabFavorites, 'ic_car_favorite'),
+        _folder(favorites, t.tabFavorites, 'ic_car_favorite', extras: const {_playableStyle: _grid}),
         for (final f in _fields) _folder(f.name, t.field(f), 'ic_car_${f.name}'),
       ];
     }
     if (id == AudioService.recentRootId) {
       return [if (_state.lastRadio case final last?) _item(t, _all, last)];
+    }
+    if (id == favorites) {
+      final lists = _state.favoriteLists;
+      return [
+        for (final l in lists)
+          for (final s in _radiosIn(l.stations))
+            _item(
+              t, '$_preset:${Uri.encodeComponent(l.id)}', s, //
+              extras: lists.length > 1 ? {_heading: t.listTitle(l)} : null,
+            ),
+      ];
     }
     for (final f in _fields) {
       if (id == f.name) {
@@ -92,19 +120,22 @@ class CarMenu {
   }
 
   Future<void> playLast() async {
-    final favorites = _radiosIn(_state.favorites);
+    final lists = [for (final l in _state.favoriteLists) _radiosIn(l.stations)];
     final radios = _radios;
-    final station = _state.lastRadio ?? favorites.firstOrNull ?? radios.firstOrNull;
+    final station = _state.lastRadio ?? lists.expand((l) => l).firstOrNull ?? radios.firstOrNull;
     if (station == null) return;
-    await _state.player.play(station, among: favorites.any((s) => s.id == station.id) ? favorites : radios);
+    final list = lists.where((l) => l.any((s) => s.id == station.id)).firstOrNull;
+    await _state.player.play(station, among: list ?? radios);
   }
 
   List<Station> _stations(String folder) {
-    if (folder == _favorites) return _radiosIn(_state.favorites);
     final cut = folder.indexOf(':');
     if (cut < 0) return _radios;
     final key = folder.substring(0, cut), value = Uri.decodeComponent(folder.substring(cut + 1));
     if (key == _found) return _matches(value);
+    if (key == _preset) {
+      return [for (final l in _state.favoriteLists) if (l.id == value) ..._radiosIn(l.stations)];
+    }
     final field = Field.values.byName(key);
     return [for (final s in _radios) if (field.of(s) == value) s];
   }
@@ -112,21 +143,23 @@ class CarMenu {
   List<Station> _matches(String query) =>
       normalize(query).isEmpty ? const [] : StationFilter(query: query).apply(_radios);
 
-  static MediaItem _folder(String id, String title, String? icon, {String? subtitle}) => MediaItem(
+  static MediaItem _folder(String id, String title, String? icon, {String? subtitle, Map<String, dynamic>? extras}) => MediaItem(
     id: id,
     title: title,
     displayTitle: title,
     displaySubtitle: subtitle,
     playable: false,
     artUri: icon == null ? null : _drawable(icon),
+    extras: extras,
   );
 
-  MediaItem _item(Strings t, String folder, Station s) => MediaItem(
+  MediaItem _item(Strings t, String folder, Station s, {Map<String, dynamic>? extras}) => MediaItem(
     id: '$folder|${s.id}',
     title: _state.names.title(s),
     displayTitle: _state.names.title(s),
     displaySubtitle: _state.summary(t, s),
     artUri: androidLogo(s.logo) ?? _drawable('ic_car_radio'),
+    extras: extras,
   );
 
   static Uri _drawable(String name) => Uri.parse('android.resource://$_package/drawable/$name');

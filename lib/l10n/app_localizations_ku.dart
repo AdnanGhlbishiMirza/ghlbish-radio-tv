@@ -300,4 +300,52 @@ class StringsKu extends Strings {
 
   @override
   String get nextStation => 'Stasyona paşê';
+
+  @override
+  String get favoriteLists => 'Lîsteyên bijare';
+
+  @override
+  String listsFor(String name) {
+    return '$name di kîjan lîsteyan de ye?';
+  }
+
+  @override
+  String get newList => 'Lîsteya nû';
+
+  @override
+  String get listName => 'Navê lîsteyê';
+
+  @override
+  String get listNameTaken => 'Lîsteyek te bi vî navî heye.';
+
+  @override
+  String get renameList => 'Navê lîsteyê biguherîne';
+
+  @override
+  String get reorderLists => 'Lîsteyan rêz bike';
+
+  @override
+  String get deleteList => 'Lîsteyê jê bibe';
+
+  @override
+  String deleteListQuestion(String name) {
+    return '“$name” bê jêbirin?';
+  }
+
+  @override
+  String get deleteListNote =>
+      'Weşanên wê di sepanê û lîsteyên te yên din de dimînin.';
+
+  @override
+  String get chooseStations => 'Weşanan hilbijêre';
+
+  @override
+  String get searchStations => 'Li kanal an radyoyekê bigere';
+
+  @override
+  String get listEmpty =>
+      'Ev lîste vala ye. Weşanên wê ji vir hilbijêre, an li dilê li kêleka weşanekê bixe.';
+
+  @override
+  String get done => 'Temam';
 }

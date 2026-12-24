@@ -151,5 +151,33 @@
   "categoryBusiness": "Business",
   "streamLinksHelp": "Backup links can go on new lines.",
   "previousStation": "Previous station",
-  "nextStation": "Next station"
+  "nextStation": "Next station",
+  "favoriteLists": "Favorite lists",
+  "listsFor": "Lists with {name}",
+  "@listsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newList": "New list",
+  "listName": "List name",
+  "listNameTaken": "You already have a list with this name.",
+  "renameList": "Rename list",
+  "reorderLists": "Reorder lists",
+  "deleteList": "Delete list",
+  "deleteListQuestion": "Delete “{name}”?",
+  "@deleteListQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteListNote": "Its stations stay in the app and in your other lists.",
+  "chooseStations": "Choose stations",
+  "searchStations": "Search channels and radio",
+  "listEmpty": "This list is empty. Choose its stations here, or tap the heart next to any station.",
+  "done": "Done"
 }

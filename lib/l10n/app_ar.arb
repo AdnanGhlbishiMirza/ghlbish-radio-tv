@@ -89,5 +89,19 @@
   "categoryBusiness": "اقتصادية",
   "streamLinksHelp": "يمكن إضافة روابط بديلة، كل رابط في سطر.",
   "previousStation": "المحطة السابقة",
-  "nextStation": "المحطة التالية"
+  "nextStation": "المحطة التالية",
+  "favoriteLists": "قوائم المفضلة",
+  "listsFor": "قوائم {name}",
+  "newList": "قائمة جديدة",
+  "listName": "اسم القائمة",
+  "listNameTaken": "لديك قائمة بهذا الاسم.",
+  "renameList": "إعادة تسمية القائمة",
+  "reorderLists": "ترتيب القوائم",
+  "deleteList": "حذف القائمة",
+  "deleteListQuestion": "حذف قائمة «{name}»؟",
+  "deleteListNote": "تبقى محطاتها في التطبيق وفي قوائمك الأخرى.",
+  "chooseStations": "اختيار المحطات",
+  "searchStations": "ابحث عن قناة أو إذاعة",
+  "listEmpty": "هذه القائمة فارغة. اختر محطاتها من هنا، أو اضغط على القلب بجانب أي محطة.",
+  "done": "تم"
 }

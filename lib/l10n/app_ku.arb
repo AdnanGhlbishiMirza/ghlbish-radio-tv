@@ -89,5 +89,19 @@
   "categoryBusiness": "Aborî",
   "streamLinksHelp": "Girêdanên din dikarin li rêzên nû bên nivîsandin.",
   "previousStation": "Stasyona berê",
-  "nextStation": "Stasyona paşê"
+  "nextStation": "Stasyona paşê",
+  "favoriteLists": "Lîsteyên bijare",
+  "listsFor": "{name} di kîjan lîsteyan de ye?",
+  "newList": "Lîsteya nû",
+  "listName": "Navê lîsteyê",
+  "listNameTaken": "Lîsteyek te bi vî navî heye.",
+  "renameList": "Navê lîsteyê biguherîne",
+  "reorderLists": "Lîsteyan rêz bike",
+  "deleteList": "Lîsteyê jê bibe",
+  "deleteListQuestion": "“{name}” bê jêbirin?",
+  "deleteListNote": "Weşanên wê di sepanê û lîsteyên te yên din de dimînin.",
+  "chooseStations": "Weşanan hilbijêre",
+  "searchStations": "Li kanal an radyoyekê bigere",
+  "listEmpty": "Ev lîste vala ye. Weşanên wê ji vir hilbijêre, an li dilê li kêleka weşanekê bixe.",
+  "done": "Temam"
 }

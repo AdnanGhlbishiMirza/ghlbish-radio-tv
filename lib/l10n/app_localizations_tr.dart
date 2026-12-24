@@ -298,4 +298,52 @@ class StringsTr extends Strings {
 
   @override
   String get nextStation => 'Sonraki istasyon';
+
+  @override
+  String get favoriteLists => 'Favori listeleri';
+
+  @override
+  String listsFor(String name) {
+    return '$name hangi listelerde?';
+  }
+
+  @override
+  String get newList => 'Yeni liste';
+
+  @override
+  String get listName => 'Liste adı';
+
+  @override
+  String get listNameTaken => 'Bu adda bir listeniz zaten var.';
+
+  @override
+  String get renameList => 'Listeyi yeniden adlandır';
+
+  @override
+  String get reorderLists => 'Listeleri sırala';
+
+  @override
+  String get deleteList => 'Listeyi sil';
+
+  @override
+  String deleteListQuestion(String name) {
+    return '“$name” silinsin mi?';
+  }
+
+  @override
+  String get deleteListNote =>
+      'İçindeki yayınlar uygulamada ve diğer listelerinizde kalır.';
+
+  @override
+  String get chooseStations => 'Yayınları seç';
+
+  @override
+  String get searchStations => 'Kanal veya radyo ara';
+
+  @override
+  String get listEmpty =>
+      'Bu liste boş. Yayınlarını buradan seçin veya bir yayının yanındaki kalbe dokunun.';
+
+  @override
+  String get done => 'Bitti';
 }
