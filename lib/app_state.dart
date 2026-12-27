@@ -56,12 +56,13 @@ class AppState extends ChangeNotifier {
     final state = AppState._(names, store, await StationStore.bundled(), OnlineDirectory(names, client: client), player);
     state._mine = state._withLogos(await store.stations('mine'));
     state._hidden = await store.ids('hidden');
-    state.favoriteLists = [for (final l in await store.favoriteLists()) l.holding(state._withLogos(l.stations))];
-    state.lastRadio = (await store.stations('last')).firstOrNull;
+    state.favoriteLists = [for (final l in await store.favoriteLists()) l.holding(state._asShipped(l.stations))];
+    state.lastRadio = state._asShipped(await store.stations('last')).firstOrNull;
     final settings = await store.settings();
     final code = settings['language'] as String?;
     if (code != null) state.locale = Locale(code);
     state.themeMode = ThemeMode.values.asNameMap()[settings['theme']] ?? ThemeMode.system;
+    state.sleepMinutes = settings['sleepMinutes'] as int? ?? state.sleepMinutes;
     state._refreshLibrary();
     return state;
   }
@@ -80,6 +81,9 @@ class AppState extends ChangeNotifier {
   /// Null follows the phone's language.
   Locale? locale;
   ThemeMode themeMode = ThemeMode.system;
+
+  /// The length last chosen for the sleep timer.
+  int sleepMinutes = 30;
 
   /// Added, imported or edited stations. One with a bundled station's id replaces it.
   List<Station> _mine = const [];
@@ -131,8 +135,14 @@ class AppState extends ChangeNotifier {
     _saveSettings();
   }
 
+  void startSleepTimer(int minutes) {
+    sleepMinutes = minutes;
+    player.setSleepTimer(Duration(minutes: minutes));
+    _saveSettings();
+  }
+
   void _saveSettings() {
-    unawaited(_store.saveSettings({'language': ?locale?.languageCode, 'theme': themeMode.name}));
+    unawaited(_store.saveSettings({'language': ?locale?.languageCode, 'theme': themeMode.name, 'sleepMinutes': sleepMinutes}));
     notifyListeners();
   }
 
@@ -264,6 +274,15 @@ class AppState extends ChangeNotifier {
       if (request == _onlineRequest) onlineFailed = true;
     }
     if (request == _onlineRequest) notifyListeners();
+  }
+
+  /// Saved copies of bundled stations take the links this version ships, unless the user edited them.
+  List<Station> _asShipped(List<Station> saved) {
+    final shipped = {for (final s in _bundled) s.id: s};
+    for (final s in _mine) {
+      shipped.remove(s.id);
+    }
+    return _withLogos([for (final s in saved) shipped[s.id] ?? s]);
   }
 
   /// Gives stations that came without a logo the one the app ships for the same stream.

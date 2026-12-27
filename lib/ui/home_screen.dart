@@ -86,6 +86,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final t = Strings.of(context);
     final player = state.player;
     final current = player.current;
+    if (current == null) {
+      // Stopped from outside, by the sleep timer or the notification: the next station starts small again.
+      _playerOpen = false;
+      // The list doesn't fit the floating window.
+      if (player.inPip) return const Material(color: Colors.black, child: Icon(Icons.bedtime, color: Colors.white));
+    }
     if (current != null && (_playerOpen || (player.inPip && current.kind == Kind.tv))) {
       return PlayerScreen(state, current, onClose: () => setState(() => _playerOpen = false));
     }

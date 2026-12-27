@@ -210,5 +210,17 @@
   },
   "castVolume": "TV volume",
   "castFailedHint": "The TV could not open this stream. Try it on the phone.",
-  "close": "Close"
+  "close": "Close",
+  "sleepTimer": "Sleep timer",
+  "sleepMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
+  "@sleepMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepNote": "The station stops when the time is up.",
+  "sleepStart": "Start timer",
+  "sleepOff": "Turn off timer"
 }

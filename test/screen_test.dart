@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -147,6 +148,56 @@ void main() {
     await player.play(all[0], among: all);
     await Future.wait([player.skip(1), player.skip(1)]);
     expect((player.current!.id, player.status), (all[2].id, PlayStatus.playing));
+  });
+
+  // Playing needs real time, the timer the test's own.
+  testWidgets('the sleep timer stops the station, and outlasts changing it', (tester) async {
+    final a = _station(Kind.tv, 'https://a.tv/x.m3u8'), b = _station(Kind.tv, 'https://b.tv/x.m3u8');
+    final player = LivePlayer(null);
+    await tester.runAsync(() => player.play(a, among: [a, b]));
+    player.setSleepTimer(const Duration(minutes: 30));
+    await tester.pump(const Duration(minutes: 20));
+    expect(player.sleepLeft, const Duration(minutes: 10));
+    await tester.runAsync(() => player.skip(1));
+    await tester.pump(const Duration(minutes: 9));
+    expect((player.current!.id, player.status), (b.id, PlayStatus.playing));
+    await tester.pump(const Duration(minutes: 1));
+    expect((player.current, player.status, player.sleepLeft), (null, PlayStatus.idle, null));
+    expect(told.last, isFalse, reason: 'the screen may sleep too');
+  });
+
+  testWidgets('a sleep timer turned off, set again or left by closing the station does not stop it', (tester) async {
+    final a = _station(Kind.tv, 'https://a.tv/x.m3u8');
+    final player = LivePlayer(null);
+    await tester.runAsync(() => player.play(a));
+    player.setSleepTimer(const Duration(minutes: 5));
+    player.setSleepTimer(null);
+    await tester.pump(const Duration(minutes: 6));
+    expect(player.status, PlayStatus.playing);
+    player.setSleepTimer(const Duration(minutes: 5));
+    player.setSleepTimer(const Duration(minutes: 15));
+    await tester.pump(const Duration(minutes: 6));
+    expect(player.status, PlayStatus.playing);
+    await tester.runAsync(() => player.stop());
+    await tester.runAsync(() => player.play(a));
+    await tester.pump(const Duration(minutes: 20));
+    expect(player.status, PlayStatus.playing);
+    await tester.runAsync(() => player.stop());
+  });
+
+  test('a sleep timer held back while the phone slept does not stop what is started after it', () async {
+    var now = DateTime(2026);
+    await withClock(Clock(() => now), () async {
+      final a = _station(Kind.tv, 'https://a.tv/x.m3u8');
+      final player = LivePlayer(null);
+      await player.play(a);
+      player.setSleepTimer(const Duration(minutes: 5));
+      await player.pause();
+      now = now.add(const Duration(hours: 8));
+      await player.resume();
+      expect((player.status, player.sleepLeft), (PlayStatus.playing, null));
+      await player.stop();
+    });
   });
 
   test('radio leaves the screen alone', () async {

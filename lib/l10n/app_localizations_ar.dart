@@ -382,4 +382,29 @@ class StringsAr extends Strings {
 
   @override
   String get close => 'إغلاق';
+
+  @override
+  String get sleepTimer => 'مؤقت الإيقاف';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'تتوقف المحطة عند انتهاء الوقت.';
+
+  @override
+  String get sleepStart => 'بدء المؤقت';
+
+  @override
+  String get sleepOff => 'إلغاء المؤقت';
 }

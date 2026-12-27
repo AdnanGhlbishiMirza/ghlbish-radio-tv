@@ -2,7 +2,7 @@ name: live_player
 description: "Live radio and TV player for Android and iOS."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.6.0+8
+version: 1.8.0+10
 
 environment:
   sdk: ^3.14.4
@@ -15,6 +15,7 @@ dependencies:
   material_ui: ^1.14.0
 
   cupertino_icons: ^1.0.8
+  clock: ^1.1.2
   http: ^1.7.0
   archive: ^4.7.1
   xml: ^7.2.0

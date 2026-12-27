@@ -386,4 +386,26 @@ class StringsKu extends Strings {
 
   @override
   String get close => 'Bigire';
+
+  @override
+  String get sleepTimer => 'Demjimêra rawestandinê';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deqîqe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'Dema ku wext qediya, qenal radiweste.';
+
+  @override
+  String get sleepStart => 'Demjimêrê bide destpêkirin';
+
+  @override
+  String get sleepOff => 'Demjimêrê bigire';
 }

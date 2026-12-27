@@ -8,6 +8,7 @@ import '../models/station.dart';
 import '../player/live_player.dart';
 import 'favorites.dart';
 import 'labels.dart';
+import 'sleep_timer.dart';
 
 class StationBadge extends StatelessWidget {
   const StationBadge(this.station, {required this.size, super.key});
@@ -188,10 +189,18 @@ class MiniPlayer extends StatelessWidget {
       contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 4),
       leading: StationBadge(station, size: 40),
       title: Text(state.names.title(station), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: switch (state.player.nowPlaying) {
-        final text? when state.player.status == PlayStatus.playing => Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
-        _ => StatusText(state.player),
-      },
+      subtitle: Row(
+        spacing: 8,
+        children: [
+          Flexible(
+            child: switch (state.player.nowPlaying) {
+              final text? when state.player.status == PlayStatus.playing => Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
+              _ => StatusText(state.player),
+            },
+          ),
+          if (state.player.sleepLeft != null) SleepCountdown(state.player),
+        ],
+      ),
       onTap: onOpen,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,

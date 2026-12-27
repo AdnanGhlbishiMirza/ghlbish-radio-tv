@@ -10,6 +10,7 @@ Android and iOS app (Flutter) that plays live radio and TV.
 - Previous and next move through the list the station was picked from: in the player, the notification, the lock screen, and with headset and steering wheel buttons.
 - Android Auto: browse radio by favourite list, country, language and category, and search by voice. Favourite stations are large buttons on the first page, like a car radio's presets.
 - Play TV and radio on a TV with Google Cast (Chromecast, Google TV) on the same Wi-Fi network, with volume, previous and next from the phone.
+- Sleep timer: stops the station after a chosen time, from 5 minutes to 4 hours, on the TV as well.
 - Shows the song or programme the radio stream names, and station logos. A logo can also come from an M3U (`tvg-logo`), a table column or the edit screen.
 - Light and dark themes; follows the phone unless changed.
 - Interface in Arabic, Sorani, Kurmanji, Turkish and English.
@@ -57,5 +58,7 @@ The TV opens the stream itself, through the media player every Cast device carri
 | M3U, Excel and CSV reading | `lib/data/station_importer.dart` |
 
 To add an interface language: add its `app_xx.arb`, a column in `names.json`, and a line in `uiLanguages` (`lib/ui/labels.dart`).
+
+A station is recognised by its first link. When that link changes, add `"id"` with the old one, so favourites on phones move to the new link.
 
 Only links published by the broadcasters themselves belong in `channels.json`. Public IPTV lists also carry pay-TV channels that are shared without permission.

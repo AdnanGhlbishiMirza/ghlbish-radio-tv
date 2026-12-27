@@ -384,4 +384,26 @@ class StringsCkb extends Strings {
 
   @override
   String get close => 'داخستن';
+
+  @override
+  String get sleepTimer => 'کاتژمێری وەستاندن';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خولەک',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'کاتێک کاتەکە تەواو دەبێت، کەناڵەکە دەوەستێت.';
+
+  @override
+  String get sleepStart => 'دەستپێکردنی کاتژمێر';
+
+  @override
+  String get sleepOff => 'کوژاندنەوەی کاتژمێر';
 }

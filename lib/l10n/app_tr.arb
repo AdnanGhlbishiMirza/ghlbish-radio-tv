@@ -113,5 +113,10 @@
   "castLost": "{name} bağlantısı kesildi.",
   "castVolume": "Televizyon sesi",
   "castFailedHint": "Televizyon bu yayını açamadı. Telefonda deneyin.",
-  "close": "Kapat"
+  "close": "Kapat",
+  "sleepTimer": "Uyku zamanlayıcısı",
+  "sleepMinutes": "{count, plural, other{{count} dakika}}",
+  "sleepNote": "Süre dolunca yayın durur.",
+  "sleepStart": "Zamanlayıcıyı başlat",
+  "sleepOff": "Zamanlayıcıyı kapat"
 }

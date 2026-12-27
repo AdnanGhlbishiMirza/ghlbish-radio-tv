@@ -79,6 +79,8 @@ void main() {
     await tester.tap(find.text('الدولة').first);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('العراق'), 100, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text('العراق').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('العراق').last);
     await tester.pumpAndSettle();
     expect(find.text('العراقية'), findsOneWidget);
@@ -214,6 +216,24 @@ void main() {
     await tester.runAsync(tv.close);
   });
 
+  testWidgets('a favourite follows the new link of a bundled station unless the user edited it', (tester) async {
+    await start(tester, 'ar');
+    const old = Station(id: 'https://c2.radioboss.fm:8564/stream', name: 'راديو وار', kind: Kind.radio, urls: ['https://c2.radioboss.fm:8564/stream']);
+    await tester.runAsync(() async {
+      final store = StationStore(folder);
+      await store.saveStations('favorites', [old]);
+      await store.saveStations('last', [old]);
+      var next = await AppState.load(store: store, player: LivePlayer(null));
+      expect(next.openList.stations.single.urls, ['https://c4.radioboss.fm:8633/stream']);
+      expect(next.lastRadio!.urls, ['https://c4.radioboss.fm:8633/stream']);
+      expect(next.library.where((s) => s.latin == 'Waar Radio'), hasLength(1));
+
+      await store.saveStations('mine', [old]);
+      next = await AppState.load(store: store, player: LivePlayer(null));
+      expect(next.openList.stations.single.urls, old.urls);
+    });
+  });
+
   testWidgets('theme follows the phone until the user picks one', (tester) async {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
@@ -314,6 +334,52 @@ void main() {
     await tester.runAsync(() => state.player.stop());
     await tester.pumpAndSettle(const Duration(seconds: 5));
   });
+
+  for (final code in uiLanguages.keys) {
+    testWidgets('sleep timer in $code: choose, count down, stop', (tester) async {
+      await start(tester, code);
+      final t = Strings.of(tester.element(find.byType(NavigationBar)));
+      await tester.runAsync(() => state.player.play(state.library.firstWhere((s) => s.kind == Kind.radio)));
+      await tester.pump();
+      await tester.tap(find.text(t.statusFailed));
+      await tester.pumpAndSettle();
+      Future<void> open() async {
+        await tester.tap(find.byTooltip(t.sleepTimer));
+        await tester.pumpAndSettle();
+      }
+
+      await open();
+      expect(find.text(t.sleepMinutes(30)), findsOneWidget);
+      expect(find.text(t.sleepOff), findsNothing);
+      await tester.tap(find.text('90'));
+      await tester.pumpAndSettle();
+      expect(find.text(t.sleepMinutes(90)), findsOneWidget);
+      await shoot(tester, 'sleep_$code');
+      await tester.tap(find.text(t.sleepStart));
+      await tester.pumpAndSettle();
+      expect(state.player.sleepLeft!.inMinutes, inInclusiveRange(89, 90));
+      await tester.pump(const Duration(minutes: 40));
+      expect(find.textContaining(RegExp(r'^(49|50):')), findsOneWidget);
+      await shoot(tester, 'sleep_player_$code');
+      await open();
+      expect(find.text(t.sleepMinutes(90)), findsOneWidget, reason: 'the last choice is offered again');
+      await shoot(tester, 'sleep_running_$code');
+      await tester.tap(find.text(t.sleepOff));
+      await tester.pumpAndSettle();
+      expect(state.player.sleepLeft, isNull);
+
+      state.startSleepTimer(5);
+      await tester.tap(find.byTooltip(t.back));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(RegExp(r'^0[45]:')), findsOneWidget, reason: 'also on the small player');
+      await shoot(tester, 'sleep_mini_$code');
+      await tester.runAsync(() async {}); // Lets the settings reach the disk.
+      await tester.pump(const Duration(minutes: 5));
+      await tester.pumpAndSettle();
+      expect(state.player.current, isNull);
+      expect(find.byTooltip(t.stop), findsNothing);
+    });
+  }
 
   testWidgets('favorite lists: make, fill, share a station, rename, delete', (tester) async {
     await start(tester, 'ar');

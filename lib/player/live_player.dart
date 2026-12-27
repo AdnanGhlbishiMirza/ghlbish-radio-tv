@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart' show AudioProcessingState;
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -72,6 +73,29 @@ class LivePlayer extends ChangeNotifier {
   /// The song or programme the radio stream names, if it does.
   String? nowPlaying;
 
+  Timer? _sleep;
+  DateTime? _sleepAt;
+
+  /// Time until the sleep timer stops the station; null when it is off.
+  Duration? get sleepLeft {
+    final left = _sleepAt?.difference(clock.now());
+    return left != null && left.isNegative ? Duration.zero : left;
+  }
+
+  /// Stops the station after [after], on the TV as well; null turns the timer off.
+  void setSleepTimer(Duration? after) {
+    _sleep?.cancel();
+    _sleep = after == null ? null : Timer(after, stop);
+    _sleepAt = after == null ? null : clock.now().add(after);
+    notifyListeners();
+  }
+
+  /// While paused the phone may sleep and hold the timer back. Its time has then passed,
+  /// and it must not stop what the user has just started.
+  void _dropLateSleep() {
+    if (sleepLeft == Duration.zero) setSleepTimer(null);
+  }
+
   /// Raised whenever playback restarts, so that late answers from an older attempt are ignored.
   int _session = 0;
   bool _opening = false;
@@ -117,6 +141,7 @@ class LivePlayer extends ChangeNotifier {
 
   /// [among] is the list the station was picked from.
   Future<void> play(Station station, {List<Station> among = const []}) async {
+    _dropLateSleep();
     _among = among.any((s) => s.id == station.id) ? among : [station, ...among];
     if (station.id == current?.id && (status == PlayStatus.playing || status == PlayStatus.loading)) {
       _tellRadio();
@@ -131,6 +156,7 @@ class LivePlayer extends ChangeNotifier {
 
   Future<void> resume() async {
     if (current == null) return;
+    _dropLateSleep();
     _rejoined = false;
     await _start();
   }
@@ -408,6 +434,7 @@ class LivePlayer extends ChangeNotifier {
   }
 
   Future<void> _reset() async {
+    setSleepTimer(null);
     _session++;
     _opening = false;
     current = null;

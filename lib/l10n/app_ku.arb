@@ -113,5 +113,10 @@
   "castLost": "Girêdana bi {name} re qut bû.",
   "castVolume": "Dengê televîzyonê",
   "castFailedHint": "Televîzyonê nikarî vê weşanê veke. Li ser telefonê biceribîne.",
-  "close": "Bigire"
+  "close": "Bigire",
+  "sleepTimer": "Demjimêra rawestandinê",
+  "sleepMinutes": "{count, plural, other{{count} deqîqe}}",
+  "sleepNote": "Dema ku wext qediya, qenal radiweste.",
+  "sleepStart": "Demjimêrê bide destpêkirin",
+  "sleepOff": "Demjimêrê bigire"
 }

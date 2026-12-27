@@ -783,6 +783,36 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @sleepTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get sleepTimer;
+
+  /// No description provided for @sleepMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String sleepMinutes(int count);
+
+  /// No description provided for @sleepNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The station stops when the time is up.'**
+  String get sleepNote;
+
+  /// No description provided for @sleepStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start timer'**
+  String get sleepStart;
+
+  /// No description provided for @sleepOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off timer'**
+  String get sleepOff;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

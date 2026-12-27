@@ -385,4 +385,27 @@ class StringsEn extends Strings {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get sleepTimer => 'Sleep timer';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'The station stops when the time is up.';
+
+  @override
+  String get sleepStart => 'Start timer';
+
+  @override
+  String get sleepOff => 'Turn off timer';
 }

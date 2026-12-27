@@ -113,5 +113,10 @@
   "castLost": "انقطع الاتصال بـ {name}.",
   "castVolume": "صوت التلفزيون",
   "castFailedHint": "لم يتمكن التلفزيون من فتح هذا البث. جرّبه على الهاتف.",
-  "close": "إغلاق"
+  "close": "إغلاق",
+  "sleepTimer": "مؤقت الإيقاف",
+  "sleepMinutes": "{count, plural, one{دقيقة واحدة} two{دقيقتان} few{{count} دقائق} other{{count} دقيقة}}",
+  "sleepNote": "تتوقف المحطة عند انتهاء الوقت.",
+  "sleepStart": "بدء المؤقت",
+  "sleepOff": "إلغاء المؤقت"
 }

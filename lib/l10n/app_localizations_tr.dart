@@ -384,4 +384,26 @@ class StringsTr extends Strings {
 
   @override
   String get close => 'Kapat';
+
+  @override
+  String get sleepTimer => 'Uyku zamanlayıcısı';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dakika',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'Süre dolunca yayın durur.';
+
+  @override
+  String get sleepStart => 'Zamanlayıcıyı başlat';
+
+  @override
+  String get sleepOff => 'Zamanlayıcıyı kapat';
 }

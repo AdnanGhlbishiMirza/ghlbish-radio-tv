@@ -11,6 +11,7 @@ import '../player/live_player.dart';
 import 'cast_dialog.dart';
 import 'labels.dart';
 import 'player_widgets.dart';
+import 'sleep_timer.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen(this.state, this.station, {required this.onClose, super.key});
@@ -90,11 +91,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
       Text(widget.state.summary(t, station), textAlign: TextAlign.center),
       const SizedBox(height: 8),
       StatusText(player),
+      if (player.sleepLeft != null) ...[const SizedBox(height: 8), SleepCountdown(player)],
     ];
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.keyboard_arrow_down), tooltip: t.back, onPressed: widget.onClose),
-        actions: [CastButton(player), FavoriteButton(widget.state, station)],
+        actions: [SleepButton(widget.state), CastButton(player), FavoriteButton(widget.state, station)],
       ),
       body: SafeArea(
         child: tv
