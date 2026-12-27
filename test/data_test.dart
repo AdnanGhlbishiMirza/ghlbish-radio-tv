@@ -192,6 +192,6 @@ https://a.tv/x.mp3
     store.saveStations('mine', const []).ignore();
     await store.saveStations('mine', [s]);
     expect((await StationStore(folder).stations('mine')).single.toJson(), s.toJson());
-    expect(await store.stations('favorites'), isEmpty);
+    expect((await store.favoriteLists()).single.stations, isEmpty);
   });
 }

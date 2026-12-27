@@ -8,8 +8,10 @@ import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../models/station.dart';
 import '../player/live_player.dart';
+import 'cast_dialog.dart';
 import 'labels.dart';
 import 'player_widgets.dart';
+import 'sleep_timer.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen(this.state, this.station, {required this.onClose, super.key});
@@ -67,7 +69,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final t = Strings.of(context);
     final station = widget.station;
     final tv = station.kind == Kind.tv;
-    if (tv && player.inPip) return Material(color: Colors.black, child: _picture(t, controls: false));
+    if (tv && player.inPip && player.tv == null) return Material(color: Colors.black, child: _picture(t, controls: false));
 
     return PopScope(
       canPop: false,
@@ -89,11 +91,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
       Text(widget.state.summary(t, station), textAlign: TextAlign.center),
       const SizedBox(height: 8),
       StatusText(player),
+      if (player.sleepLeft != null) ...[const SizedBox(height: 8), SleepCountdown(player)],
     ];
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.keyboard_arrow_down), tooltip: t.back, onPressed: widget.onClose),
-        actions: [FavoriteButton(widget.state, station)],
+        actions: [SleepButton(widget.state), CastButton(player), FavoriteButton(widget.state, station)],
       ),
       body: SafeArea(
         child: tv
@@ -119,7 +122,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       ...info,
                       if (player.nowPlaying case final text? when player.status != PlayStatus.failed) ...[const SizedBox(height: 16), NowPlaying(text)],
                       const SizedBox(height: 24),
-                      PlayPauseButton(player, size: 56),
+                      TransportButtons(player, size: 56, gap: 16),
                     ],
                   ),
                 ),
@@ -131,7 +134,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
   Widget _picture(Strings t, {required bool controls}) {
     final video = player.video;
     final failed = player.status == PlayStatus.failed;
-    final showControls = controls && !failed && (_controls || player.status != PlayStatus.playing);
+    final onTv = player.tv?.device.name;
+    final showControls = controls && !failed && (_controls || onTv != null || player.status != PlayStatus.playing);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => setState(() => _showControls(!_controls)),
@@ -146,28 +150,40 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 child: VideoPlayer(video),
               ),
             ),
+          if (onTv != null && !failed)
+            Align(
+              alignment: const Alignment(0, -0.75),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 8,
+                children: [
+                  const Icon(Icons.cast_connected, color: Colors.white),
+                  Flexible(child: Text(t.castingOn(onTv), style: const TextStyle(color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                ],
+              ),
+            ),
           if (failed)
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 12,
               children: [
-                Text(t.failedHint, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
-                if (controls) FilledButton(onPressed: player.toggle, child: Text(t.retry)),
+                Text(player.tv == null ? t.failedHint : t.castFailedHint, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
+                if (controls) IconTheme(data: const IconThemeData(color: Colors.white), child: TransportButtons(player, size: 40, gap: 16)),
               ],
             )
           else if (showControls) ...[
             Center(
               child: DecoratedBox(
-                decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                decoration: const BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.all(Radius.circular(40))),
                 child: IconTheme(
                   data: const IconThemeData(color: Colors.white),
-                  child: PlayPauseButton(player, size: 40),
+                  child: TransportButtons(player, size: 40, gap: 16),
                 ),
               ),
             ),
           ] else if (player.status == PlayStatus.loading)
             const Center(child: CircularProgressIndicator()),
-          if (controls && (showControls || failed))
+          if (controls && onTv == null && (showControls || failed))
             Align(
               alignment: AlignmentDirectional.bottomEnd,
               child: IconButton(

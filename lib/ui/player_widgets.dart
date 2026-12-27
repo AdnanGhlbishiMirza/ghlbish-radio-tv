@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../models/station.dart';
 import '../player/live_player.dart';
+import 'favorites.dart';
 import 'labels.dart';
+import 'sleep_timer.dart';
 
 class StationBadge extends StatelessWidget {
   const StationBadge(this.station, {required this.size, super.key});
@@ -46,6 +50,7 @@ class StationBadge extends StatelessWidget {
   }
 }
 
+/// With one list the heart puts the station in it or takes it out; with more it asks which.
 class FavoriteButton extends StatelessWidget {
   const FavoriteButton(this.state, this.station, {super.key});
   final AppState state;
@@ -55,11 +60,18 @@ class FavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Strings.of(context);
     final on = state.isFavorite(station);
+    final only = state.favoriteLists.length == 1 ? state.favoriteLists.first : null;
     final name = state.names.title(station);
     return IconButton(
       icon: Icon(on ? Icons.favorite : Icons.favorite_border, color: on ? Theme.of(context).colorScheme.secondary : null),
-      tooltip: on ? t.favoriteRemove(name) : t.favoriteAdd(name),
-      onPressed: () => state.toggleFavorite(station),
+      tooltip: only == null
+          ? t.listsFor(name)
+          : on
+          ? t.favoriteRemove(name)
+          : t.favoriteAdd(name),
+      onPressed: () => only == null
+          ? unawaited(chooseLists(context, state, station))
+          : state.setInList(only.id, station, !on),
     );
   }
 }
@@ -87,6 +99,33 @@ class PlayPauseButton extends StatelessWidget {
   }
 }
 
+/// Previous, play and next, in that order in every language, as on other media controls.
+class TransportButtons extends StatelessWidget {
+  const TransportButtons(this.player, {required this.size, this.gap = 0, this.density, super.key});
+  final LivePlayer player;
+  final double size, gap;
+  final VisualDensity? density;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Strings.of(context);
+    Widget skip(IconData icon, String label, int step) => IconButton(
+      icon: Icon(icon), iconSize: size, visualDensity: density, tooltip: label, //
+      onPressed: () => player.skip(step),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      textDirection: TextDirection.ltr,
+      spacing: gap,
+      children: [
+        if (player.canSkip) skip(Icons.skip_previous, t.previousStation, -1),
+        PlayPauseButton(player, size: size),
+        if (player.canSkip) skip(Icons.skip_next, t.nextStation, 1),
+      ],
+    );
+  }
+}
+
 class StatusText extends StatelessWidget {
   const StatusText(this.player, {super.key});
   final LivePlayer player;
@@ -94,8 +133,10 @@ class StatusText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final t = Strings.of(context);
+    final tv = player.tv;
     return Text(
-      Strings.of(context).status(player.status),
+      tv != null && player.status == PlayStatus.playing ? t.castingOn(tv.device.name) : t.status(player.status),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -148,15 +189,23 @@ class MiniPlayer extends StatelessWidget {
       contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 4),
       leading: StationBadge(station, size: 40),
       title: Text(state.names.title(station), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: switch (state.player.nowPlaying) {
-        final text? when state.player.status == PlayStatus.playing => Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
-        _ => StatusText(state.player),
-      },
+      subtitle: Row(
+        spacing: 8,
+        children: [
+          Flexible(
+            child: switch (state.player.nowPlaying) {
+              final text? when state.player.status == PlayStatus.playing => Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
+              _ => StatusText(state.player),
+            },
+          ),
+          if (state.player.sleepLeft != null) SleepCountdown(state.player),
+        ],
+      ),
       onTap: onOpen,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PlayPauseButton(state.player),
+          TransportButtons(state.player, size: 24, density: VisualDensity.compact),
           IconButton(icon: const Icon(Icons.close), tooltip: Strings.of(context).stop, onPressed: state.player.stop),
         ],
       ),

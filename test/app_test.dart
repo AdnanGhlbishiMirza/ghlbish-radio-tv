@@ -6,13 +6,17 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:live_player/app_state.dart';
+import 'package:live_player/cast/cast_session.dart';
 import 'package:live_player/data/station_store.dart';
 import 'package:live_player/l10n/app_localizations.dart';
 import 'package:live_player/main.dart';
 import 'package:live_player/models/station.dart';
 import 'package:live_player/player/live_player.dart';
 import 'package:live_player/ui/labels.dart';
+import 'package:live_player/ui/station_lists.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'fake_tv.dart';
 
 /// Set SHOTS to a folder to also save a picture of each screen there.
 final shots = Platform.environment['SHOTS'];
@@ -75,6 +79,8 @@ void main() {
     await tester.tap(find.text('الدولة').first);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('العراق'), 100, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text('العراق').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('العراق').last);
     await tester.pumpAndSettle();
     expect(find.text('العراقية'), findsOneWidget);
@@ -146,6 +152,88 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 7));
   });
 
+  testWidgets('pick a TV, play on it, and come back', (tester) async {
+    Future<void> tell(String method, Object arguments) => tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'app.bathmubashir/cast',
+      const StandardMethodCodec().encodeMethodCall(MethodCall(method, arguments)),
+      (_) {},
+    );
+    for (final code in uiLanguages.keys) {
+      await start(tester, code);
+      final t = Strings.of(tester.element(find.byType(NavigationBar)));
+      await tester.tap(find.byTooltip(t.castTo));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(t.castSearching), findsOneWidget);
+      await tester.pump(const Duration(seconds: 9));
+      expect(find.text(t.castNone), findsOneWidget);
+      await shoot(tester, 'cast_none_$code');
+      await tell('found', {'service': 'a', 'id': '1', 'name': 'Living room TV', 'model': 'Chromecast', 'host': '127.0.0.1', 'port': 1});
+      await tester.pump();
+      expect(find.text('Living room TV'), findsOneWidget);
+      expect(find.text(t.castNone), findsNothing);
+      await shoot(tester, 'cast_found_$code');
+      await tell('lost', 'a');
+      await tester.pump();
+      expect(find.text('Living room TV'), findsNothing);
+      await tester.tap(find.text(t.close));
+      await tester.pumpAndSettle();
+    }
+
+    late FakeTv tv;
+    await tester.runAsync(() async {
+      tv = await FakeTv.start();
+      final device = CastDevice(id: '1', name: 'Living room TV', host: '127.0.0.1', port: tv.port);
+      expect(await state.player.connectTv(device, connector: Socket.connect), isTrue);
+    });
+    final t = Strings.of(tester.element(find.byType(NavigationBar)));
+    final channel = find.byType(ListTile).first;
+    await tester.runAsync(() async {
+      await tester.tap(channel);
+      for (var i = 0; i < 100 && state.player.status != PlayStatus.playing; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    });
+    await tester.pumpAndSettle();
+    expect(tv.loaded, hasLength(1));
+    expect(find.text(t.castingOn('Living room TV')), findsWidgets);
+    expect(find.byTooltip(t.fullscreen), findsNothing);
+    await shoot(tester, 'cast_playing');
+    await tester.tap(find.byTooltip(t.castTo));
+    await tester.pumpAndSettle();
+    await shoot(tester, 'cast_volume');
+    await tester.runAsync(() async {
+      tester.widget<Slider>(find.byType(Slider)).onChangeEnd!(0.8);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    expect(tv.volume, 0.8);
+    await tester.runAsync(() async {
+      await state.player.stop();
+      await tester.tap(find.text(t.castStop));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    expect((tv.running, state.player.tv), (false, null));
+    await tester.runAsync(tv.close);
+  });
+
+  testWidgets('a favourite follows the new link of a bundled station unless the user edited it', (tester) async {
+    await start(tester, 'ar');
+    const old = Station(id: 'https://c2.radioboss.fm:8564/stream', name: 'راديو وار', kind: Kind.radio, urls: ['https://c2.radioboss.fm:8564/stream']);
+    await tester.runAsync(() async {
+      final store = StationStore(folder);
+      await store.saveStations('favorites', [old]);
+      await store.saveStations('last', [old]);
+      var next = await AppState.load(store: store, player: LivePlayer(null));
+      expect(next.openList.stations.single.urls, ['https://c4.radioboss.fm:8633/stream']);
+      expect(next.lastRadio!.urls, ['https://c4.radioboss.fm:8633/stream']);
+      expect(next.library.where((s) => s.latin == 'Waar Radio'), hasLength(1));
+
+      await store.saveStations('mine', [old]);
+      next = await AppState.load(store: store, player: LivePlayer(null));
+      expect(next.openList.stations.single.urls, old.urls);
+    });
+  });
+
   testWidgets('theme follows the phone until the user picks one', (tester) async {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
@@ -210,6 +298,180 @@ void main() {
     await tester.runAsync(() => state.player.stop());
     await tester.pump();
     expect(state.player.nowPlaying, isNull);
+  });
+
+  testWidgets('next and previous buttons follow the list on screen', (tester) async {
+    await start(tester, 'ar');
+    await tester.tap(find.text('إذاعات').last);
+    await tester.pumpAndSettle();
+    final shown = [for (final e in tester.widgetList<StationTile>(find.byType(StationTile))) e.station];
+    await tester.runAsync(() => state.player.play(shown[0]));
+    await tester.pump();
+    expect(find.byTooltip('المحطة التالية'), findsNothing, reason: 'it was not picked from a list');
+    await tester.tap(find.byType(StationTile).first);
+    await tester.pump();
+    await tester.tap(find.byTooltip('المحطة التالية'));
+    await tester.pump();
+    expect(state.player.current!.id, shown[1].id);
+    await shoot(tester, 'skip_mini');
+    await tester.tap(find.text('البث غير متاح الآن'));
+    await tester.pumpAndSettle();
+    await shoot(tester, 'skip_radio');
+    await tester.tap(find.byTooltip('المحطة السابقة'));
+    await tester.pump();
+    expect(state.player.current!.id, shown[0].id);
+    final previous = tester.getCenter(find.byTooltip('المحطة السابقة'));
+    expect(previous.dx, lessThan(tester.getCenter(find.byTooltip('المحطة التالية')).dx), reason: 'never mirrored');
+    final tv = [for (final n in ['A', 'B']) Station(id: n, name: n, kind: Kind.tv, urls: const [])];
+    await tester.runAsync(() => state.player.play(tv.first, among: tv));
+    await tester.pump();
+    await shoot(tester, 'skip_tv_failed');
+    state.player.status = PlayStatus.paused;
+    state.setFilter(AppTab.tv, state.filters[AppTab.tv]!);
+    await tester.pump();
+    await shoot(tester, 'skip_tv');
+    expect(find.byTooltip('المحطة التالية'), findsOneWidget);
+    await tester.runAsync(() => state.player.stop());
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  for (final code in uiLanguages.keys) {
+    testWidgets('sleep timer in $code: choose, count down, stop', (tester) async {
+      await start(tester, code);
+      final t = Strings.of(tester.element(find.byType(NavigationBar)));
+      await tester.runAsync(() => state.player.play(state.library.firstWhere((s) => s.kind == Kind.radio)));
+      await tester.pump();
+      await tester.tap(find.text(t.statusFailed));
+      await tester.pumpAndSettle();
+      Future<void> open() async {
+        await tester.tap(find.byTooltip(t.sleepTimer));
+        await tester.pumpAndSettle();
+      }
+
+      await open();
+      expect(find.text(t.sleepMinutes(30)), findsOneWidget);
+      expect(find.text(t.sleepOff), findsNothing);
+      await tester.tap(find.text('90'));
+      await tester.pumpAndSettle();
+      expect(find.text(t.sleepMinutes(90)), findsOneWidget);
+      await shoot(tester, 'sleep_$code');
+      await tester.tap(find.text(t.sleepStart));
+      await tester.pumpAndSettle();
+      expect(state.player.sleepLeft!.inMinutes, inInclusiveRange(89, 90));
+      await tester.pump(const Duration(minutes: 40));
+      expect(find.textContaining(RegExp(r'^(49|50):')), findsOneWidget);
+      await shoot(tester, 'sleep_player_$code');
+      await open();
+      expect(find.text(t.sleepMinutes(90)), findsOneWidget, reason: 'the last choice is offered again');
+      await shoot(tester, 'sleep_running_$code');
+      await tester.tap(find.text(t.sleepOff));
+      await tester.pumpAndSettle();
+      expect(state.player.sleepLeft, isNull);
+
+      state.startSleepTimer(5);
+      await tester.tap(find.byTooltip(t.back));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(RegExp(r'^0[45]:')), findsOneWidget, reason: 'also on the small player');
+      await shoot(tester, 'sleep_mini_$code');
+      await tester.runAsync(() async {}); // Lets the settings reach the disk.
+      await tester.pump(const Duration(minutes: 5));
+      await tester.pumpAndSettle();
+      expect(state.player.current, isNull);
+      expect(find.byTooltip(t.stop), findsNothing);
+    });
+  }
+
+  testWidgets('favorite lists: make, fill, share a station, rename, delete', (tester) async {
+    await start(tester, 'ar');
+    Future<void> tap(Finder f) async {
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.byIcon(Icons.favorite_border).first);
+    expect(state.favoriteLists.single.stations, hasLength(1), reason: 'with one list the heart needs no question');
+    final station = state.favoriteLists.single.stations.single;
+
+    await tap(find.text('المفضلة').last);
+    await tap(find.text('قائمة جديدة'));
+    await tester.enterText(find.byType(TextField), 'المفضلة');
+    await tester.pumpAndSettle();
+    expect(find.text('لديك قائمة بهذا الاسم.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'أخبار الصباح');
+    await tester.pumpAndSettle();
+    await tap(find.text('حفظ'));
+    expect(find.text('أخبار الصباح (0)'), findsOneWidget);
+    await shoot(tester, 'list_empty');
+
+    await tap(find.text('اختيار المحطات'));
+    await tap(find.byType(CheckboxListTile).at(0));
+    await tap(find.byType(CheckboxListTile).at(1));
+    await shoot(tester, 'list_choose');
+    await tap(find.text('تم'));
+    expect(find.text('أخبار الصباح (2)'), findsOneWidget);
+
+    await tap(find.text('تلفزيون').last);
+    await tap(find.byIcon(Icons.favorite).first);
+    await shoot(tester, 'list_heart');
+    for (final box in [0, 1]) {
+      if (!tester.widget<CheckboxListTile>(find.byType(CheckboxListTile).at(box)).value!) {
+        await tap(find.byType(CheckboxListTile).at(box));
+      }
+    }
+    await tap(find.text('تم'));
+    final shared = state.library.where((s) => state.favoriteLists.every((l) => l.has(s)));
+    expect(shared, isNotEmpty, reason: 'one station in both lists');
+
+    await tap(find.text('المفضلة').last);
+    await shoot(tester, 'list_full');
+    await tap(find.byTooltip('خيارات أخبار الصباح'));
+    await shoot(tester, 'list_menu');
+    await tap(find.text('إعادة تسمية القائمة'));
+    await tester.enterText(find.byType(TextField), 'المساء');
+    await tester.pumpAndSettle();
+    await tap(find.text('حفظ'));
+    expect(state.favoriteLists.map((l) => l.name), ['', 'المساء']);
+
+    await tap(find.byTooltip('خيارات المساء'));
+    await tap(find.text('ترتيب القوائم'));
+    await shoot(tester, 'list_order');
+    final drag = await tester.startGesture(tester.getCenter(find.byIcon(Icons.drag_handle).last));
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 8; i++) {
+      await drag.moveBy(const Offset(0, -10));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(state.favoriteLists.map((l) => l.name), ['المساء', '']);
+    await tap(find.text('تم'));
+
+    await tap(find.byTooltip('خيارات المساء'));
+    await tap(find.text('حذف القائمة'));
+    await tap(find.text('حذف'));
+    expect(state.favoriteLists.single.id, 'favorites');
+    expect(state.favoriteLists.single.has(station), isTrue);
+    expect(find.byTooltip('خيارات المفضلة'), findsOneWidget);
+  });
+
+  test('favorites of older versions carry over, and lists are remembered', () async {
+    final folder = Directory.systemTemp.createTempSync();
+    const old = Station(id: 'x', name: 'X', kind: Kind.radio, urls: ['https://x.fm']);
+    await StationStore(folder).saveStations('favorites', [old]);
+    Future<AppState> load() => AppState.load(store: StationStore(folder), player: LivePlayer(null));
+    final state = await load();
+    expect(state.favoriteLists.single.stations.single.name, 'X');
+    state.addList('سيارة', first: old);
+    state.moveList(1, 0);
+    state.saveStation(const Station(id: 'x', name: 'Y', kind: Kind.radio, urls: ['https://x.fm']));
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final next = await load();
+    expect(next.favoriteLists.map((l) => (l.name, l.stations.single.name)), [('سيارة', 'Y'), ('', 'Y')]);
+    next.deleteStation(next.library.firstWhere((s) => s.id == 'x'));
+    expect(next.favoriteLists.map((l) => l.stations.length), [0, 0]);
+    next.deleteList(next.favoriteLists.first.id);
+    next.deleteList(next.favoriteLists.first.id);
+    expect(next.favoriteLists, hasLength(1), reason: 'the last list stays');
   });
 
   testWidgets('radio tab', (tester) async {

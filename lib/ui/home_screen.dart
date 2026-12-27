@@ -6,7 +6,9 @@ import '../app_state.dart';
 import '../l10n/app_localizations.dart';
 import '../models/station.dart';
 import 'add_menu.dart';
+import 'cast_dialog.dart';
 import 'edit_dialog.dart';
+import 'favorites.dart';
 import 'labels.dart';
 import 'pick_dialog.dart';
 import 'player_screen.dart';
@@ -45,8 +47,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _open(Station station) {
-    unawaited(state.player.play(station));
+  void _open(Station station, List<Station> among) {
+    unawaited(state.player.play(station, among: among));
     if (station.kind == Kind.tv) setState(() => _playerOpen = true);
   }
 
@@ -84,6 +86,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final t = Strings.of(context);
     final player = state.player;
     final current = player.current;
+    if (current == null) {
+      // Stopped from outside, by the sleep timer or the notification: the next station starts small again.
+      _playerOpen = false;
+      // The list doesn't fit the floating window.
+      if (player.inPip) return const Material(color: Colors.black, child: Icon(Icons.bedtime, color: Colors.white));
+    }
     if (current != null && (_playerOpen || (player.inPip && current.kind == Kind.tv))) {
       return PlayerScreen(state, current, onClose: () => setState(() => _playerOpen = false));
     }
@@ -93,6 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(titles[_tab]!, style: const TextStyle(fontWeight: FontWeight.bold)),
         actions: [
+          CastButton(player),
           IconButton(icon: const Icon(Icons.brightness_6), tooltip: t.appTheme, onPressed: _chooseTheme),
           IconButton(icon: const Icon(Icons.language), tooltip: t.appLanguage, onPressed: _chooseLanguage),
           AddMenu(

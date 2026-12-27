@@ -292,4 +292,118 @@ class StringsCkb extends Strings {
   @override
   String get streamLinksHelp =>
       'دەتوانیت بەستەری یەدەگ لە دێڕی نوێ زیاد بکەیت.';
+
+  @override
+  String get previousStation => 'وێستگەی پێشوو';
+
+  @override
+  String get nextStation => 'وێستگەی دواتر';
+
+  @override
+  String get favoriteLists => 'لیستەکانی دڵخواز';
+
+  @override
+  String listsFor(String name) {
+    return '$name لە کام لیستدایە؟';
+  }
+
+  @override
+  String get newList => 'لیستی نوێ';
+
+  @override
+  String get listName => 'ناوی لیست';
+
+  @override
+  String get listNameTaken => 'لیستێکت بەم ناوە هەیە.';
+
+  @override
+  String get renameList => 'گۆڕینی ناوی لیست';
+
+  @override
+  String get reorderLists => 'ڕیزکردنی لیستەکان';
+
+  @override
+  String get deleteList => 'سڕینەوەی لیست';
+
+  @override
+  String deleteListQuestion(String name) {
+    return '«$name» بسڕدرێتەوە؟';
+  }
+
+  @override
+  String get deleteListNote =>
+      'وێستگەکانی لە ئەپەکە و لیستەکانی ترتدا دەمێننەوە.';
+
+  @override
+  String get chooseStations => 'هەڵبژاردنی وێستگەکان';
+
+  @override
+  String get searchStations => 'گەڕان بۆ کەناڵ یان ڕادیۆ';
+
+  @override
+  String get listEmpty =>
+      'ئەم لیستە بەتاڵە. لێرەوە وێستگەکانی هەڵبژێرە، یان دڵەکەی تەنیشت هەر وێستگەیەک دابگرە.';
+
+  @override
+  String get done => 'تەواو';
+
+  @override
+  String get castTo => 'لێدان لەسەر تەلەفزیۆن';
+
+  @override
+  String get castSearching => 'گەڕان بەدوای تەلەفزیۆن لە تۆڕەکەتدا…';
+
+  @override
+  String get castNone =>
+      'هیچ تەلەفزیۆنێک نەدۆزرایەوە. تەلەفزیۆنێک کە Chromecast یان Google TV ی تێدایە هەڵبکە، و تەلەفۆنەکە بە هەمان تۆڕی وای فای ببەستەوە.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'نەتوانرا پەیوەندی بە $name بکرێت.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'لەسەر $name لێدەدرێت';
+  }
+
+  @override
+  String get castStop => 'گەڕانەوە بۆ تەلەفۆن';
+
+  @override
+  String castLost(String name) {
+    return 'پەیوەندی لەگەڵ $name پچڕا.';
+  }
+
+  @override
+  String get castVolume => 'دەنگی تەلەفزیۆن';
+
+  @override
+  String get castFailedHint =>
+      'تەلەفزیۆنەکە نەیتوانی ئەم پەخشە بکاتەوە. لەسەر تەلەفۆن تاقی بکەرەوە.';
+
+  @override
+  String get close => 'داخستن';
+
+  @override
+  String get sleepTimer => 'کاتژمێری وەستاندن';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خولەک',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'کاتێک کاتەکە تەواو دەبێت، کەناڵەکە دەوەستێت.';
+
+  @override
+  String get sleepStart => 'دەستپێکردنی کاتژمێر';
+
+  @override
+  String get sleepOff => 'کوژاندنەوەی کاتژمێر';
 }

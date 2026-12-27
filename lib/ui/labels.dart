@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../data/names.dart';
 import '../data/station_filter.dart';
 import '../l10n/app_localizations.dart';
+import '../models/favorite_list.dart';
 import '../models/station.dart';
 import '../player/live_player.dart';
 
@@ -29,6 +30,8 @@ extension FieldLabels on Strings {
     Field.language => fieldLanguage,
     Field.category => fieldCategory,
   };
+
+  String listTitle(FavoriteList l) => l.name.isEmpty ? tabFavorites : l.name;
 
   String kind(Kind k) => k == Kind.tv ? kindTv : kindRadio;
 

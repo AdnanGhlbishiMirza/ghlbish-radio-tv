@@ -7,16 +7,21 @@ import '../data/online_directory.dart';
 import '../data/station_filter.dart';
 import '../l10n/app_localizations.dart';
 import '../models/station.dart';
+import 'favorites.dart';
 import 'labels.dart';
 import 'pick_dialog.dart';
 import 'player_widgets.dart';
 
 typedef OnStation = void Function(Station);
 
+/// Opens a station picked from a list, so that previous and next can move through the same list.
+typedef OnPick = void Function(Station, List<Station> among);
+
 class TvTab extends StatelessWidget {
   const TvTab(this.state, {required this.open, required this.edit, super.key});
   final AppState state;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -32,21 +37,11 @@ class TvTab extends StatelessWidget {
   );
 }
 
-class FavoritesTab extends StatelessWidget {
-  const FavoritesTab(this.state, {required this.open, required this.edit, super.key});
-  final AppState state;
-  final OnStation open, edit;
-
-  @override
-  Widget build(BuildContext context) => state.favorites.isEmpty
-      ? _Notice(Strings.of(context).favoritesEmpty)
-      : FilteredStations(state, AppTab.favorites, state.favorites, open: open, edit: edit);
-}
-
 class RadioTab extends StatelessWidget {
   const RadioTab(this.state, {required this.open, required this.edit, super.key});
   final AppState state;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
 
   Future<void> _chooseCountry(BuildContext context) async {
     final picked = await pick(
@@ -74,7 +69,7 @@ class RadioTab extends StatelessWidget {
     return Column(
       children: [
         _SearchField(state, AppTab.radio, hint: t.searchRadio, onSearch: search),
-        _ChipRow([
+        ChipRow([
           _choice(t.sourceMine, source is MyRadios, () => state.showRadio(const MyRadios())),
           _choice(
             source is CountryRadios ? '${t.sourceDirectory}: ${state.names.country(source.code)}' : t.sourceDirectory,
@@ -88,7 +83,7 @@ class RadioTab extends StatelessWidget {
           child: source is MyRadios
               ? list([for (final s in state.library) if (s.kind == Kind.radio) s])
               : state.onlineFailed
-              ? _Notice(
+              ? Notice(
                   t.loadFailed,
                   action: FilledButton(onPressed: () => state.showRadio(source), child: Text(t.retry)),
                 )
@@ -120,7 +115,8 @@ class FilteredStations extends StatelessWidget {
   final AppState state;
   final AppTab tab;
   final List<Station> stations;
-  final OnStation open, edit;
+  final OnPick open;
+  final OnStation edit;
   final bool ignoreQuery;
 
   Future<void> _choose(BuildContext context, Field field) async {
@@ -161,10 +157,11 @@ class FilteredStations extends StatelessWidget {
         ...value,
       ],
     ];
+    final inOrder = rows.whereType<Station>().toList();
     final by = filter.arrangeBy;
     return Column(
       children: [
-        _ChipRow([
+        ChipRow([
           for (final field in Field.values)
             if (filter.chosen[field] case final value?)
               InputChip(
@@ -188,12 +185,12 @@ class FilteredStations extends StatelessWidget {
         ]),
         Expanded(
           child: rows.isEmpty
-              ? _Notice(t.noResults)
+              ? Notice(t.noResults)
               : ListView.builder(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   itemCount: rows.length,
                   itemBuilder: (context, i) => switch (rows[i]) {
-                    final Station s => StationTile(state, s, open: open, edit: edit),
+                    final Station s => StationTile(state, s, open: (s) => open(s, inOrder), edit: edit),
                     final heading => Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 4),
                       child: Text(
@@ -237,6 +234,7 @@ class StationTile extends StatelessWidget {
             onSelected: (action) => action(),
             itemBuilder: (_) => [
               if (!mine) menuItem(Icons.add, t.saveToMine, () => state.saveStation(station)),
+              menuItem(Icons.playlist_add, t.favoriteLists, () => unawaited(chooseLists(context, state, station))),
               menuItem(Icons.edit, t.edit, () => edit(station)),
               if (mine) menuItem(Icons.delete, t.delete, () => state.deleteStation(station)),
             ],
@@ -252,8 +250,8 @@ PopupMenuItem<VoidCallback> menuItem(IconData icon, String label, VoidCallback a
   child: Row(children: [Icon(icon), const SizedBox(width: 12), Flexible(child: Text(label))]),
 );
 
-class _ChipRow extends StatelessWidget {
-  const _ChipRow(this.chips);
+class ChipRow extends StatelessWidget {
+  const ChipRow(this.chips, {super.key});
   final List<Widget> chips;
 
   @override
@@ -319,8 +317,8 @@ class _SearchFieldState extends State<_SearchField> {
   );
 }
 
-class _Notice extends StatelessWidget {
-  const _Notice(this.text, {this.action});
+class Notice extends StatelessWidget {
+  const Notice(this.text, {this.action, super.key});
   final String text;
   final Widget? action;
 

@@ -627,6 +627,192 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Backup links can go on new lines.'**
   String get streamLinksHelp;
+
+  /// No description provided for @previousStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous station'**
+  String get previousStation;
+
+  /// No description provided for @nextStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Next station'**
+  String get nextStation;
+
+  /// No description provided for @favoriteLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite lists'**
+  String get favoriteLists;
+
+  /// No description provided for @listsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists with {name}'**
+  String listsFor(String name);
+
+  /// No description provided for @newList.
+  ///
+  /// In en, this message translates to:
+  /// **'New list'**
+  String get newList;
+
+  /// No description provided for @listName.
+  ///
+  /// In en, this message translates to:
+  /// **'List name'**
+  String get listName;
+
+  /// No description provided for @listNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a list with this name.'**
+  String get listNameTaken;
+
+  /// No description provided for @renameList.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename list'**
+  String get renameList;
+
+  /// No description provided for @reorderLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder lists'**
+  String get reorderLists;
+
+  /// No description provided for @deleteList.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete list'**
+  String get deleteList;
+
+  /// No description provided for @deleteListQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String deleteListQuestion(String name);
+
+  /// No description provided for @deleteListNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Its stations stay in the app and in your other lists.'**
+  String get deleteListNote;
+
+  /// No description provided for @chooseStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose stations'**
+  String get chooseStations;
+
+  /// No description provided for @searchStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Search channels and radio'**
+  String get searchStations;
+
+  /// No description provided for @listEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This list is empty. Choose its stations here, or tap the heart next to any station.'**
+  String get listEmpty;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @castTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Play on TV'**
+  String get castTo;
+
+  /// No description provided for @castSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for TVs on your network…'**
+  String get castSearching;
+
+  /// No description provided for @castNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.'**
+  String get castNone;
+
+  /// No description provided for @castConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to {name}.'**
+  String castConnectFailed(String name);
+
+  /// No description provided for @castingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing on {name}'**
+  String castingOn(String name);
+
+  /// No description provided for @castStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the phone'**
+  String get castStop;
+
+  /// No description provided for @castLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer connected.'**
+  String castLost(String name);
+
+  /// No description provided for @castVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'TV volume'**
+  String get castVolume;
+
+  /// No description provided for @castFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The TV could not open this stream. Try it on the phone.'**
+  String get castFailedHint;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @sleepTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get sleepTimer;
+
+  /// No description provided for @sleepMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String sleepMinutes(int count);
+
+  /// No description provided for @sleepNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The station stops when the time is up.'**
+  String get sleepNote;
+
+  /// No description provided for @sleepStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start timer'**
+  String get sleepStart;
+
+  /// No description provided for @sleepOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off timer'**
+  String get sleepOff;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

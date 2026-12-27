@@ -292,4 +292,118 @@ class StringsTr extends Strings {
 
   @override
   String get streamLinksHelp => 'Yedek bağlantılar yeni satırlara yazılabilir.';
+
+  @override
+  String get previousStation => 'Önceki istasyon';
+
+  @override
+  String get nextStation => 'Sonraki istasyon';
+
+  @override
+  String get favoriteLists => 'Favori listeleri';
+
+  @override
+  String listsFor(String name) {
+    return '$name hangi listelerde?';
+  }
+
+  @override
+  String get newList => 'Yeni liste';
+
+  @override
+  String get listName => 'Liste adı';
+
+  @override
+  String get listNameTaken => 'Bu adda bir listeniz zaten var.';
+
+  @override
+  String get renameList => 'Listeyi yeniden adlandır';
+
+  @override
+  String get reorderLists => 'Listeleri sırala';
+
+  @override
+  String get deleteList => 'Listeyi sil';
+
+  @override
+  String deleteListQuestion(String name) {
+    return '“$name” silinsin mi?';
+  }
+
+  @override
+  String get deleteListNote =>
+      'İçindeki yayınlar uygulamada ve diğer listelerinizde kalır.';
+
+  @override
+  String get chooseStations => 'Yayınları seç';
+
+  @override
+  String get searchStations => 'Kanal veya radyo ara';
+
+  @override
+  String get listEmpty =>
+      'Bu liste boş. Yayınlarını buradan seçin veya bir yayının yanındaki kalbe dokunun.';
+
+  @override
+  String get done => 'Bitti';
+
+  @override
+  String get castTo => 'Televizyonda oynat';
+
+  @override
+  String get castSearching => 'Ağınızda televizyon aranıyor…';
+
+  @override
+  String get castNone =>
+      'Televizyon bulunamadı. Chromecast veya Google TV özellikli bir televizyonu açın ve telefonu aynı Wi-Fi ağına bağlayın.';
+
+  @override
+  String castConnectFailed(String name) {
+    return '$name ile bağlantı kurulamadı.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return '$name üzerinde oynatılıyor';
+  }
+
+  @override
+  String get castStop => 'Telefona dön';
+
+  @override
+  String castLost(String name) {
+    return '$name bağlantısı kesildi.';
+  }
+
+  @override
+  String get castVolume => 'Televizyon sesi';
+
+  @override
+  String get castFailedHint =>
+      'Televizyon bu yayını açamadı. Telefonda deneyin.';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get sleepTimer => 'Uyku zamanlayıcısı';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dakika',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'Süre dolunca yayın durur.';
+
+  @override
+  String get sleepStart => 'Zamanlayıcıyı başlat';
+
+  @override
+  String get sleepOff => 'Zamanlayıcıyı kapat';
 }

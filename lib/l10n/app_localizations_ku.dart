@@ -294,4 +294,118 @@ class StringsKu extends Strings {
   @override
   String get streamLinksHelp =>
       'Girêdanên din dikarin li rêzên nû bên nivîsandin.';
+
+  @override
+  String get previousStation => 'Stasyona berê';
+
+  @override
+  String get nextStation => 'Stasyona paşê';
+
+  @override
+  String get favoriteLists => 'Lîsteyên bijare';
+
+  @override
+  String listsFor(String name) {
+    return '$name di kîjan lîsteyan de ye?';
+  }
+
+  @override
+  String get newList => 'Lîsteya nû';
+
+  @override
+  String get listName => 'Navê lîsteyê';
+
+  @override
+  String get listNameTaken => 'Lîsteyek te bi vî navî heye.';
+
+  @override
+  String get renameList => 'Navê lîsteyê biguherîne';
+
+  @override
+  String get reorderLists => 'Lîsteyan rêz bike';
+
+  @override
+  String get deleteList => 'Lîsteyê jê bibe';
+
+  @override
+  String deleteListQuestion(String name) {
+    return '“$name” bê jêbirin?';
+  }
+
+  @override
+  String get deleteListNote =>
+      'Weşanên wê di sepanê û lîsteyên te yên din de dimînin.';
+
+  @override
+  String get chooseStations => 'Weşanan hilbijêre';
+
+  @override
+  String get searchStations => 'Li kanal an radyoyekê bigere';
+
+  @override
+  String get listEmpty =>
+      'Ev lîste vala ye. Weşanên wê ji vir hilbijêre, an li dilê li kêleka weşanekê bixe.';
+
+  @override
+  String get done => 'Temam';
+
+  @override
+  String get castTo => 'Li ser televîzyonê lê bixe';
+
+  @override
+  String get castSearching => 'Li tora te li televîzyonan digere…';
+
+  @override
+  String get castNone =>
+      'Televîzyon nehat dîtin. Televîzyoneke bi Chromecast an Google TV veke, û telefonê bi heman tora Wi-Fi ve girê bide.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'Girêdan bi $name re çênebû.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'Li ser $name lê dixe';
+  }
+
+  @override
+  String get castStop => 'Vegere telefonê';
+
+  @override
+  String castLost(String name) {
+    return 'Girêdana bi $name re qut bû.';
+  }
+
+  @override
+  String get castVolume => 'Dengê televîzyonê';
+
+  @override
+  String get castFailedHint =>
+      'Televîzyonê nikarî vê weşanê veke. Li ser telefonê biceribîne.';
+
+  @override
+  String get close => 'Bigire';
+
+  @override
+  String get sleepTimer => 'Demjimêra rawestandinê';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deqîqe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'Dema ku wext qediya, qenal radiweste.';
+
+  @override
+  String get sleepStart => 'Demjimêrê bide destpêkirin';
+
+  @override
+  String get sleepOff => 'Demjimêrê bigire';
 }

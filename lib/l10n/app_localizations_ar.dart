@@ -291,4 +291,120 @@ class StringsAr extends Strings {
 
   @override
   String get streamLinksHelp => 'يمكن إضافة روابط بديلة، كل رابط في سطر.';
+
+  @override
+  String get previousStation => 'المحطة السابقة';
+
+  @override
+  String get nextStation => 'المحطة التالية';
+
+  @override
+  String get favoriteLists => 'قوائم المفضلة';
+
+  @override
+  String listsFor(String name) {
+    return 'قوائم $name';
+  }
+
+  @override
+  String get newList => 'قائمة جديدة';
+
+  @override
+  String get listName => 'اسم القائمة';
+
+  @override
+  String get listNameTaken => 'لديك قائمة بهذا الاسم.';
+
+  @override
+  String get renameList => 'إعادة تسمية القائمة';
+
+  @override
+  String get reorderLists => 'ترتيب القوائم';
+
+  @override
+  String get deleteList => 'حذف القائمة';
+
+  @override
+  String deleteListQuestion(String name) {
+    return 'حذف قائمة «$name»؟';
+  }
+
+  @override
+  String get deleteListNote => 'تبقى محطاتها في التطبيق وفي قوائمك الأخرى.';
+
+  @override
+  String get chooseStations => 'اختيار المحطات';
+
+  @override
+  String get searchStations => 'ابحث عن قناة أو إذاعة';
+
+  @override
+  String get listEmpty =>
+      'هذه القائمة فارغة. اختر محطاتها من هنا، أو اضغط على القلب بجانب أي محطة.';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get castTo => 'تشغيل على التلفزيون';
+
+  @override
+  String get castSearching => 'جارٍ البحث عن التلفزيونات في شبكتك…';
+
+  @override
+  String get castNone =>
+      'لم يُعثر على تلفزيون. شغّل تلفزيوناً فيه Chromecast أو Google TV، وصِل الهاتف بشبكة الواي فاي نفسها.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'تعذّر الاتصال بـ $name.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'يعمل على $name';
+  }
+
+  @override
+  String get castStop => 'العودة إلى الهاتف';
+
+  @override
+  String castLost(String name) {
+    return 'انقطع الاتصال بـ $name.';
+  }
+
+  @override
+  String get castVolume => 'صوت التلفزيون';
+
+  @override
+  String get castFailedHint =>
+      'لم يتمكن التلفزيون من فتح هذا البث. جرّبه على الهاتف.';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get sleepTimer => 'مؤقت الإيقاف';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'تتوقف المحطة عند انتهاء الوقت.';
+
+  @override
+  String get sleepStart => 'بدء المؤقت';
+
+  @override
+  String get sleepOff => 'إلغاء المؤقت';
 }

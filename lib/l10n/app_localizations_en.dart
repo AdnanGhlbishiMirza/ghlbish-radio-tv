@@ -293,4 +293,119 @@ class StringsEn extends Strings {
 
   @override
   String get streamLinksHelp => 'Backup links can go on new lines.';
+
+  @override
+  String get previousStation => 'Previous station';
+
+  @override
+  String get nextStation => 'Next station';
+
+  @override
+  String get favoriteLists => 'Favorite lists';
+
+  @override
+  String listsFor(String name) {
+    return 'Lists with $name';
+  }
+
+  @override
+  String get newList => 'New list';
+
+  @override
+  String get listName => 'List name';
+
+  @override
+  String get listNameTaken => 'You already have a list with this name.';
+
+  @override
+  String get renameList => 'Rename list';
+
+  @override
+  String get reorderLists => 'Reorder lists';
+
+  @override
+  String get deleteList => 'Delete list';
+
+  @override
+  String deleteListQuestion(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get deleteListNote =>
+      'Its stations stay in the app and in your other lists.';
+
+  @override
+  String get chooseStations => 'Choose stations';
+
+  @override
+  String get searchStations => 'Search channels and radio';
+
+  @override
+  String get listEmpty =>
+      'This list is empty. Choose its stations here, or tap the heart next to any station.';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get castTo => 'Play on TV';
+
+  @override
+  String get castSearching => 'Looking for TVs on your network…';
+
+  @override
+  String get castNone =>
+      'No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.';
+
+  @override
+  String castConnectFailed(String name) {
+    return 'Could not connect to $name.';
+  }
+
+  @override
+  String castingOn(String name) {
+    return 'Playing on $name';
+  }
+
+  @override
+  String get castStop => 'Back to the phone';
+
+  @override
+  String castLost(String name) {
+    return '$name is no longer connected.';
+  }
+
+  @override
+  String get castVolume => 'TV volume';
+
+  @override
+  String get castFailedHint =>
+      'The TV could not open this stream. Try it on the phone.';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get sleepTimer => 'Sleep timer';
+
+  @override
+  String sleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepNote => 'The station stops when the time is up.';
+
+  @override
+  String get sleepStart => 'Start timer';
+
+  @override
+  String get sleepOff => 'Turn off timer';
 }
