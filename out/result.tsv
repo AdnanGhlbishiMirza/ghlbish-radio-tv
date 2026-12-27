@@ -1,0 +1,446 @@
+OK	tv	IQ	Al Iraqia News	playing/playing	3647	2090	1280x720	https://imn-live.esite-lab.com/hls/iraqia-news.m3u8	
+OK	radio	IQ	Sumer FM	playing/playing	4049	6635	-	https://l3.itworkscdn.net/itwaudio/9012/stream	
+OK	tv	IQ	Al Iraqia	playing/playing	2101	2033	1280x720	https://imn-live.esite-lab.com/hls/iraqia-general.m3u8	
+BAD	radio	IQ	Al Mirbad Radio	failed/failed	890	0	-	https://edge.mixlr.com/channel/ufjsc	Could not play https://edge.mixlr.com/channel/ufjsc: (-1100) The requested URL was not found on this server.
+OK	tv	IQ	Rudaw	playing/playing	1474	2122	1920x1080	https://live.rudaw.net/hls/rudaw-tv/master.m3u8	
+BAD	radio	IQ	Alkafeel Radio	failed/failed	1300	0	-	http://stream.alkafeel.net/live/radio/manifest.m3u8	Could not play http://stream.alkafeel.net/live/radio/manifest.m3u8: (-1100) The requested URL was not found on this server.
+OK	tv	IQ	Al Iraqia Sports	playing/playing	1918	2025	1280x720	https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8	
+BAD	radio	IQ	Rudaw Radio	failed/failed	887	0	-	https://l3.itworkscdn.net/itwaudio/9006/stream	Could not play https://l3.itworkscdn.net/itwaudio/9006/stream: (-1013) The operation couldn’t be completed. (NSURLErrorDomain error -1013.) || Could not play http://audiostreaming.itworkscdn.com:9006/: (-1013) The operation couldn’t be completed. (NSURLErrorDomain error -1013.)
+OK	tv	IQ	UTV	playing/playing	1286	2016	1920x1080	https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8	
+OK	radio	IQ	Dengi Kurdsat	playing/playing	2074	6138	-	http://uk3.internet-radio.com:8011/stream	
+OK	tv	IQ	iNEWS	playing/playing	2060	2037	1281x720	https://live.i-news.tv/hls/stream.m3u8	
+OK	radio	IQ	Hawa Dijlah Radio	playing/playing	3117	6373	-	https://listen.radioking.com/radio/96766/stream/136030	
+OK	tv	IQ	Alawla TV	playing/playing	2265	2181	1280x720	https://live.alawla.tv/hls/stream.m3u8	
+OK	radio	IQ	Al Rasheed FM	playing/playing	4468	4884	-	https://streaming.shoutcast.com/alrasheed-fm	
+OK	tv	IQ	MBC Iraq	playing/playing	1563	2043	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8	
+OK	radio	IQ	Shafaq Radio	playing/playing	2873	6138	-	https://radio.shafaq.com/radio	
+OK	tv	IQ	Samarra TV	playing/playing	2028	2222	1048x576	https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8	
+OK	radio	IQ	Kurdistan 24 Radio	playing/playing	1836	6138	-	https://audio-edge-3mayu.fra.h.radiomast.io/04b1ce4c-24f2-4172-b756-065832ef78bf	
+OK	tv	IQ	Imam Hussein TV 2	playing/playing	3325	2234	1920x1080	https://live.imamhossaintv.com/live/ih2.m3u8	
+OK	radio	IQ	Babylon FM	playing/playing	2510	6400	-	https://eu7.fastcast4u.com/proxy/babylonarabia?mp=%2F1	
+OK	tv	IQ	Shams TV	playing/playing	2524	2192	1920x1080	https://stream.shams.tv/hls/stream.m3u8	
+OK	radio	IQ	Radio Ashur	playing/playing	2480	6400	-	https://eu7.fastcast4u.com/proxy/radioashur?mp=/1	
+OK	tv	IQ	Kurdistan 24	playing/playing	2649	2004	1920x1080	https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8	
+OK	radio	IQ	Turkmen FM	playing/playing	2316	7128	-	https://radyo1.radyo-dinle.tc/8284/stream;	
+OK	tv	IQ	Zagros TV	playing/playing	2748	2029	1920x1080	https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8	
+OK	radio	IQ	Parzink	playing/playing	2653	7497	-	https://a1.asurahosting.com/listen/parzink/radio.mp3	
+BAD	tv	IQ	Ishtar TV	failed/failed	20041	0	-	https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8	Could not play https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	radio	IQ	Waar Radio	playing/playing	1578	4937	-	https://c4.radioboss.fm:8633/stream	
+OK	tv	IQ	Kurdsat	playing/playing	2951	2021	1280x720	https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8	
+OK	radio	IQ	Yagrto Radio	playing/playing	4309	10997	-	https://stream.zeno.fm/ud0wera9hy2vv	
+OK	tv	IQ	Kurdsat News	playing/playing	5164	2120	1280x720	https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8	
+OK	radio	IQ	Nhel Radio	playing/playing	3309	10997	-	https://stream.zeno.fm/jtcj7ufxfsmtv	
+OK	tv	IQ	Waar TV	playing/playing	4416	2090	1280x720	https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8	
+OK	radio	IQ	Radio Cihan Duhok	playing/playing	13203	10997	-	https://stream.zeno.fm/crdfx9tdu0hvv	
+OK	tv	QA	Al Jazeera Arabic	playing/playing	2553	2078	960x540	https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8	
+BAD	radio	IQ	Radio Duhok	loading/loading	25120	0	-	https://uk7freenew.listen2myradio.com/live.mp3?typeportmount=s1_10499_stream_39709133	Could not play https://uk7freenew.listen2myradio.com/live.mp3?typeportmount=s1_10499_stream_39709133: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	QA	Al Jazeera Mubasher	playing/playing	1695	2263	853x480	https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8	
+BAD	radio	IQ	Vîn Radio	failed/failed	1737	0	-	https://fmvin.out.airtime.pro/fmvin_a	Could not play https://fmvin.out.airtime.pro/fmvin_a: (-1003) A server with the specified hostname could not be found.
+OK	tv	SA	Al Arabiya	playing/playing	627	2243	1280x720	https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8	
+BAD	radio	IQ	Leopard Radio	failed/failed	20191	0	-	https://c2.radioboss.fm:8980/stream	Could not play https://stream.zeno.fm/bxvnqrwcu68uv: TimeoutException after 0:00:20.000000: Future not completed || Could not play https://c2.radioboss.fm:8980/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	SA	Al Hadath	playing/playing	1171	2099	1280x720	https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8	
+OK	radio	IQ	Radio Sunnat	playing/playing	3171	7862	-	https://a1.asurahosting.com/listen/radiosunnat/radio.mp3	
+OK	tv	SA	Al Arabiya Business	playing/playing	1192	2092	1280x720	https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8	
+OK	radio	IQ	Speda Radio	playing/playing	6351	4545	-	https://radio.host247.net/spedafm	
+OK	tv	AE	Sky News Arabia	playing/playing	1892	2046	1280x720	https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8	
+OK	radio	IQ	M Radio	playing/playing	2721	6295	-	https://usa13.fastcast4u.com/proxy/mradio02?mp=/1	
+OK	tv	SA	Asharq News	playing/playing	1664	2129	848x480	https://live-news.asharq.com/asharq.m3u8	
+BAD	radio	IQ	Mix FM	loading/loading	25157	0	-	https://c2.radioboss.fm:8184/stream	Could not play https://c2.radioboss.fm:8184/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	QA	Al Araby TV	playing/playing	2526	2023	854x480	https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8	
+OK	radio	IQ	Shady FM Kurdish	playing/playing	1432	10997	-	https://stream.zeno.fm/evvkgtwyqxstv	
+OK	tv	SA	Al Ekhbariya	playing/playing	1424	2250	1280x720	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8	
+OK	radio	IQ	Radio Slemani	playing/playing	1834	10997	-	https://stream.zeno.fm/8eq5qs5hpm0uv	
+OK	tv	FR	France 24 Arabic	playing/playing	2332	2164	1280x720	https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8	Could not play https://c2.radioboss.fm:18184/stream: TimeoutException after 0:00:20.000000: Future not completed
+OK	radio	IQ	Khak Radio	playing/playing	2593	6974	-	https://stream.zeno.fm/525ubs0e9rhvv	
+OK	tv	DE	DW Arabic	playing/playing	2510	2190	960x540	https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8	
+OK	radio	IQ	Dawat Radio	playing/playing	1831	10997	-	https://stream.zeno.fm/yr5dpxrr7mzuv	
+OK	tv	TR	TRT Arabi	playing/playing	1480	2015	854x480	https://tv-trtarabi.medya.trt.com.tr/master.m3u8	
+OK	radio	IQ	7fla FM	playing/playing	2240	9978	-	https://stream.zeno.fm/pnbrptybs2zuv	
+OK	tv	PS	Palestine Mubasher	playing/playing	2645	2030	1280x720	https://pbc.furrera.ps/palestinelivehd/index.m3u8	
+OK	radio	IQ	Shafaq Kurdish	playing/playing	2847	6138	-	https://radio.shafaq.com/kurdish	
+OK	tv	SA	Saudi Quran TV	playing/playing	1852	2207	450x360	https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8	
+OK	radio	IQ	Welat FM	playing/playing	3879	5250	-	https://rasti.out.airtime.pro/rasti_a	
+OK	tv	SA	Saudi Sunnah TV	playing/playing	3257	2010	450x360	https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8	
+OK	radio	EG	Quran Radio Cairo	playing/playing	2496	6687	-	https://stream.radiojar.com/8s5u5tpdtwzuv	
+OK	tv	QA	Qatar Quran TV	playing/playing	3076	2213	1280x720	https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8	
+OK	radio	SA	Saudi Quran Radio	playing/playing	2109	6478	-	https://stream.radiojar.com/0tpy1h0kxtzuv	
+BAD	tv	BH	Bahrain Quran TV	failed/failed	811	0	-	https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8	Could not play https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	radio	SA	Nidaa Al Islam Radio	playing/playing	2428	2933	-	https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8	
+OK	tv	SA	Saudi TV	playing/playing	1178	2009	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8	
+OK	radio	AE	Sharjah Quran Radio	playing/playing	1838	9429	-	https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio	
+OK	tv	SA	SBC	playing/playing	1225	2211	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-sbc/90e09c0c28db26435799b4a14892a167/index.m3u8	
+OK	radio	SA	Riyadh Radio	playing/playing	2514	8000	-	https://live.kwikmotion.com/sbrksariyadhradiolive/ksariyadhradio/chunks.m3u8	
+OK	tv	AE	Sharjah TV	playing/playing	3544	2025	640x360	https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8	
+OK	radio	SA	Jeddah Radio	playing/playing	2698	8000	-	https://live.kwikmotion.com/sbrksajeddahradiolive/ksajeddahradio/chunks.m3u8	
+OK	tv	AE	Al Sharqiya from Kalba	playing/playing	2646	2043	640x360	https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8	
+OK	radio	AE	Sharjah Radio	playing/playing	609	24597	-	https://l3.itworkscdn.net/smcradiolive/smcradiolive/icecast.audio	
+OK	tv	AE	Al Wousta from Al Dhaid	playing/playing	943	2130	1920x1080	https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8	
+OK	radio	SA	Al Arabiya FM	playing/playing	1688	30016	-	https://fm.alarabiya.net/fm/myStream/playlist.m3u8	
+BAD	tv	AE	Fujairah TV	failed/failed	202	0	-	https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8	Could not play https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	radio	SA	Asharq Radio	playing/playing	610	3925	-	https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8	
+BAD	tv	AE	Ajman TV	failed/failed	20128	0	-	https://cdn1.logichost.in/ajmantv/live/playlist.m3u8	Could not play https://cdn1.logichost.in/ajmantv/live/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	radio	MA	Medi 1 Radio	playing/playing	1218	54015	-	https://cdn.live.easybroadcast.io/live/83_medi1radio-maghreb_8s9i4bn/playlist.m3u8	
+OK	tv	QA	Qatar TV	playing/playing	2030	2056	1024x576	https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8	
+BAD	radio	MA	Aswat	failed/failed	2444	0	-	https://broadcast.ice.infomaniak.ch/aswat-high.mp3	Could not play https://broadcast.ice.infomaniak.ch/aswat-high.mp3: (-1100) The requested URL was not found on this server.
+OK	tv	KW	Kuwait TV 1	playing/playing	822	2184	360x360	https://cdn-globecast.akamaized.net/live/eds/kuwait_tv1/hls_roku/index.m3u8	
+OK	radio	EG	Radio 9090	playing/playing	2936	5955	-	https://9090streaming.mobtada.com/9090FMEGYPT	
+OK	tv	OM	Oman TV	playing/playing	1453	2155	1280x720	https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8	
+OK	radio	SA	MBC FM	playing/playing	1628	81024	-	https://radio-mbcfm.mbc.net/radio-mbcfm_1.m3u8	
+OK	tv	BH	Bahrain TV	playing/playing	2064	2028	640x360	https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8	
+OK	radio	SA	Panorama FM	playing/playing	1427	81024	-	https://radio-panoramafm.mbc.net/radio-panoramafm_1.m3u8	
+OK	tv	JO	Jordan TV	playing/playing	2085	2223	1920x1080	https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8	
+BAD	radio	SA	MBC Loud	failed/failed	606	0	-	https://radio-loud-fm.mbc.net/radio-loud-fm_1.m3u8	Could not play https://radio-loud-fm.mbc.net/radio-loud-fm_1.m3u8: (-1102) You do not have permission to access the requested resource.
+BAD	tv	JO	Roya TV	failed/failed	202	0	-	https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8	Could not play https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8: PlatformException(VideoError, Failed to load video: unsupported URL: The operation couldn’t be completed. (CoreMediaErrorDomain error -1002.), null, null)
+OK	radio	SA	Alkhuzama Radio	playing/playing	2456	8000	-	https://live.kwikmotion.com/sbrksakhuzamaradiolive/khuzama/chunks.m3u8	
+OK	tv	PS	Palestine TV	playing/playing	2457	2183	1280x720	https://pbc.furrera.ps/palestinehd/index.m3u8	
+OK	radio	MA	Medi 1 Tarab	playing/playing	2847	4800	-	https://cdn.live.easybroadcast.io/medi1radio/Tarab	
+OK	tv	SY	Syria TV	playing/playing	3266	2022	1280x720	https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8	
+BAD	radio	MA	Chada FM	failed/failed	4062	0	-	https://stream.bodkas.com/playlist?id=chadafmradio	Could not play https://stream.bodkas.com/playlist?id=chadafmradio: (-1008) resource unavailable || Could not play https://chadafm.ice.infomaniak.ch/chadafm-128.mp3: (-1100) The requested URL was not found on this server.
+OK	tv	SD	Sudan TV	playing/playing	2237	2195	450x360	https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8	
+OK	radio	MA	Hit Radio	playing/playing	4278	8424	-	https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3	
+OK	tv	LY	Libya Al Wataniya	playing/playing	3043	2027	300x180	https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8	
+OK	radio	JO	Mazaj FM	playing/playing	4692	6112	-	https://mazajfm.ice.infomaniak.ch/mazajfm-192.mp3	
+OK	tv	MA	Medi 1 TV	playing/playing	1250	2027	1280x720	https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8	
+OK	radio	AE	Pulse 95	playing/playing	1020	3920	-	https://svs.itworkscdn.net/pulse95live/pulse96/playlist.m3u8	
+OK	tv	QA	Al Araby 2	playing/playing	3061	2212	854x480	https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8	
+OK	radio	TR	Star FM (Erciş)	playing/playing	2243	8150	-	https://anadolu.liderhost.com.tr/9078/stream	
+BAD	tv	QA	Al Jazeera Documentary	failed/failed	406	0	-	https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8	Could not play https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null) || Could not play https://live-hls-web-ajd.getaj.net/AJD/index.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null) || Could not play https://live-hls-web-ajd.getaj.net/AJD/03.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	radio	TR	Radyo Mezopotamya	playing/playing	1837	8150	-	https://anadolu.liderhost.com.tr/9404/stream	
+OK	tv	SA	Asharq Documentary	playing/playing	1459	2222	1280x720	https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8	
+OK	radio	TR	TRT Radyo Kurdî	playing/playing	643	54143	-	https://radio-trtradyo6.medya.trt.com.tr/master.m3u8	
+OK	tv	SA	Asharq Discovery	playing/playing	8872	2028	1280x720	https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8	
+OK	radio	TR	Havin FM	playing/playing	1425	16666	-	http://yayin6.radyohizmeti.com:7050/;stream.mp3	
+OK	tv	QA	Al Jazeera English	playing/playing	1517	2024	853x480	https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8	
+OK	radio	TR	Azadi FM / Radyo Mori	playing/playing	1848	14262	-	https://amed.ozelip.com/8040/stream	
+OK	tv	FR	France 24 English	playing/playing	541	2037	1280x720	https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8	
+OK	radio	TR	Govend Radyo	playing/playing	2049	10997	-	https://stream.zeno.fm/xzzu8kynq2zuv	
+OK	tv	FR	France 24 Français	playing/playing	2444	2026	1280x720	https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_2300.m3u8	
+OK	radio	TR	Axa Rojava	playing/playing	1621	10997	-	https://stream.zeno.fm/h6mn2c8ha8zuv	
+OK	tv	DE	DW English	playing/playing	2243	2037	960x540	https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8	
+OK	radio	TR	Şivan Perwer	playing/playing	1834	10997	-	https://stream.zeno.fm/x0xhw6c6g2zuv	
+OK	tv	FR	Euronews English	playing/playing	2055	2041	1280x720	https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8	
+BAD	radio	TR	Radyo Delal	failed/failed	9188	0	-	https://wowza1.radyotvonline.com/idilpr/radyodelal.stream/playlist.m3u8	Could not play https://wowza1.radyotvonline.com/idilpr/radyodelal.stream/playlist.m3u8: (-1100) The requested URL was not found on this server.
+OK	tv	CG	Africanews	playing/playing	2376	2193	1280x720	https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8	
+OK	radio	TR	Bitlis FM	playing/playing	2661	3900	-	https://ssl22.radyotelekom.com:8172/;	
+OK	tv	TR	TRT World	playing/playing	1233	2200	854x480	https://tv-trtworld.medya.trt.com.tr/master.m3u8	
+OK	radio	TR	Radyo 13 FM	playing/playing	2653	9216	-	https://radyo.yayindakiler.com:3050/stream	
+OK	tv	TR	TRT 1	playing/playing	2685	2040	854x480	https://tv-trt1.medya.trt.com.tr/master.m3u8	
+OK	radio	TR	Gevaş Sesi Radyosu	playing/playing	2248	8724	-	https://live.radyositesihazir.com:8056/stream	
+OK	tv	IQ	Kurdistan TV	playing/playing	12322	2029	1920x1080	https://5a3ed7a72ed4b.streamlock.net/live/myStream/playlist.m3u8	
+OK	radio	TR	Radyo Doğubayazıt	playing/playing	2368	6072	-	https://radyo1.radyo-dinle.tc/8156/stream	
+OK	tv	IQ	AVA Media	playing/playing	4344	2222	1280x720	https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8	
+OK	radio	TR	Süper FM	playing/playing	1844	3993	-	https://yayin.superfmradyo.com.tr/superfm/stream	
+OK	tv	IQ	AVA Entertainment	playing/playing	2142	2196	1920x1080	https://familyhls.avatv.live/hls/stream.m3u8	
+OK	radio	TR	Radyo Zergan	playing/playing	1940	8126	-	https://sslyayin.netyayin.net/radyozergan/;	
+OK	tv	IQ	Zagros 24	playing/playing	2048	2217	1920x1080	https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8	
+OK	radio	TR	Radyo Sarıkamış	playing/playing	2447	8542	-	https://live.radyositesihazir.com:8004/stream	
+OK	tv	IQ	Channel 8 Kurdish	playing/playing	5133	2209	1280x720	https://live.channel8.com/Channel8-Kurdish/index.m3u8	
+OK	radio	TR	Emek Radyo	playing/playing	1223	13635	-	http://yayin1.radyohizmeti.com:8585/;	
+OK	tv	IQ	NRT	playing/playing	2341	2041	1920x1080	https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8	
+BAD	radio	DE	Radio Firat FM	failed/failed	1018	0	-	https://anadolu.liderhost.com.tr:10912/live	Could not play https://anadolu.liderhost.com.tr:10912/live: (-1202) The certificate for this server is invalid.
+BAD	tv	IQ	Gali Kurdistan	failed/failed	20171	0	-	https://live.host247.net/gk/gksat/playlist.m3u8	Could not play https://live.host247.net/gk/gksat/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	radio	DE	Dengê Qamişlo	playing/playing	2886	16979	-	https://dengeqamishlo.stream.laut.fm/dengeqamishlo	
+OK	tv	IQ	Payam TV	playing/playing	2676	2028	1280x720	https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8	
+OK	radio	DE	Dengê Cudi	playing/playing	2853	14994	-	https://denge-cudi.stream.laut.fm/denge-cudi	
+OK	tv	IQ	NU TV	playing/playing	2574	2226	1280x720	https://hlspackager.akamaized.net/live/DB/NU_TV/HLS/NU_TV.m3u8	
+OK	radio	FR	Kurd1 Radyo	playing/playing	2032	8986	-	https://listen.radioking.com/radio/119251/stream/158701	
+OK	tv	IQ	Kirkuk TV	playing/playing	2336	2028	1920x1080	https://live.kirkuklive.live/hls/stream/index.m3u8	
+OK	radio	KW	Quran in Kurdish	playing/playing	3052	6426	-	https://serverkw.quran-uni.com:8110/;	
+OK	tv	IQ	Al Iraqia Kurdish	playing/playing	1837	2220	1280x720	https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8	
+OK	radio		Kurdish Voice	playing/playing	12230	10997	-	https://stream.zeno.fm/1xx0z3uwvk8uv	
+OK	tv	IQ	Ranya TV	playing/playing	2737	2202	1920x1080	https://ranyatv.avrstream.com/RanyaTV/playlist.m3u8	
+OK	radio		Welat FM (Zeno)	playing/playing	1629	10997	-	https://stream.zeno.fm/qp382x95g2zuv	
+OK	tv	IQ	Avar TV	playing/playing	2247	2031	1920x1080	https://avr.host247.net/live/AvarTv/playlist.m3u8	
+OK	radio		KurdFlix FM	playing/playing	1833	10997	-	https://stream.zeno.fm/gmdsp1mgs7zuv	
+OK	tv	IQ	Mix Kurdy	playing/playing	2502	2027	1920x1080	https://avr.host247.net/live/Mix-kurdy/playlist.m3u8	
+OK	radio		Kurdersim	playing/playing	1831	10997	-	https://stream.zeno.fm/w158fcq7wnhvv	
+OK	tv	IQ	Soran Entertainment	playing/playing	2076	2021	1920x1080	https://avr.host247.net/live/SoranEntertainment/playlist.m3u8	
+OK	radio	IQ	Kirkuk Radio	playing/playing	2042	10997	-	https://stream.zeno.fm/og3yykiugqovv	
+OK	tv	IQ	Kidco	playing/playing	2310	2022	1920x1080	https://avr.host247.net/live/kidcohd/playlist.m3u8	
+OK	radio		Ahmet Kaya	playing/playing	2247	10997	-	https://stream.zeno.fm/v0ptet4xm2zuv	
+OK	tv	IQ	Afarin TV	playing/playing	2027	2217	1920x1080	https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8	
+OK	radio		Ayşe Şan	playing/playing	1421	11990	-	https://stream.zeno.fm/c9n9smxgr2zuv	
+OK	tv	IQ	Amozhgary TV	playing/playing	2650	2024	1920x1080	https://app-live.org/live/3268334b/index.m3u8	
+OK	radio		Ayub Ali	playing/playing	1417	10997	-	https://stream.zeno.fm/0dfaudb6g2zuv	
+BAD	tv	IQ	Eman TV	failed/failed	405	0	-	https://avr.host247.net/live/emantv/playlist.m3u8	Could not play https://avr.host247.net/live/emantv/playlist.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	radio		Bilind Ibrahim	playing/playing	1838	10997	-	https://stream.zeno.fm/6ubes5a6g2zuv	
+OK	tv	IQ	Farmoda TV	playing/playing	1893	2025	1920x1080	https://avr.host247.net/live/FarmodaTV/playlist.m3u8	
+OK	radio		Ciwan Haco	playing/playing	1839	10997	-	https://stream.zeno.fm/khak0uc6g2zuv	
+BAD	tv	IQ	Sunnat TV	failed/failed	2644	0	-	https://sunnattv.radiosunnat.net/live/rsunnat/index.m3u8	Could not play https://sunnattv.radiosunnat.net/live/rsunnat/index.m3u8: PlatformException(VideoError, Failed to load video: The operation couldn’t be completed. (NSURLErrorDomain error -1013.): The operation couldn’t be completed. (CoreMediaErrorDomain error -16840 - The operation couldn’t be completed. (CoreMediaErrorDomain error -16840 - HTTP 401: Unauthorized)), null, null)
+OK	radio		Diyar Dêrsim	playing/playing	1834	10997	-	https://stream.zeno.fm/6t5znwxgr2zuv	
+OK	tv	IQ	Kurd Channel	playing/playing	1830	2030	1280x720	https://kurdchhls.wns.live/hls/stream.m3u8	
+OK	radio		Ebdulqehar Zaxoyî	playing/playing	1840	10997	-	https://stream.zeno.fm/4amzxva6g2zuv	
+OK	tv	SE	Komala TV	playing/playing	1835	2015	1280x720	https://komhls.wns.live/hls/stream.m3u8	
+OK	radio		Eyaz Zaxoyî	playing/playing	12278	10997	-	https://stream.zeno.fm/pzfpeph6g2zuv	
+OK	tv	SY	Rojava TV	playing/playing	2455	2249	1280x720	https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8	
+OK	radio		Hozan Dîno	playing/playing	1648	10997	-	https://stream.zeno.fm/9w1hu5g6g2zuv	
+OK	tv	SY	Ronahi TV	playing/playing	2486	2224	1280x720	https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8	
+OK	radio		Kamal Mohammad	playing/playing	2046	10997	-	https://stream.zeno.fm/rex374xgr2zuv	
+OK	tv	BE	Stêrk TV	playing/playing	2697	2031	1280x720	https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8	
+OK	radio		Nasser Razazi	playing/playing	2134	6974	-	https://stream.zeno.fm/w080wbygr2zuv	
+OK	tv	DE	Çira TV	playing/playing	2706	2051	1280x720	https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8	
+OK	radio		Zakaria Abdulla	playing/playing	2967	6974	-	https://stream.zeno.fm/k8sxxxe5g2zuv	
+OK	tv	NL	Jin TV	playing/playing	1654	2139	1280x720	https://live.jintv.org/medialive/jintv.m3u8	
+OK	radio	IQ	New Life Radio	playing/playing	2850	5328	-	https://s2.radio.co/sd3c7f8539/listen	
+OK	tv	FR	4Kurd	playing/playing	1957	2186	1920x1080	https://4kuhls.persiana.live/hls/stream.m3u8	
+OK	radio	IQ	Al-Bilad Radio	playing/playing	2652	9247	-	https://streamer.radio.co/sb38bf6e66/listen	
+OK	tv	TR	Zarok TV Kurmancî	playing/playing	2370	2046	1920x1080	https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8	
+OK	radio	IQ	Darusalam Radio	playing/playing	2852	5642	-	https://streams.radio.co/s0975ec186/listen	
+OK	tv	TR	Zarok TV Soranî	playing/playing	1871	2069	1920x1080	https://zindisorani.zaroktv.com.tr/hls/stream.m3u8	
+OK	radio	PS	Holy Quran Radio Nablus	playing/playing	2243	8289	-	http://streaming.zaytonatube.com:8080/holyquran/holyquran/video.m3u8	
+OK	tv	IQ	Rasoulallah TV	playing/playing	2249	2216	1920x1080	https://avr.host247.net/live/rasoulallahtv/playlist.m3u8	
+OK	radio	JO	Melody FM	playing/playing	1078	69873	-	https://cdn3.wowza.com/1/OVRrOWxXUEswS2Yv/eGVxSWZy/hls/live/playlist.m3u8	
+OK	tv	TR	TRT Kurdî	playing/playing	1275	2041	854x480	https://tv-trtkurdi.medya.trt.com.tr/master.m3u8	
+OK	radio	LB	mfm	playing/playing	1223	7850	-	https://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8	
+OK	tv	TR	Medya Haber	playing/playing	3060	2224	1920x1080	https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8	
+OK	radio	TN	Mosaique FM	playing/playing	3463	4679	-	https://webcam.mosaiquefm.net/mosatv/_definst_/studio/playlist.m3u8?DVR	
+OK	tv	TR	İlke TV	playing/playing	2260	2029	1920x1080	https://stream.ilketv.com.tr/hls/ilkecanli.m3u8	
+OK	radio	LB	OneFM	playing/playing	829	9984	-	https://hms.pfs.gdn/v1/broadcast/onefm/playlist.m3u8	
+OK	tv	TR	Sercem TV	playing/playing	2093	2023	1920x1080	https://canli.sercemtv.com.tr/hls/0/stream.m3u8	
+BAD	radio	PS	Radio Albalad TV	failed/failed	610	0	-	http://streaming.zaytonatube.com:8080/radioalbalad/radioalbalad/playlist.m3u8	Could not play http://streaming.zaytonatube.com:8080/radioalbalad/radioalbalad/playlist.m3u8: (-1100) The requested URL was not found on this server.
+BAD	tv	IQ	Afaq TV	failed/failed	19712	0	-	https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8	Could not play https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8: PlatformException(VideoError, Failed to load video: resource unavailable: The operation couldn’t be completed. (CoreMediaErrorDomain error -16846 - HTTP 522: (unhandled)), null, null)
+OK	radio	JO	Radio Fann Jordan Studio	playing/playing	1628	74960	-	http://45.63.116.205/hls2/stream1.m3u8	
+OK	tv	MA	2M Monde +1	playing/playing	1682	2026	1280x720	https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8	
+OK	radio	JO	Radio Yaqeen Jordan City View	playing/playing	1621	124933	-	http://45.63.116.205/hls4/stream1.m3u8	
+OK	tv	MA	2M Monde HD	playing/playing	3683	2028	960x540	https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8	
+OK	radio	JO	Rotana Radio Jordan Studio	playing/playing	1794	133266	-	http://45.63.116.205/hls/stream1.m3u8	
+OK	tv	SA	3.16 Channel	playing/playing	1624	2049	1280x720	https://316hls.wns.live/hls/stream.m3u8	
+OK	radio	JO	Rotana Tarab Jordan City View	playing/playing	613	66634	-	http://45.63.116.205/hls3/stream1.m3u8	
+BAD	tv	SA	Abdulmajeed Abdullah	failed/failed	2040	0	-	https://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8	Could not play https://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	radio	SA	Saudia Radio	playing/playing	3273	5888	-	https://live.kwikmotion.com/sbrksasaudiaradiolive/srpksasaudiaradio/playlist.m3u8	
+OK	tv	IQ	ABNsat	playing/playing	1235	2227	640x360	https://mediaserver.abnvideos.com/streams/abnsat.m3u8	
+OK	radio	PS	Shabab FM	playing/playing	2642	11840	-	https://streaming.zaytonatube.com:8081/ShababFM/shabab/index.m3u8	
+OK	tv	GB	Afghanistan International	playing/playing	2064	2201	1280x720	https://hls.afintl.com/hls/stream.m3u8	
+OK	radio	LB	Voice of Lebanon	playing/playing	832	4416	-	https://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8	
+OK	tv	SA	Aflam	playing/playing	1104	2026	832x468	https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8	
+OK	radio	AE	Watar Radio	playing/playing	4270	7920	-	https://svs.itworkscdn.net/smcwatarlive/smcwatar/playlist.m3u8	
+OK	tv	LB	Aghani Aghani TV	playing/playing	1893	2216	1920x1080	https://cdn.streamlane.tv/hls/aghanitv/index.m3u8	
+OK	tv	EG	Aghapy TV	playing/playing	2120	2024	1920x1080	https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8	
+OK	tv	PS	Ajyal TV	playing/playing	3451	2025	1280x720	http://htvajyal.mada.ps:8888/ajyal/index.m3u8	
+OK	tv	DZ	AL24 News	playing/playing	826	2210	426x240	https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8	
+BAD	tv	SD	Al Alamiya 2	failed/failed	20133	0	-	http://82.212.74.98:8000/live/7815.m3u8	Could not play http://82.212.74.98:8000/live/7815.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	AE	Al Arabiya Programs	playing/playing	609	2001	854x480	https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8	
+OK	tv	EG	Al Ghad TV	playing/playing	2892	2215	1920x1080	https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8	
+OK	tv	US	Al Hayat TV	playing/playing	2034	2247	1280x720	https://cdn3.wowza.com/5/OE5HREpIcEkySlNT/alhayat-live/ngrp:livestream_all/playlist.m3u8	
+OK	tv	GB	Al Hiwar TV	playing/playing	2988	2178	1920x1080	https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8	
+OK	tv	US	Al Horreya TV	playing/playing	973	2157	1920x1080	http://media.smc-host.com:1935/alhorreya.tv/mp4:alhorreya3/playlist.m3u8	
+BAD	tv	LB	Al Ittihad TV	failed/failed	20125	0	-	http://185.105.4.151:8080/_defapp_/ittihad/index.m3u8	Could not play http://185.105.4.151:8080/_defapp_/ittihad/index.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	IQ	Al Janoub TV	failed/failed	613	0	-	https://live.alissahost.net/hls/test.m3u8	Could not play https://live.alissahost.net/hls/test.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	QA	Al Jazeera 2	playing/playing	1028	2023	1280x720	https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8	
+OK	tv	QA	Al Jazeera Mubasher 24	playing/playing	2463	2023	1280x720	https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8	
+OK	tv	QA	Al Jazeera Mubasher Broadcast 2	playing/playing	2672	2033	1280x720	https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8	
+OK	tv	QA	Al Maaref TV	playing/playing	2612	2059	1920x1080	https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8	
+OK	tv	PS	Al Madina	playing/playing	2648	2028	1280x720	https://streaming.zaytonatube.com:8081/AlMadinatv/almadina21/index.m3u8	
+OK	tv	LY	Al Masar TV	playing/playing	1844	2218	1024x576	https://starmenajo.com/hls/almasar/index.m3u8	
+OK	tv	AE	Al Mashhad	playing/playing	2143	2165	1280x720	https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]	
+BAD	tv	YE	Al Masirah	failed/failed	406	0	-	https://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8	Could not play https://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8: PlatformException(VideoError, Failed to load video: The operation couldn’t be completed. (CoreMediaErrorDomain error -12642.), null, null)
+OK	tv	YE	Al Masirah Mubacher	playing/playing	2080	2232	1280x720	https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8	
+OK	tv	LB	Al Mayadeen TV	playing/playing	813	2004	960x540	https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8	
+OK	tv	PS	Al Najah News	playing/playing	3667	2007	1280x720	https://streaming.najah.edu:8443/hls/AlNajah.m3u8	
+OK	tv	AE	Al Qamar TV	playing/playing	2321	2026	1280x720	https://streamer3.premio.link/alqamar/playlist.m3u8	
+OK	tv	IQ	Al Rasheed TV	playing/playing	2235	2028	1920x1080	https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8	
+OK	tv	QA	Al Rayyan Old TV	playing/playing	1654	2248	1920x1080	https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8	
+OK	tv	QA	Al Rayyan TV	playing/playing	1643	2019	1280x720	https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8	
+OK	tv	SA	Al Saudiya Alaan	playing/playing	1239	2231	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8	
+OK	tv	AE	Al Shallal TV	playing/playing	1911	2177	1280x720	https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8	
+OK	tv	AE	Al Yaum TV	playing/playing	4468	2003	1280x720	https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8	
+OK	tv	IQ	Al-Aimma TV	playing/playing	1426	2199	852x480	https://alaimma.tv/live/index.m3u8	
+OK	tv	US	Al-Fady TV	playing/playing	855	2158	1280x720	https://5d658d7e9f562.streamlock.net/alfadytv.tv/alfadytv.smil/playlist.m3u8	
+OK	tv	LB	Al-Iman TV (Lebanon)	playing/playing	4522	2029	320x256	https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8	
+BAD	tv	IQ	Al-Jawadain TV	failed/failed	609	0	-	https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8	Could not play https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8: PlatformException(VideoError, Failed to load video: The certificate for this server is invalid.: The certificate for this server is invalid. You might be connecting to a server that is pretending to be “live.aljawadain.org” which could put your confidential information at risk., null, null)
+OK	tv	LB	Al-Manar	playing/playing	3215	2185	1920x1080	https://edge.fastpublish.me/live/index.m3u8	
+BAD	tv	IQ	Al-Naeem TV	failed/failed	622	0	-	http://37.238.136.61/hls/stream.m3u8	Could not play http://37.238.136.61/hls/stream.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+BAD	tv	TR	Al-Rafidain TV	failed/failed	3678	0	-	https://arrafidain.tvplayer.online/arrafidaintv/source/playlist.m3u8	Could not play https://arrafidain.tvplayer.online/arrafidaintv/source/playlist.m3u8: PlatformException(VideoError, Failed to load video: resource unavailable: The operation couldn’t be completed. (CoreMediaErrorDomain error -16848 - HTTP 502: Bad Gateway), null, null)
+OK	tv	YE	Al-Sahat TV	playing/playing	1129	2027	720x576	https://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8	
+OK	tv	IQ	Alabbassia TV	playing/playing	2179	2238	1920x1080	https://stream.alabbassia.com/live/alabbassia/index.m3u8	
+OK	tv	SY	Alalam News Channel Syria	playing/playing	1056	2283	1920x1080	http://live2.alalam.ir/alalam.m3u8	
+BAD	tv	JO	Alerth Alnabawi Channel	failed/failed	20152	0	-	http://82.212.74.2:8000/live/7307.m3u8	Could not play http://82.212.74.2:8000/live/7307.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	EG	Alfath Sonnah TV	playing/playing	1445	2151	576x576	https://alfat7-q.com:5443/alsona/streams/096709129419176949609301.m3u8	
+OK	tv	OM	Alistiqama TV	playing/playing	2249	2015	1024x576	https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8	
+OK	tv	US	Alkalema TV	playing/playing	1478	2182	1920x1080	https://ca1.buximedia.com/coa/alkalema/index.m3u8	
+OK	tv	US	Alkarma TV Australia	playing/playing	760	2026	1920x1080	https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8	
+OK	tv	US	Alkarma TV Family	playing/playing	657	2027	1920x1080	https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmaNA2.smil/playlist.m3u8	
+OK	tv	US	Alkarma TV Middle East	playing/playing	661	2026	1920x1080	https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8	
+OK	tv	US	Alkarma TV North America & Canada	playing/playing	2157	2041	1920x1080	https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmana1.smil/playlist.m3u8	
+OK	tv	US	Alkarma TV Praise	playing/playing	731	2030	1920x1080	https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmapa.smil/playlist.m3u8	
+OK	tv	US	Alkarma TV Talmaza Discipleship	playing/playing	955	2176	1920x1080	https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame2.smil/playlist.m3u8	
+OK	tv	US	Alkarma TV Youth & English	playing/playing	617	2231	1920x1080	https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmaus.smil/playlist.m3u8	
+OK	tv	US	Almagd TV Middle East	playing/playing	844	2225	1280x720	https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8	
+OK	tv	US	Almagd TV North America	playing/playing	612	2210	1280x720	https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8	
+OK	tv	TR	Almahriah TV	playing/playing	2032	2209	1024x576	https://starmenajo.com/hls/almahriah/index.m3u8	
+OK	tv	IQ	Alquran	playing/playing	1932	2064	1920x1080	https://ktvlive.online/stream/hls/ch1.m3u8	
+OK	tv	JO	Altaghier TV	playing/playing	1574	2161	1920x1080	https://jmc-live.ercdn.net/altaghier/altaghier.m3u8	
+BAD	tv	SA	Alwesam TV	failed/failed	10976	0	-	https://stream.addresses-sat.com/Alwesam/index.m3u8	Could not play https://stream.addresses-sat.com/Alwesam/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	LB	ALWifak News TV	playing/playing	7863	2018	768x432	http://alwifaklive.info:1935/live/myStream/playlist.m3u8	
+OK	tv	DZ	Amou Yazid TV	playing/playing	1443	2022	1280x720	http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8	
+BAD	tv	LB	Arabica TV	failed/failed	608	0	-	http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8	Could not play http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8: PlatformException(VideoError, Failed to load video: resource unavailable: The operation couldn’t be completed. (CoreMediaErrorDomain error -16847 - HTTP 500: Internal Server Error), null, null)
+OK	tv	KR	Arirang TV	playing/playing	6304	2064	1280x720	http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8	
+BAD	tv	IR	Asil TV	failed/failed	20109	0	-	https://live.asil.tv/asiltv/index.m3u8	Could not play https://live.asil.tv/asiltv/index.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	IR	Assirat TV	playing/playing	2076	2026	1920x1080	https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8	
+OK	tv	SA	Atfal & Mawaheb TV	playing/playing	2071	2233	1920x1080	https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8	
+OK	tv	US	ATVSat	playing/playing	2243	2034	1920x1080	https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8	
+OK	tv	SA	Bab Al Hara	playing/playing	833	2037	1280x720	https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8	
+OK	tv	US	BabyFirst	playing/playing	1265	2248	1920x1080	https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8	
+BAD	tv	BH	Bahrain Sports 1	failed/failed	20156	0	-	https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8	Could not play https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	BH	Bahrain Sports 2	failed/failed	408	0	-	https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8	Could not play https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+BAD	tv	GB	BBC Arabic	failed/failed	615	0	-	https://vs-cmaf-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd	Could not play https://vs-cmaf-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd: PlatformException(VideoError, Failed to load video: Cannot Open: This media format is not supported.: The operation couldn’t be completed. (OSStatus error -12847.), null, null)
+OK	tv	IQ	BeitolAbbas TV Channel	playing/playing	1811	2039	1920x1080	https://live.beitolabbas.tv/live/beitolabbastv.m3u8	
+OK	tv	SA	Big Time Plus	playing/playing	1770	2232	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-big-time-plus/924283f994779a311c1389698ff7e736/index.m3u8	
+OK	tv	CN	CGTN Arabic	playing/playing	1309	2167	1920x1080	https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8	
+OK	tv	KW	Ch4Teen Documentary	playing/playing	838	2239	1280x720	https://ch14.tv/live/ch4teendoc/playlist.m3u8	
+BAD	tv	MA	Chada TV	failed/failed	20124	0	-	https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8	Could not play https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	LB	Charity TV	playing/playing	4020	2194	1280x720	https://652930de05533.streamlock.net/live/ngrp:livestream_all/playlist.m3u8	
+OK	tv	CN	Close-Up China	playing/playing	1428	2057	1920x1080	https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8	
+BAD	tv	DZ	CNA (Algeria)	failed/failed	1014	0	-	https://live.creacast.com/cna/stream/playlist.m3u8	Could not play https://live.creacast.com/cna/stream/playlist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	AE	CNBC Arabiya	playing/playing	2441	2031	1920x1080	https://cnbc-live.akamaized.net/cnbc/master.m3u8	
+OK	tv	EG	Coptic TV	playing/playing	972	2217	1920x1080	https://ctv.icopts.app/CTV/index.fmp4.m3u8	
+BAD	tv	SA	Dr Pal TV	failed/failed	819	0	-	https://stream.cisk.tech/drpal/index.m3u8	Could not play https://stream.cisk.tech/drpal/index.m3u8: PlatformException(VideoError, Failed to load video: The certificate for this server is invalid.: The certificate for this server is invalid. You might be connecting to a server that is pretending to be “stream.cisk.tech” which could put your confidential information at risk., null, null)
+BAD	tv	TN	El Watania 1	failed/failed	20151	0	-	https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8	Could not play https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	TN	El Watania 2	failed/failed	20207	0	-	https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/chunklist.m3u8	Could not play https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/chunklist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	US	Elbeshara GTV	playing/playing	1276	2205	1920x1080	http://media3.smc-host.com:1935/elbesharagtv.com/gtv.smil/playlist.m3u8	
+OK	tv	TR	Elsharq TV	playing/playing	2325	2009	1280x720	https://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8	
+OK	tv	TN	Elyssa TV	playing/playing	1864	2226	1280x720	https://tv.elyssatv.com/live/master.m3u8	
+BAD	tv	ER	ERi-TV 1	failed/failed	20162	0	-	https://jmc-live.ercdn.net/eritreatv/eritreatv.m3u8	Could not play https://jmc-live.ercdn.net/eritreatv/eritreatv.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	SA	Fairuz	playing/playing	1080	2012	1024x576	https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8	
+OK	tv	PS	Falastini TV	playing/playing	2880	2186	1920x1080	https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8	
+OK	tv	LB	Future TV	playing/playing	1131	2052	1920x1080	https://live.kwikmotion.com/futurelive/ftv.smil/playlist.m3u8	
+BAD	tv	PK	God Stands Kids Club TV Arabic	failed/failed	20121	0	-	https://online.godstands.tv:5443/WebRTCApp/streams/KidsArabic.m3u8	Could not play https://online.godstands.tv:5443/WebRTCApp/streams/KidsArabic.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	PK	God Stands TV Arabic	failed/failed	20084	0	-	https://online.godstands.tv:5443/WebRTCApp/streams/Arabic.m3u8	Could not play https://online.godstands.tv:5443/WebRTCApp/streams/Arabic.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	IR	Habib TV	failed/failed	1819	0	-	https://ncdn.telewebion.ir/habib/live/playlist.m3u8	Could not play https://ncdn.telewebion.ir/habib/live/playlist.m3u8: PlatformException(VideoError, Failed to load video: The operation couldn’t be completed. (CoreMediaErrorDomain error -12642.), null, null)
+BAD	tv	GB	Hala London	failed/failed	813	0	-	https://halalondon-live.ercdn.net/halalondon/halalondon.m3u8	Could not play https://halalondon-live.ercdn.net/halalondon/halalondon.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	SY	Halab Today TV	playing/playing	15650	2078	1920x1080	https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8	
+OK	tv	IR	iFilm Arabic	playing/playing	1435	2224	960x540	https://live.presstv.co.uk/hls/ifilmar.m3u8	
+OK	tv	SA	Iqraa Africa & Europe	playing/playing	2886	2025	1440x1080	https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8	
+OK	tv	SA	Iqraa Arabic	playing/playing	1071	2031	1920x1080	https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8	
+OK	tv	SA	Iqraa Quran	playing/playing	1485	2168	1475x1080	https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8	
+OK	tv	IQ	Iraq Future	playing/playing	1836	2214	854x480	https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8	
+OK	tv	JO	Jordan Archive	playing/playing	3403	2197	2100x1080	https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Archive/playlist.m3u8	
+OK	tv	JO	Jordan Comedy	playing/playing	1569	2024	1920x1080	https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8	
+OK	tv	JO	Jordan Drama	playing/playing	1432	2017	2100x1080	https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8	
+OK	tv	JO	Jordan Kitchen	playing/playing	1052	2010	1920x1080	https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8	
+OK	tv	JO	Jordan Songs	playing/playing	1234	2010	1920x1080	https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8	
+OK	tv	JO	Jordan Sport	playing/playing	2063	2241	1920x1080	https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8	
+OK	tv	JO	Jordan Tourism	playing/playing	1700	2021	1920x1080	https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8	
+BAD	tv	JO	Kaifa TV	failed/failed	20115	0	-	http://82.212.74.2:8000/live/7311.m3u8	Could not play http://82.212.74.2:8000/live/7311.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	IQ	Karbala Documentary	playing/playing	2017	2140	1920x1080	https://ktvlive.online/stream/hls/ch3.m3u8	
+BAD	tv	PS	Kolalnas TV	failed/failed	2633	0	-	https://htvint.mada.ps/kolalnas/index.m3u8	Could not play https://htvint.mada.ps/kolalnas/index.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	EG	Koogi TV	playing/playing	1272	2033	1920x1080	https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8	
+BAD	tv	KW	KTV Al Qurain	failed/failed	407	0	-	https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8	Could not play https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	KW	KTV Arabe	failed/failed	406	0	-	https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8	Could not play https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	KW	KTV Ethraa	failed/failed	608	0	-	https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8	Could not play https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	KW	KTV News	failed/failed	607	0	-	https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8	Could not play https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	KW	KTV Sport	failed/failed	406	0	-	https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8	Could not play https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	KW	KTV Sport Plus	failed/failed	406	0	-	https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8	Could not play https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	LB	Lana TV	playing/playing	1877	2218	1047x576	https://cdn.streamlane.tv/hls/ltv/master.m3u8	
+BAD	tv	US	LLBN TV Arabic	failed/failed	209	0	-	https://brightstar-arabic-pull-secure.akamaized.net/brightstararabic/stream.m3u8	Could not play https://brightstar-arabic-pull-secure.akamaized.net/brightstararabic/stream.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	US	Logos TV (United States)	playing/playing	697	2024	1920x1080	https://5a8308add0b31.streamlock.net/logoschannel.com/logostv.smil/playlist.m3u8	
+BAD	tv	NG	LoveWorld Arabic	failed/failed	20092	0	-	https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8	Could not play https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	PS	Ma'an TV	playing/playing	2462	2244	1280x720	https://htvmada.mada.ps:4443/maannews/index.m3u8	
+OK	tv	IQ	MahdawiounTV	playing/playing	406	2028	1920x1080	https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8	
+OK	tv	SA	Majid Al Mohandis	playing/playing	1245	2239	1024x576	https://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8	
+OK	tv	SA	Makkah TV	playing/playing	2039	2237	854x480	https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8	
+OK	tv	IQ	Manu Chat	playing/playing	1845	2235	1047x576	https://vmi747311.contaboserver.net/hls/livetv.m3u8	
+OK	tv	SA	Maraya	playing/playing	1841	2023	1024x576	https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8	
+BAD	tv	KW	Marina TV	failed/failed	1012	0	-	https://ffs.gulfsat.com/Marina-TV-HD/index.m3u8	Could not play https://ffs.gulfsat.com/Marina-TV-HD/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	IQ	Marjaeyat TV Arabic	playing/playing	1221	2103	1280x720	https://livefa.marjaeyattv.com/mtv_ar/playlist.m3u8	
+OK	tv	GB	Master Chefs Academy TV	playing/playing	2062	2205	1280x720	https://platform-iuoamc.uk/iptv/mca-tv/index.m3u8	
+OK	tv	AE	MBC 1	playing/playing	631	2235	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8	
+OK	tv	EG	MBC 1 Egypt	playing/playing	609	2023	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8	
+OK	tv	US	MBC 1 USA	playing/playing	870	2184	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-usa/fdac3a4fc0473f1f56e07ec1d63a4b7b/index.m3u8	
+OK	tv	US	MBC 3 USA	playing/playing	612	2225	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8	
+OK	tv	AE	MBC 4	playing/playing	651	2199	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8	
+OK	tv	AE	MBC 5	playing/playing	655	2024	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8	
+OK	tv	AE	MBC Bollywood	playing/playing	694	2025	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8	
+OK	tv	AE	MBC Drama (United Arab Emirates)	playing/playing	1235	2149	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8	
+OK	tv	US	MBC Drama USA	playing/playing	831	2203	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8	
+OK	tv	EG	MBC Masr 2	playing/playing	415	2070	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8	
+OK	tv	EG	MBC Masr	playing/playing	1035	2212	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8	
+OK	tv	SA	MBC Masr Drama	playing/playing	936	2025	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8	
+OK	tv	US	MBC Masr USA	playing/playing	897	2204	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8	
+OK	tv	SA	MBC Mood	playing/playing	876	2027	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8	
+OK	tv	MA	Medi1TV Maghreb	playing/playing	1922	2186	1920x1080	https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8	
+OK	tv	TR	Mekameleen TV	playing/playing	1857	2134	1920x1080	https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8	
+OK	tv	SE	Miracle Channel	playing/playing	3943	2178	1280x720	https://live.miracleonline.org/hls/miracle1.m3u8	
+OK	tv	AU	Mission Asia	playing/playing	2344	2221	1920x1080	https://livecdn.live247stream.com/missionasia/tv/playlist.m3u8	
+BAD	tv	EG	Mix Hollywood	failed/failed	1420	0	-	https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8	Could not play https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+BAD	tv	SA	Mohammed Abdo	failed/failed	1832	0	-	https://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8	Could not play https://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	TR	Moj TV	playing/playing	2037	2026	1280x720	https://mojhls.wns.live/hls/stream.m3u8	
+OK	tv	SA	Movies Action	playing/playing	621	2008	1024x576	https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8	
+OK	tv	SA	Movies Thriller	playing/playing	865	2026	1024x576	https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8	
+BAD	tv	GB	MTA1 World	failed/failed	20129	0	-	https://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8	Could not play https://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	GB	MTA2 Europe	failed/failed	20099	0	-	https://chlivemta1.akamaized.net/hls/live/2008145/mta2/playlist.m3u8	Could not play https://chlivemta1.akamaized.net/hls/live/2008145/mta2/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	GB	MTA3 Al-Arabia	playing/playing	2354	2181	1920x1080	https://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8	
+BAD	tv	GB	MTA6 Asia	failed/failed	1824	0	-	https://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8	Could not play https://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+BAD	tv	GB	MTA7 Asia	failed/failed	1830	0	-	https://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8	Could not play https://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	LB	MTV Lebanon	playing/playing	719	2139	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8	
+OK	tv	US	Muslim Network TV	playing/playing	2055	2022	1280x720	https://afghantv.app/hls2/muslimnetwork/index.m3u8	
+BAD	tv	LB	Nabaa TV	failed/failed	20112	0	-	http://31.14.40.237:1935/live/Nabaa/playlist.m3u8	Could not play http://31.14.40.237:1935/live/Nabaa/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+BAD	tv	PS	Nablus TV	failed/failed	610	0	-	http://htvmada.mada.ps:8888/nabluslive/index.m3u8	Could not play http://htvmada.mada.ps:8888/nabluslive/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	US	News of the World Arabic	playing/playing	846	2023	1280x720	https://live.nowtelly.com/now_arabic/live/playlist.m3u8	
+BAD	tv	EG	NogoumFMTV	failed/failed	405	0	-	https://nogoumtv.nrpstream.com/hls/stream.m3u8	Could not play https://nogoumtv.nrpstream.com/hls/stream.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	LB	Nour Al Koddass	playing/playing	3097	2027	1920x1080	https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8	
+OK	tv	LB	Nour Al Sharq	playing/playing	1191	2165	1920x1080	https://svs.itworkscdn.net/nour8satlive/livestream/playlist.m3u8	
+BAD	tv	LB	Nour El Shabeb	failed/failed	203	0	-	https://svs.itworkscdn.net/nour3satlive/livestream/playlist.m3u8	Could not play https://svs.itworkscdn.net/nour3satlive/livestream/playlist.m3u8: PlatformException(VideoError, Failed to load video: unsupported URL: The operation couldn’t be completed. (CoreMediaErrorDomain error -1002.), null, null)
+BAD	tv	LB	Nour Mariam	failed/failed	200	0	-	https://svs.itworkscdn.net/nour9satlive/livestream/playlist.m3u8	Could not play https://svs.itworkscdn.net/nour9satlive/livestream/playlist.m3u8: PlatformException(VideoError, Failed to load video: unsupported URL: The operation couldn’t be completed. (CoreMediaErrorDomain error -1002.), null, null)
+OK	tv	LB	Noursat	playing/playing	837	2022	1024x576	https://svs.itworkscdn.net/nour4satlive/livestream/playlist.m3u8	
+OK	tv	OM	Oman Sports TV	playing/playing	2654	2022	1920x1080	https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8	
+OK	tv	OM	Oman TV Cultural	playing/playing	2271	2034	1920x1080	https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8	
+OK	tv	OM	Oman TV Mubashir	playing/playing	1743	2026	1920x1080	https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8	
+OK	tv	LB	One TV (Lebanon)	playing/playing	1252	2000	1920x1080	https://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8	
+OK	tv	LB	OTV (Lebanon)	playing/playing	1461	2021	1920x1080	https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8	
+OK	tv	LB	Palestine Al Yawm	playing/playing	2642	2209	1280x720	https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8	
+OK	tv	PS	Palestine Edu	playing/playing	4901	2035	1280x720	https://pbc.furrera.ps/PalestineEDU/index.m3u8	
+OK	tv	PS	Palestine Today	playing/playing	2658	2028	1280x720	https://live.paltodaytv.com/paltv/live/playlist.m3u8	
+OK	tv	SY	Prime (Syria)	playing/playing	1826	2206	1920x1080	https://cdn.bestream.io/prime/prime.m3u8	
+BAD	tv	QA	QBC	failed/failed	407	0	-	https://googlecdn1.alkassdigital.net/livestream/qbc4/main.m3u8	Could not play https://googlecdn1.alkassdigital.net/livestream/qbc4/main.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	SA	Rabeh Saqer	playing/playing	1458	2176	1280x720	https://shd-amg-fast.edgenextcdn.net/tx004/playlist.m3u8	
+OK	tv	PS	Rajeen TV	playing/playing	2253	2027	1920x1080	https://mn-nl.mncdn.com/palabroad/live/playlist.m3u8	
+OK	tv	EH	RASD TV	playing/playing	1853	2021	1920x1080	https://cloud.streamingconnect.tv/hls/rasdtv2/rasdtv.m3u8	
+BAD	tv	SA	Rashid AlMajed	failed/failed	2438	0	-	https://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8	Could not play https://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+OK	tv	LB	Red TV Lebanon	playing/playing	1316	2022	1920x1080	https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8	
+BAD	tv	KW	Ritmu TV	failed/failed	406	0	-	https://659605a54e9a6.streamlock.net:8443/live/livestream/playlist.m3u8	Could not play https://659605a54e9a6.streamlock.net:8443/live/livestream/playlist.m3u8: PlatformException(VideoError, Failed to load video: The certificate for this server is invalid.: The certificate for this server is invalid. You might be connecting to a server that is pretending to be “659605a54e9a6.streamlock.net” which could put your confidential information at risk., null, null)
+OK	tv	SA	Rotana Cinema KSA	playing/playing	2546	2045	960x540	https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8	
+OK	tv	SA	Rotana Classic	playing/playing	2320	2039	960x540	https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8	
+OK	tv	SA	Rotana Clip	playing/playing	2457	2013	960x540	https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_clip/live.livx/playlist.m3u8	
+OK	tv	SA	Rotana Music	playing/playing	2230	2232	960x540	https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_music/live.livx/playlist.m3u8	
+OK	tv	RU	RT Arabic	playing/playing	2930	2031	1920x1080	https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8	
+OK	tv	GB	Safeer TV	playing/playing	1605	2218	1920x1080	https://cdn3.wowza.com/1/YStGZlJRdktzZkdK/VXROZWNW/hls/live/playlist.m3u8	
+OK	tv	MR	Sahara 24	playing/playing	2706	2218	1920x1080	https://live.saharamedias.net:3317/live/shara24live.m3u8	
+OK	tv	CY	Sat 7 Arabic	playing/playing	2865	2060	1920x1080	https://svs.itworkscdn.net/sat7arabiclive/sat7arabic.smil/playlist_dvr.m3u8	
+OK	tv	CY	Sat 7 Kids	playing/playing	7375	2185	640x360	https://svs.itworkscdn.net/sat7kidslive/sat7kids.smil/playlist_dvr.m3u8	
+OK	tv	SA	Saudi Thaqafiya TV	playing/playing	1971	2172	1920x1080	https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thaqafeyyah/28c0d2a20dbf1dc049ce15d3973f494b/index.m3u8	
+OK	tv	LB	Senses TV	playing/playing	2451	2219	1280x720	http://31.14.41.69:8080/hls/sensesonline/index.m3u8	
+OK	tv	AE	Sharjah 2	playing/playing	1520	2059	1920x1080	https://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8	
+BAD	tv	AE	Sharjah Sports	failed/failed	203	0	-	https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8	Could not play https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	MA	StoryChannel TV	playing/playing	873	2084	1280x720	https://136044159.r.cdnsun.net/storychannel.m3u8	
+OK	tv	LB	Taha TV	playing/playing	1828	2019	1024x576	https://stream.starmenajo.com/hls/app/live/ts:fhd.m3u8	
+OK	tv	GB	Takbeer TV	playing/playing	2896	2021	1920x1080	https://cd198.anystream.uk:9092/iqapp/t5kb86tv/playlist.m3u8	
+OK	tv	LY	Tanasuh TV	playing/playing	1738	2040	1280x720	https://kilolink.pulsarstarsolutions.com/live/smil:tanasuhtv.smil/manifest.m3u8	
+OK	tv	SA	Tarab	playing/playing	1043	2037	1280x720	https://shd-amg-fast.edgenextcdn.net/tx002/playlist.m3u8	
+BAD	tv	LB	Tele Liban	failed/failed	203	0	-	https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8	Could not play https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8: PlatformException(VideoError, Failed to load video: The operation couldn’t be completed. (NSURLErrorDomain error -1013.): The operation couldn’t be completed. (CoreMediaErrorDomain error -16840 - The operation couldn’t be completed. (CoreMediaErrorDomain error -16840 - HTTP 401: Unauthorized)), null, null)
+OK	tv	TD	Tele Tchad	playing/playing	5676	2017	1280x720	https://strhlslb01.streamakaci.tv/str_tchad_tchad/str_tchad_multi/playlist.m3u8	
+BAD	tv	TR	Thaqalayn TV	failed/failed	20116	0	-	http://62.60.207.173:8080/hls/thaqalayn/index.m3u8	Could not play http://62.60.207.173:8080/hls/thaqalayn/index.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	TM	Turkmenistan	playing/playing	11836	2025	401x226	https://alpha.tv.online.tm/hls/ch007.m3u8	
+OK	tv	LB	UNews	playing/playing	1514	2150	1920x1080	https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8	
+OK	tv	EG	Watan TV	playing/playing	2327	2026	1920x1080	https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8	
+OK	tv	PS	Watar TV	playing/playing	2243	2223	1280x720	http://htvint.mada.ps:8889/orient/index.m3u8	
+OK	tv	PS	Wattan TV	playing/playing	2432	2001	1280x720	https://htvmada.mada.ps:4443/wattan/index.m3u8	
+BAD	tv	SY	Welat TV	failed/failed	20108	0	-	https://stream.badinan.xyz/welat/tv/playlist.m3u8	Could not play https://stream.badinan.xyz/welat/tv/playlist.m3u8: TimeoutException after 0:00:20.000000: Future not completed
+OK	tv	YE	Yemen Today TV	playing/playing	2279	2025	1024x576	https://video.yementdy.tv/hls/yementoday.m3u8	
+BAD	tv	US	Zarin TV	failed/failed	405	0	-	https://fl1002.bozztv.com/gf-zarintv/index.m3u8	Could not play https://fl1002.bozztv.com/gf-zarintv/index.m3u8: PlatformException(VideoError, Failed to load video: The certificate for this server is invalid.: The certificate for this server is invalid. You might be connecting to a server that is pretending to be “fl1002.bozztv.com” which could put your confidential information at risk., null, null)
+OK	tv	AE	Zee Alwan	playing/playing	1429	2029	1280x720	https://amg01117-amg01117c8-amgplt0643.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01117-amg01117c8-amgplt0643/playlist.m3u8	
+BAD	tv	TR	Kanal D	failed/failed	1219	0	-	https://demiroren-live.daioncdn.net/kanald/kanald.m3u8	Could not play https://demiroren-live.daioncdn.net/kanald/kanald.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	TR	Star TV	failed/failed	2028	0	-	https://dogus-live.daioncdn.net/startv/playlist.m3u8	Could not play https://dogus-live.daioncdn.net/startv/playlist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	TR	TRT Çocuk	playing/playing	2246	2197	1280x720	https://tv-trtcocuk.medya.trt.com.tr/master.m3u8	
+BAD	tv	TR	TRT Belgesel	failed/failed	406	0	-	https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8	Could not play https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	TR	Teve2	playing/playing	2127	2226	1280x720	https://teve2.duhnet.tv/S2/HLS_LIVE/teve2np/playlist.m3u8	
+BAD	tv	TR	DMAX Türkiye	failed/failed	814	0	-	https://dogus-live.daioncdn.net/dmax/dmax_720p.m3u8	Could not play https://dogus-live.daioncdn.net/dmax/dmax_720p.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+OK	tv	TR	Haber 61	playing/playing	2112	2031	1280x720	http://win8.yayin.com.tr/haber61tv/smil:haber61tv.smil/playlist.m3u8	
+BAD	tv	IQ	Türkmeneli TV	failed/failed	408	0	-	http://116.203.71.169/hls/stream1.m3u8	Could not play http://116.203.71.169/hls/stream1.m3u8: PlatformException(VideoError, Failed to load video: resource unavailable: The operation couldn’t be completed. (CoreMediaErrorDomain error -16845 - HTTP 400: (unhandled)), null, null)
+OK	tv	RU	RT English	playing/playing	2986	2152	1920x1080	https://rt-glb.rttv.com/dvr/rtnews/playlist.m3u8	
+BAD	tv	GB	Islam Channel	failed/failed	610	0	-	https://dtfe3weh30eb8.cloudfront.net/live11/islamtv_english/bitrate1.isml/bitrate1-audio_0=128000-video=2406976.m3u8	Could not play https://dtfe3weh30eb8.cloudfront.net/live11/islamtv_english/bitrate1.isml/bitrate1-audio_0=128000-video=2406976.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	US	ABC News	failed/failed	404	0	-	https://content.uplynk.com/channel/3324f2467c414329b3b0cc5cd987b6be.m3u8	Could not play https://content.uplynk.com/channel/3324f2467c414329b3b0cc5cd987b6be.m3u8: PlatformException(VideoError, Failed to load video: The requested URL was not found on this server.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12938 - HTTP 404: File Not Found), null, null)
+BAD	tv	AE	Spacetoon	failed/failed	214	0	-	https://streams.spacetoon.com/live/stchannel/smil:livesmil.smil/playlist.m3u8	Could not play https://streams.spacetoon.com/live/stchannel/smil:livesmil.smil/playlist.m3u8: PlatformException(VideoError, Failed to load video: You do not have permission to access the requested resource.: The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - The operation couldn’t be completed. (CoreMediaErrorDomain error -12660 - HTTP 403: Forbidden)), null, null)
+BAD	tv	AE	Dubai One	failed/failed	205	0	-	https://dminnvllta.cdn.mgmlcdn.com/dubaione/smil:dubaione.stream.smil/chunklist_b1800000.m3u8	Could not play https://dminnvllta.cdn.mgmlcdn.com/dubaione/smil:dubaione.stream.smil/chunklist_b1800000.m3u8: PlatformException(VideoError, Failed to load video: A server with the specified hostname could not be found., null, null)
+BAD	tv	AE	GEM TV	failed/failed	205	0	-	https://cdn-live.gemgroup.tv/live/gemtv.m3u8	Could not play https://cdn-live.gemgroup.tv/live/gemtv.m3u8: PlatformException(VideoError, Failed to load video: A server with the specified hostname could not be found., null, null)
+DONE
