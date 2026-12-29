@@ -1,12 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'cast_session.dart';
+import 'dlna_finder.dart';
 
-/// Lists the Cast devices on the network while someone listens. The phone's own service search does the
-/// work: NsdManager on Android, Bonjour on iOS.
+/// Lists the TVs on the network while someone listens. The phone's own service search finds those with
+/// Google Cast: NsdManager on Android, Bonjour on iOS. [DlnaFinder] finds the others.
 class CastFinder extends ChangeNotifier {
   CastFinder._() {
+    _dlna.addListener(notifyListeners);
     _native.setMethodCallHandler((call) async {
       switch (call.method) {
         case 'found':
@@ -32,16 +36,27 @@ class CastFinder extends ChangeNotifier {
 
   final _found = <String, CastDevice>{};
 
-  List<CastDevice> get devices =>
-      {for (final d in _found.values) d.id: d}.values.toList()..sort((a, b) => a.name.compareTo(b.name));
+  final _dlna = DlnaFinder();
+  bool get searchesDlna => DlnaFinder.possible;
+
+  /// A TV that offers both is listed once, with Cast: it then opens streams without the phone's help.
+  List<TvDevice> get devices {
+    final cast = {for (final d in _found.values) d.id: d}.values;
+    final hosts = {for (final d in cast) d.host};
+    return [...cast, ..._dlna.devices.where((d) => !hosts.contains(d.host))]..sort((a, b) => a.name.compareTo(b.name));
+  }
 
   /// Looks afresh each time: a TV found earlier may be off, or at another address.
   Future<void> start() async {
     _found.clear();
+    unawaited(_dlna.start());
     await _tell('start');
   }
 
-  Future<void> stop() => _tell('stop');
+  Future<void> stop() {
+    _dlna.stop();
+    return _tell('stop');
+  }
 
   Future<void> _tell(String method) async {
     try {

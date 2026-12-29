@@ -8,8 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:just_audio/just_audio.dart';
 import 'package:video_player/video_player.dart';
 
-import '../cast/cast_media.dart';
-import '../cast/cast_session.dart';
+import '../cast/tv.dart';
 import '../data/stream_text.dart';
 import '../models/station.dart';
 import 'radio_handler.dart';
@@ -62,10 +61,10 @@ class LivePlayer extends ChangeNotifier {
   bool inPip = false;
 
   /// The TV that plays instead of the phone.
-  CastSession? tv;
+  TvSession? tv;
 
   /// The TV being connected to.
-  CastDevice? connecting;
+  TvDevice? connecting;
 
   /// Called when the TV leaves without having been asked to.
   void Function(String name)? onTvLost;
@@ -128,12 +127,12 @@ class LivePlayer extends ChangeNotifier {
   }
 
   /// Previous and next stay with the same kind: radio in the car must not turn into TV.
-  List<Station> get _neighbours => [for (final s in _among) if (s.kind == current?.kind) s];
-  bool get canSkip => _neighbours.length > 1;
+  List<Station> get neighbours => [for (final s in _among) if (s.kind == current?.kind) s];
+  bool get canSkip => neighbours.length > 1;
 
   /// Moves [step] stations along the list, and round to the other end after the last one.
   Future<void> skip(int step) async {
-    final list = _neighbours;
+    final list = neighbours;
     final at = list.indexWhere((s) => s.id == current?.id);
     if (list.length < 2 || at < 0) return;
     await play(list[(at + step) % list.length], among: _among);
@@ -181,13 +180,13 @@ class LivePlayer extends ChangeNotifier {
       status == PlayStatus.playing || status == PlayStatus.loading ? pause() : resume();
 
   /// Moves what is playing, and everything after it, to [device]. False if it can't be reached.
-  Future<bool> connectTv(CastDevice device, {CastConnector? connector}) async {
+  Future<bool> connectTv(TvDevice device, {TvSession? through}) async {
     if (connecting != null) return false;
     connecting = device;
     notifyListeners();
     final another = tv != null;
     await _leaveTv();
-    final session = CastSession(device, connector: connector);
+    final session = through ?? device.session();
     try {
       await session.connect();
     } on Exception catch (e) {
@@ -234,6 +233,7 @@ class LivePlayer extends ChangeNotifier {
     final session = tv;
     if (session == null) return;
     tv = null;
+    _keepWifi();
     _session++;
     _opening = false;
     session
@@ -274,6 +274,7 @@ class LivePlayer extends ChangeNotifier {
   void _onTvClosed() {
     final name = tv?.device.name;
     tv = null;
+    _keepWifi();
     _session++;
     _opening = false;
     _radio?.showTvVolume(null);
@@ -358,11 +359,9 @@ class LivePlayer extends ChangeNotifier {
     _setStatus(PlayStatus.playing);
   }
 
-  Future<void> _openOnTv(CastSession tv, Station station, String url, int session) async {
-    final media = await CastMedia.of(station, url, _client);
-    if (session != _session) return;
+  Future<void> _openOnTv(TvSession tv, Station station, String url, int session) async {
     final (title, subtitle, _) = describe(station);
-    await tv.load(media, title: title, subtitle: subtitle);
+    await tv.open(station, url, _client, title: title, subtitle: subtitle);
     if (session == _session) _setStatus(PlayStatus.playing);
   }
 
@@ -460,8 +459,19 @@ class LivePlayer extends ChangeNotifier {
     }
     if (status == next) return;
     status = next;
+    _keepWifi();
     _tellRadio();
     notifyListeners();
+  }
+
+  bool _wifiKept = false;
+
+  /// The phone hands the stream on to some TVs, also while its screen is off.
+  void _keepWifi() {
+    final keep = (tv?.device.viaPhone ?? false) && (status == PlayStatus.playing || status == PlayStatus.loading);
+    if (keep == _wifiKept) return;
+    _wifiKept = keep;
+    unawaited(_tellNative('keepWifi', keep));
   }
 
   /// Keeps the notification, lock screen and car in step. TV has none on the phone, but one on a TV,
@@ -484,7 +494,7 @@ class LivePlayer extends ChangeNotifier {
     try {
       await _native.invokeMethod<void>(method, argument);
     } on MissingPluginException {
-      // iOS has no 'askNotifications', and tests have no native side.
+      // iOS has no 'askNotifications' or 'keepWifi', and tests have no native side.
     }
   }
 }

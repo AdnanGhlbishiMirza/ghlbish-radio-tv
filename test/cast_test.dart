@@ -118,7 +118,7 @@ void main() {
       await tv.close();
     });
 
-    Future<void> connect() async => expect(await player.connectTv(device, connector: _plain), isTrue);
+    Future<void> connect() async => expect(await player.connectTv(device, through: CastSession(device, connector: _plain)), isTrue);
 
     test('opens the picked station there, live, and says what it is', () async {
       player.describe = (s) => ('Title', 'Line', '');
@@ -229,7 +229,7 @@ void main() {
 
     test('a TV that is off, or that never answers, is reported', () async {
       final off = CastDevice(id: 'x', name: 'x', host: '127.0.0.1', port: 1);
-      expect(await player.connectTv(off, connector: _plain), isFalse);
+      expect(await player.connectTv(off, through: CastSession(off, connector: _plain)), isFalse);
       tv.silent = true;
       final session = CastSession(device, connector: _plain, patience: const Duration(milliseconds: 200));
       await expectLater(session.connect(), throwsA(isA<TimeoutException>()));

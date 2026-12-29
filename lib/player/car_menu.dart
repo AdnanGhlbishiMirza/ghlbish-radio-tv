@@ -38,7 +38,7 @@ class CarMenu {
     });
     _state.player.describe = (s) {
       final t = _strings;
-      return (_state.names.title(s), _state.summary(t, s), t.statusFailed);
+      return (_state.names.title(s), _state.summary(t, s), _state.player.tv == null ? t.statusFailed : t.castFailedHint);
     };
   }
 

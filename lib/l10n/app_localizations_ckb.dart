@@ -358,6 +358,17 @@ class StringsCkb extends Strings {
       'هیچ تەلەفزیۆنێک نەدۆزرایەوە. تەلەفزیۆنێک کە Chromecast یان Google TV ی تێدایە هەڵبکە، و تەلەفۆنەکە بە هەمان تۆڕی وای فای ببەستەوە.';
 
   @override
+  String get castNoneDlna =>
+      'تەلەفزیۆنەکانی LG و ئەوانی تر کە DLNA یان تێدایە لێرەش دەردەکەون. ئەگەر تەلەفزیۆنەکەت دەرنەکەوت، لە ڕێکخستنەکانی تۆڕی تەلەفزیۆنەکە هاوبەشکردنی ناوەڕۆک (DLNA یان Smart Share) چالاک بکە.';
+
+  @override
+  String get castDetails => 'وردەکاری لە تەلەفزیۆنەوە';
+
+  @override
+  String get castViaPhone =>
+      'پەخشەکە لە ڕێگەی تەلەفۆنەکەتەوە دەگاتە ئەم تەلەفزیۆنە، بۆیە تەلەفۆنەکە بە وای فایەوە ببەستراوی بهێڵەرەوە.';
+
+  @override
   String castConnectFailed(String name) {
     return 'نەتوانرا پەیوەندی بە $name بکرێت.';
   }

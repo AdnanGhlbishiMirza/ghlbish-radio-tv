@@ -183,6 +183,9 @@
   "castTo": "Play on TV",
   "castSearching": "Looking for TVs on your network…",
   "castNone": "No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.",
+  "castNoneDlna": "LG and other TVs with DLNA show up here too. If yours does not, turn on content sharing (DLNA or Smart Share) in its network settings.",
+  "castDetails": "Details from the TV",
+  "castViaPhone": "The stream passes through your phone to this TV, so keep the phone on Wi-Fi.",
   "castConnectFailed": "Could not connect to {name}.",
   "@castConnectFailed": {
     "placeholders": {

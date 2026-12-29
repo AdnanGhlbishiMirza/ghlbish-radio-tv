@@ -356,6 +356,17 @@ class StringsAr extends Strings {
       'لم يُعثر على تلفزيون. شغّل تلفزيوناً فيه Chromecast أو Google TV، وصِل الهاتف بشبكة الواي فاي نفسها.';
 
   @override
+  String get castNoneDlna =>
+      'كما تظهر هنا تلفزيونات LG وغيرها التي تدعم DLNA. إن لم يظهر تلفزيونك فافتح إعدادات الشبكة فيه وفعّل مشاركة المحتوى (DLNA أو Smart Share).';
+
+  @override
+  String get castDetails => 'تفاصيل من التلفزيون';
+
+  @override
+  String get castViaPhone =>
+      'يمر البث عبر هاتفك إلى هذا التلفزيون، فأبقِ الهاتف متصلاً بالواي فاي.';
+
+  @override
   String castConnectFailed(String name) {
     return 'تعذّر الاتصال بـ $name.';
   }

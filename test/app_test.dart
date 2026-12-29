@@ -14,6 +14,7 @@ import 'package:live_player/models/station.dart';
 import 'package:live_player/player/live_player.dart';
 import 'package:live_player/ui/labels.dart';
 import 'package:live_player/ui/station_lists.dart';
+import 'package:live_player/ui/station_strip.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_tv.dart';
@@ -165,12 +166,12 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.text(t.castSearching), findsOneWidget);
       await tester.pump(const Duration(seconds: 9));
-      expect(find.text(t.castNone), findsOneWidget);
+      expect(find.textContaining(t.castNone), findsOneWidget);
       await shoot(tester, 'cast_none_$code');
       await tell('found', {'service': 'a', 'id': '1', 'name': 'Living room TV', 'model': 'Chromecast', 'host': '127.0.0.1', 'port': 1});
       await tester.pump();
       expect(find.text('Living room TV'), findsOneWidget);
-      expect(find.text(t.castNone), findsNothing);
+      expect(find.textContaining(t.castNone), findsNothing);
       await shoot(tester, 'cast_found_$code');
       await tell('lost', 'a');
       await tester.pump();
@@ -183,7 +184,7 @@ void main() {
     await tester.runAsync(() async {
       tv = await FakeTv.start();
       final device = CastDevice(id: '1', name: 'Living room TV', host: '127.0.0.1', port: tv.port);
-      expect(await state.player.connectTv(device, connector: Socket.connect), isTrue);
+      expect(await state.player.connectTv(device, through: CastSession(device, connector: Socket.connect)), isTrue);
     });
     final t = Strings.of(tester.element(find.byType(NavigationBar)));
     final channel = find.byType(ListTile).first;
@@ -380,6 +381,134 @@ void main() {
       expect(find.byTooltip(t.stop), findsNothing);
     });
   }
+
+  group('the strip of stations in the player', () {
+    final strip = find.byType(StationStrip);
+    Finder inStrip(Station s) => find.descendant(of: strip, matching: find.text(state.names.title(s)));
+
+    Future<void> logos(WidgetTester tester) async {
+      await tester.runAsync(() async {
+        for (final e in find.byType(Image).evaluate().toList()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await tester.pumpAndSettle();
+    }
+
+    /// As if the station that can't really open here were playing.
+    Future<void> pretendPlaying(WidgetTester tester) async {
+      await tester.runAsync(() async {});
+      state.player.status = PlayStatus.playing;
+      state.setFilter(AppTab.tv, state.filters[AppTab.tv]!);
+      await tester.pump();
+    }
+
+    void expectMiddle(WidgetTester tester, Station s) {
+      final at = tester.getCenter(inStrip(s)).dx;
+      expect(at, moreOrLessEquals(tester.getCenter(strip).dx, epsilon: 1));
+    }
+
+    testWidgets('radio: opens at the current station, and a tap switches', (tester) async {
+      await start(tester, 'ar');
+      final radios = [for (final s in state.library) if (s.kind == Kind.radio) s].sublist(0, 60);
+      await tester.runAsync(() => state.player.play(radios[30], among: radios));
+      await tester.pump();
+      expect(strip, findsNothing, reason: 'the list itself is on screen');
+      await tester.tap(find.text('البث غير متاح الآن'));
+      await tester.pumpAndSettle();
+      expectMiddle(tester, radios[30]);
+      await pretendPlaying(tester);
+      await logos(tester);
+      await shoot(tester, 'strip_radio');
+
+      await tester.runAsync(() => tester.tap(inStrip(radios[31])));
+      await tester.pumpAndSettle();
+      expect(state.player.current!.id, radios[31].id);
+      expectMiddle(tester, radios[31]);
+      await tester.tap(find.byTooltip('المحطة التالية'));
+      await tester.pumpAndSettle();
+      expect(state.player.current!.id, radios[32].id, reason: 'next goes on along the same list');
+      expectMiddle(tester, radios[32]);
+
+      await tester.drag(strip, const Offset(400, 0));
+      await tester.pumpAndSettle();
+      expect(state.player.current!.id, radios[32].id, reason: 'swiping only looks');
+      state.setFilter(AppTab.tv, state.filters[AppTab.tv]!);
+      await tester.pumpAndSettle();
+      expect(inStrip(radios[32]), findsNothing, reason: 'it stays where it was swiped to');
+      await tester.runAsync(() => state.player.stop());
+    });
+
+    testWidgets('TV: only channels, on the page and in full screen, where it leaves with the controls', (tester) async {
+      await start(tester, 'ar');
+      // Without links, as there is no video player here.
+      final tv = [
+        for (final s in state.library)
+          if (s.kind == Kind.tv) Station(id: s.id, name: s.name, latin: s.latin, logo: s.logo, country: s.country, kind: Kind.tv, urls: const []),
+      ].sublist(0, 40);
+      final radio = state.library.firstWhere((s) => s.kind == Kind.radio);
+      await tester.runAsync(() => state.player.play(tv[20], among: [...tv.sublist(0, 21), radio, ...tv.sublist(21)]));
+      await tester.pump();
+      await tester.tap(find.text('البث غير متاح الآن'));
+      await tester.pumpAndSettle();
+      expectMiddle(tester, tv[20]);
+      expect(inStrip(tv[21]), findsOneWidget);
+      expect(inStrip(radio), findsNothing);
+      await pretendPlaying(tester);
+      await logos(tester);
+      await shoot(tester, 'strip_tv');
+
+      await tester.pump(const Duration(seconds: 5));
+      await tester.tapAt(const Offset(200, 100));
+      await tester.pump();
+      await tester.tap(find.byTooltip('ملء الشاشة'));
+      await tester.pump();
+      tester.view.physicalSize = const Size(800, 360);
+      await tester.pump();
+      await tester.pump();
+      expectMiddle(tester, tv[20]);
+      await logos(tester);
+      await shoot(tester, 'strip_fullscreen');
+      await tester.pump(const Duration(seconds: 3));
+      final finger = await tester.startGesture(tester.getCenter(strip));
+      await finger.moveBy(const Offset(60, 0));
+      await tester.pump(const Duration(seconds: 6));
+      expect(strip, findsOneWidget, reason: 'it stays while it is held');
+      await finger.up();
+      await tester.pump(const Duration(seconds: 3));
+      expect(strip, findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      expect(strip, findsNothing);
+
+      await tester.tapAt(const Offset(400, 100));
+      await tester.pumpAndSettle();
+      final picked = tv[21];
+      await tester.runAsync(() => tester.tap(inStrip(picked)));
+      await tester.pumpAndSettle();
+      expect(state.player.current!.id, picked.id);
+      expect(find.byTooltip('الخروج من ملء الشاشة'), findsOneWidget, reason: 'switching stays in full screen');
+      await tester.tap(find.byTooltip('الخروج من ملء الشاشة'));
+      await tester.pumpAndSettle();
+      await shoot(tester, 'strip_sideways');
+      await tester.runAsync(() => state.player.stop());
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    });
+
+    testWidgets('a station found alone by search still offers the others, and large text fits', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await start(tester, 'en');
+      final radio = state.library.lastWhere((s) => s.kind == Kind.radio);
+      await tester.runAsync(() => state.player.play(radio, among: [radio]));
+      await tester.pump();
+      await tester.tap(find.text(Strings.of(tester.element(find.byType(NavigationBar))).statusFailed));
+      await tester.pumpAndSettle();
+      expect(inStrip(radio), findsOneWidget);
+      expect(state.player.canSkip, isFalse);
+      await shoot(tester, 'strip_large_text');
+      await tester.runAsync(() => state.player.stop());
+    });
+  });
 
   testWidgets('favorite lists: make, fill, share a station, rename, delete', (tester) async {
     await start(tester, 'ar');

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +13,7 @@ import 'cast_dialog.dart';
 import 'labels.dart';
 import 'player_widgets.dart';
 import 'sleep_timer.dart';
+import 'station_strip.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen(this.state, this.station, {required this.onClose, super.key});
@@ -98,19 +100,23 @@ class _PlayerScreenState extends State<PlayerScreen> {
         leading: IconButton(icon: const Icon(Icons.keyboard_arrow_down), tooltip: t.back, onPressed: widget.onClose),
         actions: [SleepButton(widget.state), CastButton(player), FavoriteButton(widget.state, station)],
       ),
+      bottomNavigationBar: StationStrip(widget.state, station),
       body: SafeArea(
         child: tv
-            ? ListView(
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
-                      child: AspectRatio(aspectRatio: 16 / 9, child: _picture(t, controls: true)),
+            ? LayoutBuilder(
+                builder: (context, box) => ListView(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        // On a phone held sideways, all of the picture stays above the strip.
+                        constraints: BoxConstraints(maxHeight: min(box.maxHeight, MediaQuery.sizeOf(context).height * 0.7)),
+                        child: AspectRatio(aspectRatio: 16 / 9, child: _picture(t, controls: true)),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Padding(padding: const EdgeInsets.symmetric(horizontal: 24), child: Column(children: info)),
-                ],
+                    const SizedBox(height: 24),
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: 24), child: Column(children: info)),
+                  ],
+                ),
               )
             : Center(
                 child: SingleChildScrollView(
@@ -163,13 +169,18 @@ class _PlayerScreenState extends State<PlayerScreen> {
               ),
             ),
           if (failed)
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 12,
-              children: [
-                Text(player.tv == null ? t.failedHint : t.castFailedHint, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
-                if (controls) IconTheme(data: const IconThemeData(color: Colors.white), child: TransportButtons(player, size: 40, gap: 16)),
-              ],
+            Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
+                  children: [
+                    Text(player.tv == null ? t.failedHint : t.castFailedHint, style: const TextStyle(color: Colors.white), textAlign: TextAlign.center),
+                    if (controls) IconTheme(data: const IconThemeData(color: Colors.white), child: TransportButtons(player, size: 40, gap: 16)),
+                    if (controls && player.tv?.report != null) CastReportButton(player, color: Colors.white),
+                  ],
+                ),
+              ),
             )
           else if (showControls) ...[
             Center(
@@ -184,14 +195,25 @@ class _PlayerScreenState extends State<PlayerScreen> {
           ] else if (player.status == PlayStatus.loading)
             const Center(child: CircularProgressIndicator()),
           if (controls && onTv == null && (showControls || failed))
-            Align(
-              alignment: AlignmentDirectional.bottomEnd,
-              child: IconButton(
-                icon: Icon(_fullscreen ? Icons.fullscreen_exit : Icons.fullscreen, color: Colors.white),
-                style: IconButton.styleFrom(backgroundColor: Colors.black54),
-                tooltip: _fullscreen ? t.exitFullscreen : t.fullscreen,
-                onPressed: () => _setFullscreen(!_fullscreen),
-              ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                IconButton(
+                  icon: Icon(_fullscreen ? Icons.fullscreen_exit : Icons.fullscreen, color: Colors.white),
+                  style: IconButton.styleFrom(backgroundColor: Colors.black54),
+                  tooltip: _fullscreen ? t.exitFullscreen : t.fullscreen,
+                  onPressed: () => _setFullscreen(!_fullscreen),
+                ),
+                if (_fullscreen)
+                  // The controls must not leave while the strip is being swiped.
+                  Listener(
+                    onPointerDown: (_) => _hide?.cancel(),
+                    onPointerUp: (_) => _showControls(true),
+                    onPointerCancel: (_) => _showControls(true),
+                    child: StationStrip(widget.state, widget.station, overPicture: true),
+                  ),
+              ],
             ),
         ],
       ),

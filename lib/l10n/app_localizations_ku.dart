@@ -360,6 +360,17 @@ class StringsKu extends Strings {
       'Televîzyon nehat dîtin. Televîzyoneke bi Chromecast an Google TV veke, û telefonê bi heman tora Wi-Fi ve girê bide.';
 
   @override
+  String get castNoneDlna =>
+      'Televîzyonên LG û yên din ên bi DLNA jî li vir xuya dibin. Heke televîzyona te xuya nebe, di mîhengên wê yên torê de parvekirina naverokê (DLNA an Smart Share) veke.';
+
+  @override
+  String get castDetails => 'Hûrgiliyên ji televîzyonê';
+
+  @override
+  String get castViaPhone =>
+      'Weşan bi rêya telefona te digihîje vê televîzyonê, loma telefonê bi Wi-Fi ve girêdayî bihêle.';
+
+  @override
   String castConnectFailed(String name) {
     return 'Girêdan bi $name re çênebû.';
   }

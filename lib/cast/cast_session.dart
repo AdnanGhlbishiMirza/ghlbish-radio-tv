@@ -3,25 +3,23 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
+import '../models/station.dart';
 import 'cast_media.dart';
 import 'cast_message.dart';
+import 'tv.dart';
+
+export 'tv.dart';
 
 /// A TV, or another Google Cast device, found on the network.
-class CastDevice {
-  const CastDevice({required this.id, required this.name, required this.host, required this.port, this.model = ''});
+class CastDevice extends TvDevice {
+  const CastDevice({required super.id, required super.name, required super.host, required this.port, super.model});
 
-  final String id, name, model, host;
   final int port;
-}
 
-enum CastState { loading, playing, paused, ended, failed }
-
-class CastException implements Exception {
-  const CastException(this.message);
-  final String message;
   @override
-  String toString() => 'CastException: $message';
+  TvSession session() => CastSession(this);
 }
 
 typedef CastConnector = Future<Socket> Function(String host, int port);
@@ -30,7 +28,7 @@ typedef CastConnector = Future<Socket> Function(String host, int port);
 ///
 /// Uses the media player that every Cast device carries, so it needs neither Google Play services nor
 /// a registered app.
-class CastSession {
+class CastSession extends TvSession {
   CastSession(this.device, {CastConnector? connector, this.patience = const Duration(seconds: 15)})
     : _connector = connector ?? _secure;
 
@@ -41,21 +39,12 @@ class CastSession {
   static const _receiver = 'urn:x-cast:com.google.cast.receiver';
   static const _media = 'urn:x-cast:com.google.cast.media';
 
+  @override
   final CastDevice device;
   final CastConnector _connector;
 
   /// How long the device may stay silent.
   final Duration patience;
-
-  void Function(CastState state)? onState;
-
-  /// From 0 to 1.
-  void Function(double level)? onVolume;
-
-  /// The device left: another app took it over, it was switched off, or the network is gone.
-  void Function()? onClosed;
-
-  double? volume;
 
   Socket? _socket;
   Timer? _pulse;
@@ -75,6 +64,7 @@ class CastSession {
   static Future<Socket> _secure(String host, int port) =>
       SecureSocket.connect(host, port, onBadCertificate: (_) => true, timeout: const Duration(seconds: 8));
 
+  @override
   Future<void> connect() async {
     try {
       await _open();
@@ -126,6 +116,16 @@ class CastSession {
     _send(_connection, _platform, {'type': 'CONNECT'});
   }
 
+  int _openings = 0;
+
+  @override
+  Future<void> open(Station station, String url, http.Client client, {required String title, required String subtitle}) async {
+    final opening = ++_openings;
+    final media = await CastMedia.of(station, url, client);
+    if (opening != _openings) throw const CastException('Replaced');
+    await load(media, title: title, subtitle: subtitle);
+  }
+
   /// Opens a stream, and completes once it plays. Throws if the device can't play it.
   Future<void> load(CastMedia media, {required String title, required String subtitle}) async {
     final started = _started = Completer<void>();
@@ -149,21 +149,26 @@ class CastSession {
     await started.future.timeout(patience * 2);
   }
 
+  @override
   void pause() => _command('PAUSE');
 
-  /// Closes the stream; the device stays connected.
-  void stop() => _command('STOP');
+  @override
+  void stop() {
+    _openings++;
+    _command('STOP');
+  }
 
   void _command(String type) {
     if (_mediaSession case final id?) _send(_media, _transport, {'type': type, 'mediaSessionId': id, 'requestId': ++_requests});
   }
 
+  @override
   void setVolume(double level) {
     volume = level.clamp(0, 1).toDouble();
     _send(_receiver, _platform, {'type': 'SET_VOLUME', 'volume': {'level': volume}, 'requestId': ++_requests});
   }
 
-  /// Stops the TV and lets go of it.
+  @override
   Future<void> close() async {
     final socket = _socket;
     if (_appSession case final id?) _send(_receiver, _platform, {'type': 'STOP', 'sessionId': id, 'requestId': ++_requests});

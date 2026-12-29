@@ -742,6 +742,24 @@ abstract class Strings {
   /// **'No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.'**
   String get castNone;
 
+  /// No description provided for @castNoneDlna.
+  ///
+  /// In en, this message translates to:
+  /// **'LG and other TVs with DLNA show up here too. If yours does not, turn on content sharing (DLNA or Smart Share) in its network settings.'**
+  String get castNoneDlna;
+
+  /// No description provided for @castDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details from the TV'**
+  String get castDetails;
+
+  /// No description provided for @castViaPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The stream passes through your phone to this TV, so keep the phone on Wi-Fi.'**
+  String get castViaPhone;
+
   /// No description provided for @castConnectFailed.
   ///
   /// In en, this message translates to:

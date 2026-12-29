@@ -358,6 +358,17 @@ class StringsTr extends Strings {
       'Televizyon bulunamadı. Chromecast veya Google TV özellikli bir televizyonu açın ve telefonu aynı Wi-Fi ağına bağlayın.';
 
   @override
+  String get castNoneDlna =>
+      'DLNA destekli LG ve diğer televizyonlar da burada görünür. Televizyonunuz görünmüyorsa ağ ayarlarından içerik paylaşımını (DLNA veya Smart Share) açın.';
+
+  @override
+  String get castDetails => 'Televizyondan ayrıntılar';
+
+  @override
+  String get castViaPhone =>
+      'Yayın bu televizyona telefonunuz üzerinden gider; telefonu Wi-Fi\'a bağlı tutun.';
+
+  @override
   String castConnectFailed(String name) {
     return '$name ile bağlantı kurulamadı.';
   }

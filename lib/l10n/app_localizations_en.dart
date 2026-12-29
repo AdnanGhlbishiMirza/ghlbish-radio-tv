@@ -359,6 +359,17 @@ class StringsEn extends Strings {
       'No TV found. Turn on a TV with Chromecast or Google TV, and connect the phone to the same Wi-Fi network.';
 
   @override
+  String get castNoneDlna =>
+      'LG and other TVs with DLNA show up here too. If yours does not, turn on content sharing (DLNA or Smart Share) in its network settings.';
+
+  @override
+  String get castDetails => 'Details from the TV';
+
+  @override
+  String get castViaPhone =>
+      'The stream passes through your phone to this TV, so keep the phone on Wi-Fi.';
+
+  @override
   String castConnectFailed(String name) {
     return 'Could not connect to $name.';
   }
